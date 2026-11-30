@@ -42,5 +42,5 @@ def test_real_solar_fallback_keeps_candidate_ids_and_negative_time():
     r=json.loads((OUT/"solar-daejeon.json").read_text());b=r["response"]
     result=finalize_answer(r["question"],b.get("solar_answer") or b["answer"],b["evidence"],b["analysis_context"],fallback_reason="test_force_hold")
     assert "grid-987500-1816500" in result["answer"]
-    assert "-3.894" in result["answer"]
-    assert "2024-08-01" in result["answer"] and result["answer_basis"]=="tool_summary"
+    assert "3.895분 느림" in result["answer"]
+    assert "2024년 8월 1일" in result["answer"] and result["answer_basis"]=="tool_summary"

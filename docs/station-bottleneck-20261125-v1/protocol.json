@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-11-25T06:14:51.039657+00:00",
+  "seed": 20261125,
+  "sample_n": 100,
+  "random_replicates": 30,
+  "baseline": {
+    "pool": "original500m",
+    "minimum_existing_distance_m": 300,
+    "score": "legacy_equal; original feature order and ID ties",
+    "top_k": [
+      10,
+      20,
+      30
+    ],
+    "matching_radius_m": 300
+  },
+  "sampling": "Uniform without replacement from all coordinate-valid positive-rental boundary stations; sorted ID population, no popularity weighting, no reroll, overlap with older samples allowed.",
+  "old_sample": "Nov24 sample is rental-tercile x spatial-quadrant stratified, not popularity-ranked. Earlier top10 high-usage samples are separate.",
+  "nearest_rank": "Closest allowed candidate by geographic distance; score rank divided by complete eligible pool. Best within300m score rank separately recorded.",
+  "distance": "All unordered active-location pairs strict<300m; nearest-active p25/p50 excluding self. Coordinate reference dates may differ from trip period.",
+  "variant": {
+    "id": "legacy_equal_observed_p25",
+    "rule": "Replace fixed300m gate by city active-nearest p25 from this descriptive audit. All other rules fixed.",
+    "december_performance_evaluated": false,
+    "operational_adoption": false
+  },
+  "holdout": {
+    "status": "awaiting_new_unseen_period",
+    "primary_setting": "legacy_equal_observed_p25",
+    "baseline": "legacy_equal_300m",
+    "latest_seen_end": {
+      "seoul": "2025-12-31",
+      "daejeon": "2026-10-31",
+      "sejong": "2025-12-31"
+    },
+    "study_evaluation_budget": 1,
+    "receipt": "holdout-reservation.json",
+    "december_discarded_for_confirmatory_evaluation": true,
+    "cross_city_note": "Both Daejeon and Seoul historical results have been examined; existing-period transfer is exploratory, not independent hold-out."
+  },
+  "inputs": {
+    "scripts/validate/build_station_bottleneck.py": "2ffa27aa3ef8e8d3862be749f4b5818d4be4543787b7b7d8a1e296c0358d7b62",
+    "backend/research/station_bottleneck.py": "bdeeb7604234c5e1a8febb6b3eac644f860e1a80238afa2d0c8ec77ba74b9f90",
+    "docs/station-protocol-20261124-v1/summary.json": "8abcf995f7918acd281bb3a92c9c465cbad72b98539997eaa2ff5ee8316cdeec",
+    "docs/station-protocol-20261124-v1/protocol.json": "3acf14e80a8164951275ea226aac6a694bac67d595aad11bccacd157f173b0b0",
+    "docs/station-protocol-20261124-v1/inputs.json": "f5c8c98f23957dc5e7f3caa0d6fab39e13b195d4392d8f084af47e1e16a945f9",
+    "docs/station-protocol-20261124-v1/seoul-common.json": "5e5a5c38d21440d782a235147a9ef374101ba15adb01511ec16094db50c74bb4",
+    "docs/station-protocol-20261124-v1/seoul-individual.json": "f2cdf9edd5b0ad17cb3bd583f7ebb37794b9bc2061caea2dee949e3da4bc747e",
+    "docs/station-protocol-20261124-v1/daejeon-common.json": "3e4eeadfa98f2c16314872b9e08618ad774cac80dd59150cfb1249ef12beb4d1",
+    "docs/station-protocol-20261124-v1/daejeon-individual.json": "65d7a5311648bd3eadabcc78fc5f554020ec195fb571987e626a2827ec47a74e",
+    "docs/station-protocol-20261124-v1/sejong-common.json": "45fb7f357e8f23f8b9e38f3a754b27f5c8d0a7eed016848655768e17b4fa5a6e",
+    "docs/station-protocol-20261124-v1/sejong-individual.json": "5a2605ab135add9adbfd0ae5a83be1aa5ffb94f473251587193b220c20af8a00"
+  },
+  "reporting": "No selection by outcome, no new spacing-variant performance on December; random mean/min/max over all30, not best result."
+}

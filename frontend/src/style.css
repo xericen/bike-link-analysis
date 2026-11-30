@@ -293,3 +293,38 @@ details>summary{cursor:pointer;font-size:11px;color:#456b9b;padding:5px 0}
 .evidence-jump button{border:1px solid #dce7ed;background:#f4f8fa;color:#426578;border-radius:18px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
 .evidence-jump button:hover,.evidence-jump button:focus-visible{background:#e8f1f4;border-color:#8fafbb;outline-offset:3px}
 .evidence-spark,.evidence-solar,.evidence-methods,.evidence-transfer,.evidence-opening,.evidence-blockers{scroll-margin-top:80px}
+
+/* Current-period improvement summaries: keep wide tables inside their cards. */
+.latest-review-panel,.usage-discovery-panel{min-width:0;max-width:100%}
+.latest-review-panel .table-wrap,.usage-discovery-panel .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.latest-review-panel table,.usage-discovery-panel table{width:100%;border-collapse:collapse;font-size:12px}
+.latest-review-panel th,.latest-review-panel td,.usage-discovery-panel th,.usage-discovery-panel td{padding:10px;text-align:left;border-bottom:1px solid #e6edf4;white-space:nowrap}
+.latest-review-panel th,.usage-discovery-panel th{background:#f5f8fc;color:#526b85}
+
+/* Give current-period analysis content breathing room within its cards. */
+.usage-discovery-panel,.latest-review-panel{padding:28px 32px;}
+.usage-discovery-panel>.research-city{padding:22px 12px 12px;}
+.usage-discovery-panel>.research-city:first-child{padding-top:0;margin-top:0;border-top:0;}
+@media(max-width:600px){
+ .usage-discovery-panel,.latest-review-panel{padding:20px;}
+ .usage-discovery-panel>.research-city{padding-left:4px;padding-right:4px;}
+}
+
+.candidate-note{white-space:normal;min-width:220px;max-width:360px}
+.candidate-reason{font-size:12px;line-height:1.7;white-space:normal;margin:9px 0;color:#52677f}
+.candidate-statuses{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.candidate-statuses span{font-size:11px;line-height:1.5;border:1px solid #d9e3ef;border-radius:5px;padding:4px 7px;background:#f3f7fc;color:#365272;white-space:normal}
+.pattern-highlight,.scenario-explanation{padding:12px 14px;background:#f0f6ff;border-left:3px solid #4479b4;border-radius:6px;font-size:13px;line-height:1.8;color:#294767}
+.scenario-summary>.scenario-explanation{grid-column:1/-1}
+.new-sites-table td:first-child small{display:block;margin:5px 0;color:#6a7b90}
+@media(max-width:600px){.candidate-note{min-width:210px;max-width:280px}.candidate-statuses span{font-size:10px}}
+
+.planning-upgrades{min-width:0;max-width:100%}
+.planning-upgrades .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.planning-upgrades table{width:100%;border-collapse:collapse;font-size:12px}
+.planning-upgrades th,.planning-upgrades td{padding:10px;border-bottom:1px solid #e5ecf4;text-align:left;white-space:nowrap}
+.upgrade-state{padding:10px 14px;background:#f0f5fc;color:#385776;border-radius:6px;font-size:12px;overflow-wrap:anywhere}
+.upgrade-city{padding:20px 0;border-top:1px solid #e3ebf3}
+.upgrade-city p,.monthly-rank-view p,.window-map-controls p{font-size:12px;line-height:1.75;color:#596e83}
+.monthly-rank-view{margin-top:20px}.monthly-rank-view svg{display:block;min-width:0;max-width:100%}
+.window-map-controls{padding:12px 0}

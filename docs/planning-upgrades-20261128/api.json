@@ -1,0 +1,60 @@
+{
+  "version": "b48f52a3a65d17ba99bf2a1217fd6020d6d846d60ac985cb3e8fb43abfe7904c",
+  "queries": [
+    {
+      "city": "all",
+      "scope": "common",
+      "http_status": 200,
+      "reader_cache_cleared_seconds": 0.19489263091236353,
+      "reader_warm_seconds": 0.003269457258284092,
+      "local_http_seconds": 0.061827892903238535,
+      "period": [
+        "2025-12-01",
+        "2025-12-31"
+      ],
+      "city_count": 3
+    },
+    {
+      "city": "seoul",
+      "scope": "individual",
+      "http_status": 200,
+      "reader_cache_cleared_seconds": 0.1819911589846015,
+      "reader_warm_seconds": 0.0033285869285464287,
+      "local_http_seconds": 0.03395307483151555,
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "city_count": 1
+    },
+    {
+      "city": "daejeon",
+      "scope": "individual",
+      "http_status": 200,
+      "reader_cache_cleared_seconds": 0.1783337378874421,
+      "reader_warm_seconds": 0.0018424149602651596,
+      "local_http_seconds": 0.03547634417191148,
+      "period": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "city_count": 1
+    },
+    {
+      "city": "sejong",
+      "scope": "individual",
+      "http_status": 200,
+      "reader_cache_cleared_seconds": 0.18159680673852563,
+      "reader_warm_seconds": 0.002127715852111578,
+      "local_http_seconds": 0.036286501213908195,
+      "period": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "city_count": 1
+    }
+  ],
+  "unchanged_refresh_did_not_publish": true,
+  "kpi_revision": "e830d4d1d65fbd2f25d771678f3fc182779b7dabaffb1e7dca65777012cb9a59",
+  "timing_note": "Current local process; cleared Python reader cache, not OS disk cache or external cold-start."
+}

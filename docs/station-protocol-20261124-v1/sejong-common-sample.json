@@ -1,0 +1,414 @@
+{
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "sampling": {
+    "eligible": 528,
+    "strata_count": 9,
+    "seed": 20261126,
+    "excluded_previously_evaluated": 197,
+    "n": 100,
+    "scheme": "rental tercile x 4 spatial sectors; equal allocation with small-stratum refill"
+  },
+  "targets": [
+    {
+      "station_id": "SJ-00045",
+      "observed_rentals": 318
+    },
+    {
+      "station_id": "SJ-00691",
+      "observed_rentals": 270
+    },
+    {
+      "station_id": "SJ-00694",
+      "observed_rentals": 190
+    },
+    {
+      "station_id": "SJ-00704",
+      "observed_rentals": 148
+    },
+    {
+      "station_id": "SJ-00707",
+      "observed_rentals": 310
+    },
+    {
+      "station_id": "SJ-00709",
+      "observed_rentals": 37
+    },
+    {
+      "station_id": "SJ-00712",
+      "observed_rentals": 125
+    },
+    {
+      "station_id": "SJ-00720",
+      "observed_rentals": 33
+    },
+    {
+      "station_id": "SJ-00723",
+      "observed_rentals": 39
+    },
+    {
+      "station_id": "SJ-00728",
+      "observed_rentals": 85
+    },
+    {
+      "station_id": "SJ-00733",
+      "observed_rentals": 466
+    },
+    {
+      "station_id": "SJ-00754",
+      "observed_rentals": 95
+    },
+    {
+      "station_id": "SJ-00755",
+      "observed_rentals": 25
+    },
+    {
+      "station_id": "SJ-00771",
+      "observed_rentals": 10
+    },
+    {
+      "station_id": "SJ-00773",
+      "observed_rentals": 3
+    },
+    {
+      "station_id": "SJ-00775",
+      "observed_rentals": 38
+    },
+    {
+      "station_id": "SJ_00011",
+      "observed_rentals": 58
+    },
+    {
+      "station_id": "SJ_00021",
+      "observed_rentals": 145
+    },
+    {
+      "station_id": "SJ_00036",
+      "observed_rentals": 185
+    },
+    {
+      "station_id": "SJ_00050",
+      "observed_rentals": 199
+    },
+    {
+      "station_id": "SJ_00061",
+      "observed_rentals": 413
+    },
+    {
+      "station_id": "SJ_00065",
+      "observed_rentals": 181
+    },
+    {
+      "station_id": "SJ_00067",
+      "observed_rentals": 210
+    },
+    {
+      "station_id": "SJ_00101",
+      "observed_rentals": 23
+    },
+    {
+      "station_id": "SJ_00103",
+      "observed_rentals": 330
+    },
+    {
+      "station_id": "SJ_00120",
+      "observed_rentals": 48
+    },
+    {
+      "station_id": "SJ_00133",
+      "observed_rentals": 8
+    },
+    {
+      "station_id": "SJ_00150",
+      "observed_rentals": 427
+    },
+    {
+      "station_id": "SJ_00152",
+      "observed_rentals": 491
+    },
+    {
+      "station_id": "SJ_00168",
+      "observed_rentals": 44
+    },
+    {
+      "station_id": "SJ_00172",
+      "observed_rentals": 53
+    },
+    {
+      "station_id": "SJ_00179",
+      "observed_rentals": 70
+    },
+    {
+      "station_id": "SJ_00184",
+      "observed_rentals": 313
+    },
+    {
+      "station_id": "SJ_00185",
+      "observed_rentals": 71
+    },
+    {
+      "station_id": "SJ_00189",
+      "observed_rentals": 356
+    },
+    {
+      "station_id": "SJ_00193",
+      "observed_rentals": 400
+    },
+    {
+      "station_id": "SJ_00200",
+      "observed_rentals": 420
+    },
+    {
+      "station_id": "SJ_00201",
+      "observed_rentals": 469
+    },
+    {
+      "station_id": "SJ_00202",
+      "observed_rentals": 455
+    },
+    {
+      "station_id": "SJ_00208",
+      "observed_rentals": 546
+    },
+    {
+      "station_id": "SJ_00214",
+      "observed_rentals": 204
+    },
+    {
+      "station_id": "SJ_00216",
+      "observed_rentals": 3
+    },
+    {
+      "station_id": "SJ_00217",
+      "observed_rentals": 42
+    },
+    {
+      "station_id": "SJ_00233",
+      "observed_rentals": 197
+    },
+    {
+      "station_id": "SJ_00239",
+      "observed_rentals": 38
+    },
+    {
+      "station_id": "SJ_00241",
+      "observed_rentals": 243
+    },
+    {
+      "station_id": "SJ_00243",
+      "observed_rentals": 264
+    },
+    {
+      "station_id": "SJ_00246",
+      "observed_rentals": 496
+    },
+    {
+      "station_id": "SJ_00261",
+      "observed_rentals": 268
+    },
+    {
+      "station_id": "SJ_00263",
+      "observed_rentals": 72
+    },
+    {
+      "station_id": "SJ_00264",
+      "observed_rentals": 47
+    },
+    {
+      "station_id": "SJ_00269",
+      "observed_rentals": 63
+    },
+    {
+      "station_id": "SJ_00276",
+      "observed_rentals": 31
+    },
+    {
+      "station_id": "SJ_00277",
+      "observed_rentals": 155
+    },
+    {
+      "station_id": "SJ_00286",
+      "observed_rentals": 119
+    },
+    {
+      "station_id": "SJ_00289",
+      "observed_rentals": 541
+    },
+    {
+      "station_id": "SJ_00291",
+      "observed_rentals": 71
+    },
+    {
+      "station_id": "SJ_00325",
+      "observed_rentals": 80
+    },
+    {
+      "station_id": "SJ_00327",
+      "observed_rentals": 156
+    },
+    {
+      "station_id": "SJ_00328",
+      "observed_rentals": 211
+    },
+    {
+      "station_id": "SJ_00337",
+      "observed_rentals": 372
+    },
+    {
+      "station_id": "SJ_00345",
+      "observed_rentals": 66
+    },
+    {
+      "station_id": "SJ_00348",
+      "observed_rentals": 189
+    },
+    {
+      "station_id": "SJ_00379",
+      "observed_rentals": 59
+    },
+    {
+      "station_id": "SJ_00381",
+      "observed_rentals": 19
+    },
+    {
+      "station_id": "SJ_00394",
+      "observed_rentals": 92
+    },
+    {
+      "station_id": "SJ_00398",
+      "observed_rentals": 215
+    },
+    {
+      "station_id": "SJ_00410",
+      "observed_rentals": 165
+    },
+    {
+      "station_id": "SJ_00427",
+      "observed_rentals": 32
+    },
+    {
+      "station_id": "SJ_00429",
+      "observed_rentals": 260
+    },
+    {
+      "station_id": "SJ_00434",
+      "observed_rentals": 165
+    },
+    {
+      "station_id": "SJ_00450",
+      "observed_rentals": 350
+    },
+    {
+      "station_id": "SJ_00476",
+      "observed_rentals": 112
+    },
+    {
+      "station_id": "SJ_00484",
+      "observed_rentals": 246
+    },
+    {
+      "station_id": "SJ_00493",
+      "observed_rentals": 193
+    },
+    {
+      "station_id": "SJ_00496",
+      "observed_rentals": 142
+    },
+    {
+      "station_id": "SJ_00499",
+      "observed_rentals": 250
+    },
+    {
+      "station_id": "SJ_00501",
+      "observed_rentals": 385
+    },
+    {
+      "station_id": "SJ_00508",
+      "observed_rentals": 44
+    },
+    {
+      "station_id": "SJ_00511",
+      "observed_rentals": 395
+    },
+    {
+      "station_id": "SJ_00520",
+      "observed_rentals": 252
+    },
+    {
+      "station_id": "SJ_00521",
+      "observed_rentals": 141
+    },
+    {
+      "station_id": "SJ_00523",
+      "observed_rentals": 141
+    },
+    {
+      "station_id": "SJ_00524",
+      "observed_rentals": 132
+    },
+    {
+      "station_id": "SJ_00531",
+      "observed_rentals": 155
+    },
+    {
+      "station_id": "SJ_00533",
+      "observed_rentals": 41
+    },
+    {
+      "station_id": "SJ_00549",
+      "observed_rentals": 27
+    },
+    {
+      "station_id": "SJ_00556",
+      "observed_rentals": 319
+    },
+    {
+      "station_id": "SJ_00574",
+      "observed_rentals": 154
+    },
+    {
+      "station_id": "SJ_00605",
+      "observed_rentals": 329
+    },
+    {
+      "station_id": "SJ_00612",
+      "observed_rentals": 117
+    },
+    {
+      "station_id": "SJ_00615",
+      "observed_rentals": 138
+    },
+    {
+      "station_id": "SJ_00633",
+      "observed_rentals": 77
+    },
+    {
+      "station_id": "SJ_00662",
+      "observed_rentals": 56
+    },
+    {
+      "station_id": "SJ_00664",
+      "observed_rentals": 527
+    },
+    {
+      "station_id": "SJ_00665",
+      "observed_rentals": 82
+    },
+    {
+      "station_id": "SJ_00782",
+      "observed_rentals": 34
+    },
+    {
+      "station_id": "SJ_00785",
+      "observed_rentals": 42
+    },
+    {
+      "station_id": "SJ_00786",
+      "observed_rentals": 210
+    },
+    {
+      "station_id": "SJ_00787",
+      "observed_rentals": 32
+    }
+  ]
+}

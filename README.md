@@ -53,6 +53,8 @@
    - 대중교통 앵커 500m 밖에 있으면서 실제 이용량이 있는 취약 대여소를 찾습니다.
    - 기존 대여소 300m 밖 격자에서 신규 설치 후보를 만들고 접근 공백·주변 수요·시설 정보를 함께 평가합니다.
    - 후보 선택 시 300m 버퍼 합집합을 이용해 추가 커버 면적을 계산합니다.
+   - 후보 생성 변형 비교·별도 검토 순서·월별 순위와 오전/오후 반복 불균형을 확인합니다. 기존 운영 점수는 유지합니다.
+   - 서울 거치대 수를 대여소 상세·후보 주변 공급 규모의 참고 정보로 보여 주며, 실제 재고와 구분합니다.
 
 3. **자전거 이용 분석**
    - 대여소별 수요, 시간대 패턴, K-means 군집, Cosine 유사도, OD 연결을 분석합니다.
@@ -163,7 +165,7 @@
 
 복구 반경은 300m, 매칭은 일대일입니다. 거리는 **복구된 쌍에 한정**하며 전체 목표의 평균 오차가 아닙니다. 서울은 기존 점수보다 낮았고 대전은 수요만 기준과 같았습니다. 무작위·공간 블록 평가까지 일관되게 우수하지 않아 운영 추천을 교체하지 않았습니다. [전체 fold·베이스라인·실패 단계](docs/README_EVIDENCE_20261123.json) · [해석](docs/README_RELIABILITY.md#방법-검증)
 
-아직 미완료인 검증은 실제 설치 후 이용 변화, 실측 환승·통행시간, 과거 위치 동일성, 재고·거치 용량입니다. 검증되지 않은 항목을 완료 수치로 채우지 않습니다.
+아직 미완료인 검증은 실제 설치 후 이용 변화, 실측 환승·통행시간, 과거 위치 동일성, 시점별 재고와 현장 수용 능력입니다. 서울 거치대 스냅샷은 확보했으나 실제 운영 재고를 검증한 것은 아닙니다. 검증되지 않은 항목을 완료 수치로 채우지 않습니다.
 
 ### 추가 검증의 현재 도달 범위
 
@@ -173,6 +175,8 @@
 | 서울 환승 여정 | 공식 2025-09-30 시간표 기반 대표 6여정·18개 가정 조합 | 12월 실제 시행·실측 환승 시간은 미확인. [기록](docs/SCREEN_EVIDENCE_20261123.md) |
 | 기존 개설 전후 관측 | 기준을 통과한 서울 55개 개설 사례 | 비교지역 변화와의 차이이며 제안 후보의 인과 효과가 아님. [기록](docs/visibility-20261123/opening-events.json) |
 | Solar 사실성 보호 | 111개 통제 문장 회귀·실제 오류 응답 보류 검사 | 외부 독립 정확도나 전체 자유 서술의 사실성을 보장하지 않음. [기록](docs/COMPLETION_AUDIT_20261123.md) |
+| 서울 거치대 자료 | 2,799개 중 이름·좌표 조건으로 2,680개 연결, 119개 미연결 사유 공개 | 팀 업로드 2025-12 시설 스냅샷이며 실제 가용 자전거·부족 대수와 다름. [기록](docs/SEOUL_CAPACITY_20261128.md) |
+| 후보 생성 변형 비교 | 공통·개별 6범위의 600개 가림 사례에서 기준선과 2개 변형 비교 | 이미 탐색한 자료의 재사용이며 새 미사용 기간의 독립 검증이 아님. [기록](docs/PLANNING_UPGRADES_20261128.md) |
 
 ## 6. 데이터 범위와 한계
 
@@ -334,6 +338,13 @@ python -m scripts.validate.build_conclusion
 
 배치마다 원본·보조 자료와 선행 결과가 필요합니다. 전체 수집이나 외부 모델 호출을 자동으로 실행하지 않습니다. [추가 연구](docs/advanced-research-20261123/REPORT.md) · [완료 범위와 필요 자료](docs/COMPLETION_AUDIT_20261123.md) · [화면별 근거](docs/SCREEN_EVIDENCE_20261123.md)
 
+조회 번들은 로컬 전용인 `data/derived/planning-upgrades/`, `data/derived/station-capacity/`에 생성합니다. 이 디렉터리는 Git에서 제외합니다. 이미 검증한 입력을 준비한 환경에서만 아래 명령으로 갱신하며, 다른 입력을 이전 버전으로 대체하지 않습니다.
+
+```bash
+python -m scripts.preprocess.update_planning_analysis --refresh
+python -m scripts.preprocess.precompute_seoul_capacity
+```
+
 ### 준비 상태와 문제 해결
 
 | 증상 | 확인 방법 |
@@ -348,7 +359,7 @@ python -m scripts.validate.build_conclusion
 
 [![checks](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml)
 
-실제 로컬 데이터가 있는 현재 프로젝트는 **241 passed**, 원본·처리 DB를 제외한 공개 복제본은 **206 passed, 35 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
+실제 로컬 데이터가 있는 현재 프로젝트는 **332 passed**, 원본·처리 DB를 제외한 공개 복제본은 **293 passed, 39 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
 
 ```bash
 export PYTHONPATH=.
@@ -399,6 +410,7 @@ GitHub Actions는 push·pull request마다 백엔드 테스트, 노트북 실행
 | [빅데 폴더 안내](빅데/README.md) · [첨부 목록](docs/LOCAL_ATTACHMENTS.json) | 로컬 보관 수업 보고서·원본의 파일명·해시 |
 | [기간 구분·발표 문구](docs/REPORT_PERIODS.md) | 이전 보고서와 서비스 수치의 혼용 방지 |
 | [최신 결론·추가 검증](docs/conclusion-20261123/REPORT.md) · [추가 연구](docs/advanced-research-20261123/REPORT.md) · [화면 근거](docs/SCREEN_EVIDENCE_20261123.md) | 전체기간 분석·최적화·원본 Spark·서울 환승·개설 관측 |
+| [후보·시간대·버전 갱신](docs/PLANNING_UPGRADES_20261128.md) · [서울 거치대](docs/SEOUL_CAPACITY_20261128.md) | 후보 생성 탐색·월별 순위·오전/오후 지도·시설 정보의 출처와 한계 |
 | [기능 보완 기록](docs/RELEASE_NOTES_20261120.md) | 이전 README의 변경 이력 |
 | [단계별 기록 3](docs/DEVELOPMENT_LOG_STAGE3.md) · [단계별 기록 4](docs/DEVELOPMENT_LOG_STAGE4.md) | 개발 진행 보고. 주차별 보고서로 분류된 별도 공개 파일은 없음 |
 | [분석 수식](docs/FINAL_ANALYSIS_FORMULAS.md) · [최종 검증](docs/FINAL_ANALYSIS_VALIDATION.md) | 지표 정의와 당시 검산 |

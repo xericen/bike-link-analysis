@@ -1,0 +1,38 @@
+[
+  {
+    "city": "all",
+    "scope": "common",
+    "status": 200,
+    "seconds": 0.5579507958609611,
+    "start": "2025-12-01",
+    "end": "2025-12-31",
+    "cities": 3
+  },
+  {
+    "city": "seoul",
+    "scope": "individual",
+    "status": 200,
+    "seconds": 0.05323224002495408,
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "cities": 1
+  },
+  {
+    "city": "daejeon",
+    "scope": "individual",
+    "status": 200,
+    "seconds": 0.039450570940971375,
+    "start": "2024-08-01",
+    "end": "2026-10-31",
+    "cities": 1
+  },
+  {
+    "city": "sejong",
+    "scope": "individual",
+    "status": 200,
+    "seconds": 0.05337279592640698,
+    "start": "2020-01-01",
+    "end": "2025-12-31",
+    "cities": 1
+  }
+]

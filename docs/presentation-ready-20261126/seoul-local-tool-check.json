@@ -1,0 +1,136 @@
+{
+  "verification_mode": "local real tool execution and report construction; no LLM retry",
+  "metric": "pagerank",
+  "top": {
+    "station_id": "ST-2905",
+    "station_name": "한강공원 망원나들목",
+    "pagerank": 0.0024029,
+    "weighted_out_degree": 87628,
+    "weighted_in_degree": 92744,
+    "betweenness": 0.1818739
+  },
+  "report": {
+    "question_summary": "PageRank 한 곳",
+    "key_findings": [
+      {
+        "label": "ST-2905 pagerank",
+        "value": 0.0024029,
+        "unit": "지표",
+        "region_id": "seoul"
+      }
+    ],
+    "evidence": [
+      {
+        "tool": "get_centrality_ranking",
+        "arguments": {
+          "region_id": "seoul"
+        },
+        "result": {
+          "sources": [
+            {
+              "source_id": "seoul-individual-full",
+              "region_id": "seoul",
+              "dataset_name": "seoul 개별 이용이력 2025-01-01~2025-12-31",
+              "source_url": "https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do",
+              "date_start": "2025-01-01",
+              "date_end": "2025-12-31",
+              "collected_at": "2026-11-23T04:51:05.770010+00:00",
+              "verification_status": "VERIFIED",
+              "note": "출발 코호트 기준. 고정 위치/시설/앵커 참조 자료의 과거 동일성 미검증. 원본 지문 중복 제외. 재고 수량 미추정."
+            }
+          ],
+          "source_names": [
+            "seoul 개별 이용이력 2025-01-01~2025-12-31"
+          ],
+          "last_updated": "2026-11-23T04:51:05.770010+00:00",
+          "verification_status": "VERIFIED",
+          "available": true,
+          "rankings": [
+            {
+              "station_id": "ST-2905",
+              "station_name": "한강공원 망원나들목",
+              "pagerank": 0.0024029,
+              "weighted_out_degree": 87628,
+              "weighted_in_degree": 92744,
+              "betweenness": 0.1818739
+            }
+          ],
+          "pagerank_config": {
+            "directed": true,
+            "alpha": 0.85,
+            "tol": 1e-06,
+            "max_iter": 100,
+            "weight": "weight",
+            "self_loops": true,
+            "teleportation": "uniform",
+            "dangling": "uniform",
+            "initial_vector": "uniform",
+            "ranking_precision_decimals": 7,
+            "tie_breaker": "stable station input order after seven-decimal score rounding",
+            "edge_filter": "both endpoints in supplied station master; exclude X; positive trip_count only"
+          },
+          "valid_graph_nodes": 2757,
+          "valid_graph_edges": 975126,
+          "valid_graph_trip_count": 36156294,
+          "components": 1,
+          "betweenness_sample_nodes": 32,
+          "message": "PageRank·가중 차수는 연결 구조 지표이며 실제 대여량과 다릅니다. 매개 중심성은 표본 근사입니다.",
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "analysis_scope": "individual_full",
+          "precomputed": {
+            "read_only": true,
+            "revision": "d242f70d56bf206bc15b06e7e22b4cc8ca4c4a57de2983e1f4e001c823d91cb6",
+            "date_start": "2025-01-01",
+            "date_end": "2025-12-31"
+          },
+          "scope_note": "도시별 전체 관측기간. 다른 도시의 상이한 기간과 합산하지 않음. 고정 참조 위치의 과거 동일성 미검증.",
+          "metric": "pagerank"
+        }
+      }
+    ],
+    "algorithms": [
+      "pagerank"
+    ],
+    "station_roles": [],
+    "recommendations": [
+      {
+        "feature": "pagerank 상위 연결 대여소",
+        "evidence": "ST-2905 / pagerank 0.0024029",
+        "action": "해당 대여소의 운영 현황을 우선 모니터링하세요.",
+        "value": "연결 구조상 중요한 지점을 검토할 수 있습니다.",
+        "validation": "실제 재고와 장기간 이용 기록으로 운영 효과를 추가 검증해야 합니다."
+      }
+    ],
+    "limitations": [
+      "중심성은 이용량과 다른 지표입니다. 전체 비교는 공통 2025년12월이며 개별 분석은 해당 도시의 선택 전체 기간입니다."
+    ],
+    "sources": [
+      {
+        "dataset_name": "seoul 개별 이용이력 2025-01-01~2025-12-31",
+        "source_url": "https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do",
+        "verification_status": "VERIFIED"
+      }
+    ],
+    "periods": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "charts": [
+      {
+        "title": "ST-2905 등 pagerank 순위",
+        "kind": "ranking",
+        "metric": "pagerank",
+        "points": [
+          {
+            "station_id": "ST-2905",
+            "station_name": "한강공원 망원나들목",
+            "value": 0.0024029
+          }
+        ]
+      }
+    ],
+    "station_comparison": [],
+    "interpretation": ""
+  }
+}

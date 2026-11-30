@@ -1,0 +1,143 @@
+{
+  "basis": "provider audit for exactly three requests after reservation; Seoul client response missing",
+  "request_ids": [
+    "7b35d3cd372e4433b69a437f8d3e41b5",
+    "93493bde0f1a472584a2433c19af9ec6",
+    "f7c41a0ac6bc4afbbbd61420cc75df3f"
+  ],
+  "seoul_request_id": "93493bde0f1a472584a2433c19af9ec6",
+  "events": [
+    {
+      "timestamp": "2026-11-26T06:32:23.167325+00:00",
+      "request_id": "93493bde0f1a472584a2433c19af9ec6",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "pending",
+      "usage": null
+    },
+    {
+      "timestamp": "2026-11-26T06:32:24.140658+00:00",
+      "request_id": "93493bde0f1a472584a2433c19af9ec6",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "completed",
+      "usage": {
+        "prompt_tokens": 4978,
+        "completion_tokens": 71,
+        "total_tokens": 5049
+      },
+      "http_status": 200,
+      "response_id": "54efce71-7790-42ae-8df0-e78c4309c999",
+      "model": "solar-mini4-260922",
+      "finish_reason": "tool_calls"
+    },
+    {
+      "timestamp": "2026-11-26T06:32:24.537621+00:00",
+      "request_id": "7b35d3cd372e4433b69a437f8d3e41b5",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "pending",
+      "usage": null
+    },
+    {
+      "timestamp": "2026-11-26T06:32:27.179297+00:00",
+      "request_id": "7b35d3cd372e4433b69a437f8d3e41b5",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "completed",
+      "usage": {
+        "prompt_tokens": 4979,
+        "completion_tokens": 128,
+        "total_tokens": 5107
+      },
+      "http_status": 200,
+      "response_id": "433b2ca1-9757-4857-8b9c-054ed276451b",
+      "model": "solar-mini4-260922",
+      "finish_reason": "tool_calls"
+    },
+    {
+      "timestamp": "2026-11-26T06:32:27.229416+00:00",
+      "request_id": "7b35d3cd372e4433b69a437f8d3e41b5",
+      "requested_model": "solar-mini4",
+      "call_number": 2,
+      "stage": "final_answer",
+      "state": "pending",
+      "usage": null
+    },
+    {
+      "timestamp": "2026-11-26T06:32:31.588315+00:00",
+      "request_id": "7b35d3cd372e4433b69a437f8d3e41b5",
+      "requested_model": "solar-mini4",
+      "call_number": 2,
+      "stage": "final_answer",
+      "state": "completed",
+      "usage": {
+        "prompt_tokens": 9662,
+        "completion_tokens": 202,
+        "total_tokens": 9864
+      },
+      "http_status": 200,
+      "response_id": "49322c0c-b883-4656-bc0f-ff949822845e",
+      "model": "solar-mini4-260922",
+      "finish_reason": "stop"
+    },
+    {
+      "timestamp": "2026-11-26T06:32:32.039898+00:00",
+      "request_id": "f7c41a0ac6bc4afbbbd61420cc75df3f",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "pending",
+      "usage": null
+    },
+    {
+      "timestamp": "2026-11-26T06:32:35.513459+00:00",
+      "request_id": "f7c41a0ac6bc4afbbbd61420cc75df3f",
+      "requested_model": "solar-mini4",
+      "call_number": 1,
+      "stage": "tool_selection",
+      "state": "completed",
+      "usage": {
+        "prompt_tokens": 4981,
+        "completion_tokens": 115,
+        "total_tokens": 5096
+      },
+      "http_status": 200,
+      "response_id": "27f84a68-5977-45ea-8a2d-58ef79002651",
+      "model": "solar-mini4-260922",
+      "finish_reason": "tool_calls"
+    },
+    {
+      "timestamp": "2026-11-26T06:32:35.776411+00:00",
+      "request_id": "f7c41a0ac6bc4afbbbd61420cc75df3f",
+      "requested_model": "solar-mini4",
+      "call_number": 2,
+      "stage": "final_answer",
+      "state": "pending",
+      "usage": null
+    },
+    {
+      "timestamp": "2026-11-26T06:32:37.818873+00:00",
+      "request_id": "f7c41a0ac6bc4afbbbd61420cc75df3f",
+      "requested_model": "solar-mini4",
+      "call_number": 2,
+      "stage": "final_answer",
+      "state": "completed",
+      "usage": {
+        "prompt_tokens": 6834,
+        "completion_tokens": 168,
+        "total_tokens": 7002
+      },
+      "http_status": 200,
+      "response_id": "da4592ec-7ac1-4c8f-b8ab-79ead724a7dc",
+      "model": "solar-mini4-260922",
+      "finish_reason": "stop"
+    }
+  ],
+  "known_total_tokens": 32118,
+  "new_model_retry_count": 0
+}

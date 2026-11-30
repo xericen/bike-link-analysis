@@ -8,6 +8,23 @@ def check(answer,evidence,context=None):
             for city in r.get("cities",[]):
                 for row in city.get("candidates",[]):known[row["site_id"]]=row
     failures=[];checked=0
+    if known:
+        for match in re.finditer(r"(grid-\d+-\d+)\x60?\s*[（(]([^）)\n]+)[）)]",answer):
+            row=known.get(match.group(1),{})
+            labels={str(row.get(k)) for k in ("district","candidate_name","site_name") if row.get(k)}
+            if match.group(2).strip() not in labels:
+                failures.append({"reason":"격자 후보에 확인되지 않은 장소명을 부여함","candidate_id":match.group(1)})
+        if re.search(r"(?:시|도시|지역)\s*전체(?:에서|의)?[^.\n]{0,35}가장\s*많",answer):
+            failures.append({"reason":"후보 점수 순위를 도시 전체 주변 수요 최댓값으로 바꿈"})
+        if "혼잡" in answer and "보정" in answer:
+            failures.append({"reason":"도구 근거에 없는 혼잡 보정 지도를 설명함"})
+
+    for call in evidence:
+        if call.get("tool")=="get_station_imbalance":
+            partial=any(isinstance(row.get("persistence_ratio"),(int,float)) and row["persistence_ratio"]<1 for row in call.get("result",{}).get("stations",[]))
+            for clause in re.split(r"\n|(?<=[.!?])\s+",answer):
+                if partial and re.search(r"평일\s*[\d,]+일.{0,20}주말\s*[\d,]+일.{0,20}모두\s*순유[출입]",clause) and not re.search(r"합계|총계|아닙|단정할 수 없",clause):
+                    failures.append({"reason":"평일·주말 합계의 방향을 모든 날짜의 지속으로 확대함"})
     clauses=re.split(r"\n|(?<=[.!?])\s+",answer)
     for clause in clauses:
         mentions=[(m.start(),m.group()) for m in re.finditer(r"(?:grid|격자)-\d+-\d+",clause)]

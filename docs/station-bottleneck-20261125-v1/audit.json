@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "baseline_parity_cases": 300,
+  "uniform_cases": 300,
+  "random_replicates": 30,
+  "protocol_sha256": "16b2ed41a1cf9068e0bb1eff1c77180f8dd4777ce1498b2ef48f567a6d5f62dd",
+  "artifacts": {
+    "protocol.json": "16b2ed41a1cf9068e0bb1eff1c77180f8dd4777ce1498b2ef48f567a6d5f62dd",
+    "daejeon-variant-registration.json": "7aa8850da179aed7571fa7bb21f2be6cfab315325270a93422511cfc2dc8a203",
+    "sejong-variant-registration.json": "f9403eb63a46bef0ad0edff1782205ff0877ff4ea90481cee848a8305b4a5c71",
+    "seoul-uniform-sample.json": "da259a28875b10311b561f45fcf2762088d1e8357d4c3b559425bae7e27f9fa2",
+    "seoul-variant-registration.json": "0e3f950486a87d647d4ba18946408d166f35c10ff50a6cc214189ae7e9b239ff",
+    "sejong-raw.json": "ba873ba6045c2d923d2244023dac2ff8746de770b99bf47f0b05c73c4426af37",
+    "summary.json": "903d818dcf09bda1b13103723dc2f0beb04b68a148df92039bd590a115dc65a8",
+    "registered-thresholds.json": "f7798b52013eef68b48345e44c6ffb52c209745ced35ba549e36f3264832a097",
+    "seoul-raw.json": "629392929d20bb9da501fbf618df2a6ce9c00a0938a64dbc65fd1f6e15a41873",
+    "daejeon-uniform-sample.json": "e6e4777e82bcfb1fd9716626aa8e6fdb01f9892a558aba91adf747ea832f5952",
+    "daejeon-raw.json": "b1eb9de7582e2a0a99a5d8e14adde9ca4474c484c7d8be254ed1bd370ac2edf6",
+    "sejong-uniform-sample.json": "3b4b4c7c09012a7b7f987ceca11f00d20531fe3aee28b6da2bcc77d87c8cd8e1"
+  },
+  "original_inputs_unchanged": true,
+  "operational_update": false
+}

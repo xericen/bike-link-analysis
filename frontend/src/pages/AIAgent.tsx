@@ -32,15 +32,17 @@ export function AIAgent({regionId,filter}:{regionId:string;filter:DateFilter}) {
     const submitted=cityName(regionId)+' / 분석 기간: '+(filter.start||'확보된 전체 기간')+' ~ '+(filter.end||'최신 관측일')+'\n'+text
     const started=performance.now(), requestContext=context
     setError('');setLoading(true)
+    let waitTimer:ReturnType<typeof setTimeout>|undefined
     try {
       const station=params.get('station')
       const candidates=(params.get('candidates')||'').split(',').filter(Boolean)
-      const result=await api.chat(submitted,{region_ids:[regionId],date_start:filter.start,date_end:filter.end,
+      const pending=api.chat(submitted,{region_ids:[regionId],date_start:filter.start,date_end:filter.end,
         selected_station:station?{region_id:regionId,station_id:station}:null,
         selected_candidates:candidates.map(site_id=>({region_id:regionId,site_id}))})
+      const result=await Promise.race([pending,new Promise<ChatResult>((_,reject)=>{waitTimer=setTimeout(()=>reject(new Error("응답 대기 시간이 초과되었습니다. 서버 처리가 계속될 수 있으니 잠시 후 다시 시도해 주세요.")),55000)})])
       const message={question:submitted,result,executedAt:new Date().toLocaleString('ko-KR'),elapsed:(performance.now()-started)/1000,context:requestContext}
       setHistory(old=>{const next=[...old,message];setSelected(next.length-1);return next})
-    } catch(e){setError(e instanceof Error?e.message:'분석 요청 실패')} finally{setLoading(false)}
+    } catch(e){setError(e instanceof Error?e.message:'분석 요청 실패')} finally{if(waitTimer)clearTimeout(waitTimer);setLoading(false)}
   }
   const active=selected===null?undefined:history[selected], report=active?.result.report
   const hidden=candidates?.types.low_usage_high_connectivity[0], concentrated=candidates?.types.time_concentrated[0], imbalance=candidates?.types.persistent_imbalance[0]
@@ -63,14 +65,14 @@ export function AIAgent({regionId,filter}:{regionId:string;filter:DateFilter}) {
       <SectionCard title="질문 입력 및 실행 상태" note="버튼을 누를 때만 Solar 호출">
         <form className="report-question" onSubmit={e=>void submit(e)}><label className="sr-only" htmlFor="report-question">분석 질문</label><input id="report-question" value={question} onChange={e=>setQuestion(e.target.value)} placeholder={questions[0]} disabled={loading}/><button className="button-primary" disabled={loading||configured!==true||!question.trim()}>{loading?'분석 중…':'분석 실행 →'}</button></form>
         <div className="execution-state" role="status"><span className={active?'mini-status good':'mini-status'}>{loading?'분석 요청 및 도구 실행 중':active?'분석 실행 완료':'분석 실행 대기'}</span><span>소요 시간 {active?active.elapsed.toFixed(1)+'초':'—'}</span><span>실행 시각 {active?.executedAt||'—'}</span></div>
-        <div className="tool-tags">{(tools.length?tools:['get_hidden_hubs','get_station_imbalance','get_station_role_history']).map(x=><RoleTag key={x}>{x}</RoleTag>)}</div>
-        {!active&&<p className="muted">위 태그는 사용 가능한 도구 예시입니다. 실제 사용 도구는 실행 후 표시됩니다.</p>}
+        <div className="tool-tags">{(active?tools:['get_hidden_hubs','get_station_imbalance','get_station_role_history']).map(x=><RoleTag key={x}>{x}</RoleTag>)}</div>
+        {active&&!tools.length&&<p className="muted">실행된 분석 도구가 없습니다. 질문·자료 범위 안내를 확인해 주세요.</p>}{!active&&<p className="muted">위 태그는 사용 가능한 도구 예시입니다. 실제 사용 도구는 실행 후 표시됩니다.</p>}
         {configured===false&&<div className="notice">UPSTAGE_API_KEY 설정이 필요합니다. 생성된 AI 결과를 대신 표시하지 않습니다.</div>}
         {active&&active.context!==context&&<div className="notice">아래 보고서는 이전 도시 또는 기간의 실행 결과입니다. 현재 조건으로 보려면 다시 분석하세요.</div>}
         {loading&&<Skeleton rows={2}/>}
         {error&&<ErrorBox message={error}/>}
       </SectionCard>
-      <SectionCard title="Solar AI 분석 결과" note={active?.result.model||'실행 전 · 보고서 구성 미리보기'}>
+      <SectionCard title="Solar AI 분석 결과" note={active?(active.result.model||'질문·자료 범위 안내'):'실행 전 · 보고서 구성 미리보기'}>
         {active&&<div className="report-question-summary">{active.question}</div>}
         <ReportBlock icon="✦" title="핵심 발견" items={report?.key_findings.map(x=>x.label+': '+number(x.value)+' '+x.unit+(x.period?' · '+x.period:''))||[]}/>
         <ReportBlock icon="◷" title="분석 대상 및 기간" items={report?['요청: '+active?.question,'분석 기간: '+(report.periods.join(' ~ ')||'확인된 기간 없음')]:[]}/>
@@ -78,9 +80,9 @@ export function AIAgent({regionId,filter}:{regionId:string;filter:DateFilter}) {
         <ReportBlock icon="◎" title="운영상 우선 검토 대상" items={report?.recommendations.map(x=>x.feature+' · '+x.action+' / 근거: '+x.evidence)||[]}/>
         <ReportBlock icon="◇" title="추가 검증 필요 사항" items={report?.recommendations.map(x=>x.validation)||[]}/>
         <ReportBlock icon="ⓘ" title="데이터 출처 및 한계" items={report?[...report.sources.map(x=>x.dataset_name+' · '+x.verification_status),...report.limitations]:[]}/>
-        {active&&<><details open><summary>Solar 원문 응답과 운영 검토 의견</summary><div className="agent-answer">{active.result.answer}</div></details>
+        {active&&<><details open><summary>분석 결과와 운영 검토 의견</summary><div className="agent-answer">{active.result.answer}</div>{active.result.suggested_questions&&<div className="question-presets">{active.result.suggested_questions.map(q=><button key={q} onClick={()=>setQuestion(q)}>{q}</button>)}</div>}</details>
           {active.result.grounding_validation&&<div className="notice"><b>{active.result.grounding_validation.passed?'응답 수치 대조 통과':'응답 수치 불일치 · 검토 필요'}</b><p>검사 {active.result.grounding_validation.checked_numeric_tokens}개 · 일치 {active.result.grounding_validation.matched_numeric_tokens}개</p>{!active.result.grounding_validation.passed&&<p>불일치: {active.result.grounding_validation.unmatched_numeric_tokens.join(', ')}</p>}<p>{active.result.grounding_validation.method}</p></div>}
-          <p className="muted">실제 API 호출 1회 · 도구 {active.result.evidence.length}건 · 사용 토큰 {number(active.result.usage.total_tokens)} (입력 {number(active.result.usage.prompt_tokens)} / 출력 {number(active.result.usage.completion_tokens)})</p>
+          <p className="muted">{active.result.answer_basis==='scope_guidance'?'질문·자료 범위 안내':'Solar 요청 결과'} · 도구 {active.result.evidence.length}건 · 사용 토큰 {number(active.result.usage.total_tokens)} (입력 {number(active.result.usage.prompt_tokens)} / 출력 {number(active.result.usage.completion_tokens)})</p>
           {report?.sources.map((x,i)=>x.source_url?<p key={i} className="muted"><a href={x.source_url} target="_blank" rel="noreferrer">{x.dataset_name} ↗</a></p>:null)}
         </>}
       </SectionCard>

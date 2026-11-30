@@ -1,0 +1,70 @@
+{
+  "candidate_count": 15,
+  "submitted_records": 0,
+  "file_checks_passed": 0,
+  "verified": false,
+  "records": [],
+  "pending": [
+    {
+      "city": "seoul",
+      "site_id": "grid-961000-1952500"
+    },
+    {
+      "city": "seoul",
+      "site_id": "grid-961500-1952500"
+    },
+    {
+      "city": "seoul",
+      "site_id": "grid-942000-1946000"
+    },
+    {
+      "city": "seoul",
+      "site_id": "grid-960000-1954500"
+    },
+    {
+      "city": "seoul",
+      "site_id": "grid-961000-1955500"
+    },
+    {
+      "city": "daejeon",
+      "site_id": "grid-987000-1811500"
+    },
+    {
+      "city": "daejeon",
+      "site_id": "grid-987500-1816500"
+    },
+    {
+      "city": "daejeon",
+      "site_id": "grid-986500-1811000"
+    },
+    {
+      "city": "daejeon",
+      "site_id": "grid-989000-1812000"
+    },
+    {
+      "city": "daejeon",
+      "site_id": "grid-988500-1814000"
+    },
+    {
+      "city": "sejong",
+      "site_id": "grid-981000-1830000"
+    },
+    {
+      "city": "sejong",
+      "site_id": "grid-980000-1832500"
+    },
+    {
+      "city": "sejong",
+      "site_id": "grid-980500-1843500"
+    },
+    {
+      "city": "sejong",
+      "site_id": "grid-982000-1844000"
+    },
+    {
+      "city": "sejong",
+      "site_id": "grid-982000-1843500"
+    }
+  ],
+  "note": "빈 확인표는 방문 증거가 아닙니다. 제출 파일 검사 통과도 현장·인과 검증 완료를 뜻하지 않습니다."
+}

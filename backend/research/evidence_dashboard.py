@@ -93,6 +93,7 @@ def build(city):
        "reason":"검사에 없는 표현까지 모두 증명하지는 못합니다. 발견된 오류를 사용한 회귀검사여서 독립 평가 정확도로 일반화할 수 없습니다.",
        "next":"새 독립 질문과 검토 기준으로 평가 범위를 넓혀야 합니다. 통과하지 못한 서술은 현재도 보류합니다.",
        "source_url":None,"source_label":None}]
+    enrich_blockers(blockers, seoul_version)
     return {"scope_label":("세 도시" if city=="all" else NAMES[city])+"의 별도 분석·검증 기록",
       "spark":{"rows":spark,"raw_total":sum(r["raw_rows"] for r in spark),"valid_total":sum(r["valid_rows"] for r in spark),
         "excluded_total":sum(r["excluded_rows"]+r["duplicate_rows"] for r in spark),"files":sum(r["files"] for r in spark),
@@ -100,3 +101,46 @@ def build(city):
         "note":"도시별 확보 전체기간의 처리 검증입니다. 서로 다른 기간의 이용량을 도시 성과로 비교하지 않습니다. 단일 서버local[2], 기존 운영DB 보존."},
       "solar":solar,"methods":methods,"seoul_transfer":transfer,"seoul_transfer_rows":transfer_rows,"transfer_sensitivity_rows":sensitivity_rows,
       "opening":opening,"blockers":blockers,"operational_update":False,"field_verified":False}
+
+def enrich_blockers(blockers, seoul_version):
+    base=ROOT/"docs/verification-20261124"
+    source=read(base/"source-audit.json")
+    intake=read(base/"evidence-intake.json")
+    opening=read(base/"opening-robustness.json")
+    solar=read(base/"solar-new-summary.json")
+    by_key={r["key"]:r for r in blockers}
+    if source:
+        row=by_key["journeys"]
+        row["status"]="원본 누락 재검사"
+        row["checks"]=[
+          {"label":"공식 원본 재검사","value":format(source["raw_rows"],",")+"행 중 요일 누락 "+format(source["missing_weekday_rows"],",")+"행. 평일로 임의 보완하지 않았습니다."},
+          {"label":"서울 시행일","value":"공식 공개 목록은 2025-09-30 파일입니다. 12월 시행 이력은 여전히 미확인입니다."},
+          {"label":"세종 BRT","value":"정류장 순번·좌표와 출발표는 확보했지만 중간 도착시각을 보간해 만들지 않았습니다."}]
+        row["next"]="선택 기간을 포함하는 시행 시작·종료일, 요일 정의, 중간 정류장 시각과 공식 원본을 제출하면 파일·기간 검사를 실행할 수 있습니다."
+    if intake:
+        row=by_key["field"]
+        row["checks"]=[
+          {"label":"점검 대상","value":str(intake["candidate_count"])+"후보"},
+          {"label":"이번 증빙 제출","value":str(intake["submitted_records"])+"건. 방문·허가·과거 재고 자료가 아직 제공되지 않았습니다."},
+          {"label":"추가 구현","value":"증빙 종류별 필수값, 시행·재고 기간, 설치 전후 순서, 첨부 파일의 SHA-256을 검사합니다. 파일 검사 통과만으로 현장 검증 완료를 표시하지 않습니다."}]
+        row["template_url"]="/assets/bike-link/verification-20261124/evidence-template.json"
+    if opening and opening.get("source_revision")==seoul_version:
+        row=by_key["effects"]
+        row["status"]="사전 추세·가짜 시행일 점검"
+        row["done"]="기존 "+str(opening["case_count"])+"개 개설 사례에 사전 4주 추세, 사전 기간의 가짜 시행일 비교와 주간 블록 재표집을 추가했습니다."
+        row["checks"]=[
+          {"label":"가짜 시행일 보정 후 부호 변화","value":str(opening["sign_change_count"])+"/"+str(opening["case_count"])+"곳. 기존 관측 변화에 사전 추세가 섞일 수 있음을 보여 줍니다."},
+          {"label":"변동구간에 0 포함","value":str(opening["interval_contains_zero_count"])+"/"+str(opening["case_count"])+"곳"},
+          {"label":"해석 범위","value":opening["limitations"]}]
+        row["sensitivity_rows"]=opening["cases"]
+    if solar:
+        row=by_key["solar"]
+        row["status"]="신규 질문 추가 평가"
+        row["checks"]=[
+          {"label":"새 질문 실제 호출","value":str(solar["http_success_count"])+"/"+str(solar["scenario_count"])+"개 정상 응답"},
+          {"label":"원문 보류","value":str(solar["withheld_count"])+"개. 보류 뒤 도구값 요약과 원문을 따로 검토합니다."},
+          {"label":"보고된 토큰","value":format(solar["provider_tokens"],",")+"개. 청구 비용으로 환산하지 않았습니다."},
+          {"label":"평가 범위","value":solar["scope"]}]
+        if solar.get("manual_review_complete"):
+            row["checks"].append({"label":"문장별 검토","value":solar["review_summary"]})
+        row["next"]="평가 질문과 검사기 해시를 호출 전에 고정했습니다. 이번 표본에 맞춰 검사기를 수정하지 않았으며, 외부 독립 평가와 더 다양한 표현 검증은 계속 필요합니다."

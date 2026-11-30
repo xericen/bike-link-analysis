@@ -1,0 +1,28 @@
+{
+  "variant": {
+    "id": "legacy_equal_observed_p25",
+    "rule": "Replace fixed300m gate by city active-nearest p25 from this descriptive audit. All other rules fixed.",
+    "december_performance_evaluated": false,
+    "operational_adoption": false
+  },
+  "minimum_existing_distance_m": 101.64045265247333,
+  "distance_audit": {
+    "n": 2746,
+    "unordered_pairs": 3768885,
+    "pairs_under_300m": 2805,
+    "pair_ratio_under_300m": 0.0007442519471939314,
+    "nearest": {
+      "n": 2746,
+      "min": 14.64486644495161,
+      "p10": 59.62021789765505,
+      "p25": 101.64045265247333,
+      "median": 171.02331401943638,
+      "p75": 256.87712068673784,
+      "p90": 344.76055726911966,
+      "max": 1730.111930218543
+    },
+    "nearest_under_300m": 2294,
+    "definition": "경계 내 실제 대여·유효 좌표 대여소의 모든 비순서쌍. 자기 제외, 엄격한300m 미만."
+  },
+  "performance_evaluated": false
+}

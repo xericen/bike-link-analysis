@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "필수값과 첨부 파일을 실제 증빙으로 채우십시오. 이 양식은 증거가 아니며, 파일 검사 통과는 현장 진위나 인과 효과 검증을 뜻하지 않습니다.",
+  "records": [
+    {
+      "kind": "journeys",
+      "city": "seoul",
+      "effective_start": null,
+      "effective_end": null,
+      "weekday_definition": null,
+      "intermediate_times": null,
+      "source_url": null,
+      "attachments": []
+    },
+    {
+      "kind": "field",
+      "city": "seoul",
+      "site_id": "실제 후보 ID",
+      "visit_at": null,
+      "observer": null,
+      "path_passable": null,
+      "site_permission": null,
+      "attachments": []
+    },
+    {
+      "kind": "inventory",
+      "city": "seoul",
+      "station_id": null,
+      "period_start": null,
+      "period_end": null,
+      "capacity": null,
+      "inventory_log": null,
+      "attachments": []
+    },
+    {
+      "kind": "effects",
+      "city": "seoul",
+      "site_id": "실제 후보 ID",
+      "installed_at": null,
+      "comparison_region": null,
+      "before_start": null,
+      "before_end": null,
+      "after_start": null,
+      "after_end": null,
+      "confounders": null,
+      "attachments": []
+    }
+  ]
+}

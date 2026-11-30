@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "row_method_metric_checks": 6000,
+  "cases": 600,
+  "independent_distance_source": "read-only station_usage + fixed master; self-excluded nearest neighbor",
+  "independent_correlation": "Pearson of average ranks; no p-value",
+  "artifacts": {
+    "seoul-common.json": "5e5a5c38d21440d782a235147a9ef374101ba15adb01511ec16094db50c74bb4",
+    "seoul-common-sample.json": "80be1bc381175d8696ce87c68b88aa6a7ffefd1d89036e493fabbfda0ce65c15",
+    "seoul-individual.json": "f2cdf9edd5b0ad17cb3bd583f7ebb37794b9bc2061caea2dee949e3da4bc747e",
+    "seoul-individual-sample.json": "023241da5cdc00a3ad42f46cb652ec0f426d54c6c7bccc411600c6e2d5b738fc",
+    "daejeon-common.json": "3e4eeadfa98f2c16314872b9e08618ad774cac80dd59150cfb1249ef12beb4d1",
+    "daejeon-common-sample.json": "cbefbf7a2f0e3c560bac016ba9364beab8e15bd0aed49b91edac8b1df8496f68",
+    "daejeon-individual.json": "65d7a5311648bd3eadabcc78fc5f554020ec195fb571987e626a2827ec47a74e",
+    "daejeon-individual-sample.json": "52e65b638bf7c95a43c5f59c686ad9ecb7b56e2dcb07e8827256e06677214e9e",
+    "sejong-common.json": "45fb7f357e8f23f8b9e38f3a754b27f5c8d0a7eed016848655768e17b4fa5a6e",
+    "sejong-common-sample.json": "dc8c6402e9360cd4382e3451cca881109d456a0c1701d9e7db7ffbf1b806e9c6",
+    "sejong-individual.json": "5a2605ab135add9adbfd0ae5a83be1aa5ffb94f473251587193b220c20af8a00",
+    "sejong-individual-sample.json": "ba003bd85dfdc98f8ca2960e379b49925ff4cb65ecaee158d1de281c5496128d"
+  },
+  "audit_code_sha256": "eefcbc5f7343ac97ffb32aa1784d167c990961fd49fda760392259924d25b21b"
+}

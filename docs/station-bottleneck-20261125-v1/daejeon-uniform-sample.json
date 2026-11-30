@@ -1,0 +1,406 @@
+{
+  "seed": 20261126,
+  "eligible_n": 1372,
+  "targets": [
+    {
+      "station_id": "ST0021",
+      "rental_count": 182
+    },
+    {
+      "station_id": "ST0036",
+      "rental_count": 369
+    },
+    {
+      "station_id": "ST0064",
+      "rental_count": 391
+    },
+    {
+      "station_id": "ST0073",
+      "rental_count": 79
+    },
+    {
+      "station_id": "ST0079",
+      "rental_count": 444
+    },
+    {
+      "station_id": "ST0101",
+      "rental_count": 438
+    },
+    {
+      "station_id": "ST0105",
+      "rental_count": 214
+    },
+    {
+      "station_id": "ST0155",
+      "rental_count": 123
+    },
+    {
+      "station_id": "ST0176",
+      "rental_count": 144
+    },
+    {
+      "station_id": "ST0203",
+      "rental_count": 447
+    },
+    {
+      "station_id": "ST0236",
+      "rental_count": 228
+    },
+    {
+      "station_id": "ST0239",
+      "rental_count": 259
+    },
+    {
+      "station_id": "ST0262",
+      "rental_count": 247
+    },
+    {
+      "station_id": "ST0270",
+      "rental_count": 188
+    },
+    {
+      "station_id": "ST0281",
+      "rental_count": 96
+    },
+    {
+      "station_id": "ST0288",
+      "rental_count": 380
+    },
+    {
+      "station_id": "ST0294",
+      "rental_count": 12
+    },
+    {
+      "station_id": "ST0303",
+      "rental_count": 218
+    },
+    {
+      "station_id": "ST0315",
+      "rental_count": 357
+    },
+    {
+      "station_id": "ST0322",
+      "rental_count": 1061
+    },
+    {
+      "station_id": "ST0336",
+      "rental_count": 81
+    },
+    {
+      "station_id": "ST0340",
+      "rental_count": 205
+    },
+    {
+      "station_id": "ST0354",
+      "rental_count": 180
+    },
+    {
+      "station_id": "ST0392",
+      "rental_count": 826
+    },
+    {
+      "station_id": "ST0394",
+      "rental_count": 312
+    },
+    {
+      "station_id": "ST0410",
+      "rental_count": 743
+    },
+    {
+      "station_id": "ST0416",
+      "rental_count": 708
+    },
+    {
+      "station_id": "ST0435",
+      "rental_count": 242
+    },
+    {
+      "station_id": "ST0494",
+      "rental_count": 386
+    },
+    {
+      "station_id": "ST0505",
+      "rental_count": 833
+    },
+    {
+      "station_id": "ST0511",
+      "rental_count": 775
+    },
+    {
+      "station_id": "ST0532",
+      "rental_count": 137
+    },
+    {
+      "station_id": "ST0543",
+      "rental_count": 493
+    },
+    {
+      "station_id": "ST0561",
+      "rental_count": 49
+    },
+    {
+      "station_id": "ST0570",
+      "rental_count": 9
+    },
+    {
+      "station_id": "ST0577",
+      "rental_count": 152
+    },
+    {
+      "station_id": "ST0584",
+      "rental_count": 169
+    },
+    {
+      "station_id": "ST0605",
+      "rental_count": 36
+    },
+    {
+      "station_id": "ST0645",
+      "rental_count": 112
+    },
+    {
+      "station_id": "ST0647",
+      "rental_count": 36
+    },
+    {
+      "station_id": "ST0648",
+      "rental_count": 39
+    },
+    {
+      "station_id": "ST0660",
+      "rental_count": 158
+    },
+    {
+      "station_id": "ST0671",
+      "rental_count": 147
+    },
+    {
+      "station_id": "ST0673",
+      "rental_count": 158
+    },
+    {
+      "station_id": "ST0675",
+      "rental_count": 259
+    },
+    {
+      "station_id": "ST0678",
+      "rental_count": 37
+    },
+    {
+      "station_id": "ST0687",
+      "rental_count": 1265
+    },
+    {
+      "station_id": "ST0690",
+      "rental_count": 319
+    },
+    {
+      "station_id": "ST0694",
+      "rental_count": 16
+    },
+    {
+      "station_id": "ST0700",
+      "rental_count": 56
+    },
+    {
+      "station_id": "ST0734",
+      "rental_count": 253
+    },
+    {
+      "station_id": "ST0744",
+      "rental_count": 186
+    },
+    {
+      "station_id": "ST0752",
+      "rental_count": 145
+    },
+    {
+      "station_id": "ST0766",
+      "rental_count": 919
+    },
+    {
+      "station_id": "ST0781",
+      "rental_count": 293
+    },
+    {
+      "station_id": "ST0788",
+      "rental_count": 269
+    },
+    {
+      "station_id": "ST0796",
+      "rental_count": 283
+    },
+    {
+      "station_id": "ST0801",
+      "rental_count": 12
+    },
+    {
+      "station_id": "ST0819",
+      "rental_count": 176
+    },
+    {
+      "station_id": "ST0851",
+      "rental_count": 122
+    },
+    {
+      "station_id": "ST0852",
+      "rental_count": 72
+    },
+    {
+      "station_id": "ST0891",
+      "rental_count": 240
+    },
+    {
+      "station_id": "ST0904",
+      "rental_count": 251
+    },
+    {
+      "station_id": "ST0909",
+      "rental_count": 117
+    },
+    {
+      "station_id": "ST0925",
+      "rental_count": 438
+    },
+    {
+      "station_id": "ST0927",
+      "rental_count": 169
+    },
+    {
+      "station_id": "ST0941",
+      "rental_count": 301
+    },
+    {
+      "station_id": "ST0949",
+      "rental_count": 182
+    },
+    {
+      "station_id": "ST0958",
+      "rental_count": 577
+    },
+    {
+      "station_id": "ST0966",
+      "rental_count": 11
+    },
+    {
+      "station_id": "ST0980",
+      "rental_count": 26
+    },
+    {
+      "station_id": "ST0992",
+      "rental_count": 20
+    },
+    {
+      "station_id": "ST0999",
+      "rental_count": 59
+    },
+    {
+      "station_id": "ST1067",
+      "rental_count": 845
+    },
+    {
+      "station_id": "ST1080",
+      "rental_count": 251
+    },
+    {
+      "station_id": "ST1087",
+      "rental_count": 304
+    },
+    {
+      "station_id": "ST1100",
+      "rental_count": 319
+    },
+    {
+      "station_id": "ST1101",
+      "rental_count": 124
+    },
+    {
+      "station_id": "ST1106",
+      "rental_count": 85
+    },
+    {
+      "station_id": "ST1147",
+      "rental_count": 129
+    },
+    {
+      "station_id": "ST1161",
+      "rental_count": 2
+    },
+    {
+      "station_id": "ST1173",
+      "rental_count": 143
+    },
+    {
+      "station_id": "ST1186",
+      "rental_count": 8
+    },
+    {
+      "station_id": "ST1196",
+      "rental_count": 955
+    },
+    {
+      "station_id": "ST1207",
+      "rental_count": 106
+    },
+    {
+      "station_id": "ST1216",
+      "rental_count": 328
+    },
+    {
+      "station_id": "ST1265",
+      "rental_count": 38
+    },
+    {
+      "station_id": "ST1283",
+      "rental_count": 2
+    },
+    {
+      "station_id": "ST1308",
+      "rental_count": 84
+    },
+    {
+      "station_id": "ST1312",
+      "rental_count": 170
+    },
+    {
+      "station_id": "ST1325",
+      "rental_count": 73
+    },
+    {
+      "station_id": "ST1367",
+      "rental_count": 634
+    },
+    {
+      "station_id": "ST1377",
+      "rental_count": 100
+    },
+    {
+      "station_id": "ST1395",
+      "rental_count": 121
+    },
+    {
+      "station_id": "ST1404",
+      "rental_count": 124
+    },
+    {
+      "station_id": "ST1407",
+      "rental_count": 151
+    },
+    {
+      "station_id": "ST1438",
+      "rental_count": 195
+    },
+    {
+      "station_id": "ST1463",
+      "rental_count": 159
+    },
+    {
+      "station_id": "ST1506",
+      "rental_count": 154
+    },
+    {
+      "station_id": "ST1519",
+      "rental_count": 158
+    }
+  ]
+}

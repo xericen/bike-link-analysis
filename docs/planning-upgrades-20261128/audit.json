@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "version": "b48f52a3a65d17ba99bf2a1217fd6020d6d846d60ac985cb3e8fb43abfe7904c",
+  "masked_cases": 600,
+  "method_row_checks": 1800,
+  "baseline_and_audit_parity": true,
+  "operational_update": false,
+  "source_scope_count": 6
+}

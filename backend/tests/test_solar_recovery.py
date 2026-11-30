@@ -23,7 +23,7 @@ def test_actual_wrong_extremum_is_withheld():
     result = solar.finalize_answer("원 질문", old["answer"], old["evidence"], old["analysis_context"])
     assert result["answer_basis"] == "tool_summary"
     assert not result["semantic_validation"]["passed"]
-    assert "2026-10-02" in result["answer"] and "166657" in result["answer"]
+    assert "2026년 10월 2일" in result["answer"] and "166,657" in result["answer"]
 
 @pytest.mark.parametrize("answer,passed",[
     ("일별 최대는 2026-10-02의 10건입니다.",True),
@@ -50,7 +50,7 @@ def test_actual_day_count_no_false_rejection_and_fallback_has_counts():
     assert "926" in result["answer"] and "1322" in result["answer"]
     fallback = solar.finalize_answer("상세","999999건",old["evidence"],old["analysis_context"])
     assert fallback["answer_basis"] == "tool_summary"
-    assert all(value in fallback["answer"] for value in ("926","1322","31"))
+    assert all(value in fallback["answer"] for value in ("926","1,322","31"))
 
 def test_days_do_not_whitelist_unobserved_count_or_strip_negative_sign():
     calls = evidence()
@@ -87,7 +87,7 @@ def timeout():
 
 def test_final_timeout_preserves_tool_result_known_tokens_and_unknown_billing(monkeypatch,tmp_path):
     setup_client(monkeypatch,tmp_path,[completion(True),timeout()])
-    result=solar.chat("조회")
+    result=solar.chat("현황 조회")
     assert result["llm_status"]=="incomplete" and result["answer_basis"]=="tool_summary"
     assert "15" in result["answer"] and result["evidence"][0]["initiator"]=="solar"
     assert result["usage"]["total_tokens"]==12 and not result["usage_complete"]
@@ -100,7 +100,7 @@ def test_final_timeout_preserves_tool_result_known_tokens_and_unknown_billing(mo
 def test_selection_timeout_returns_audit_without_invented_usage(monkeypatch,tmp_path):
     setup_client(monkeypatch,tmp_path,[timeout()])
     with pytest.raises(HTTPException) as exc:
-        solar.chat("조회")
+        solar.chat("현황 조회")
     assert exc.value.status_code==504
     assert exc.value.detail["usage"]["total_tokens"]==0
     assert not exc.value.detail["usage_complete"]
@@ -109,10 +109,10 @@ def test_selection_timeout_returns_audit_without_invented_usage(monkeypatch,tmp_
 
 def test_success_has_two_http_responses_and_complete_usage(monkeypatch,tmp_path):
     captured=setup_client(monkeypatch,tmp_path,[completion(True),completion()])
-    result=solar.chat("조회")
+    result=solar.chat("현황 조회")
     assert result["usage_complete"] and result["usage"]["total_tokens"]==24
     assert [x["http_status"] for x in result["provider_calls"]]==[200,200]
-    assert captured[0]["tool_choice"]=="required" and captured[1]["tool_choice"]=="none"
+    assert captured[0]["tool_choice"]=="auto" and captured[1]["tool_choice"]=="none"
 
 def test_pagerank_avoids_hidden_hubs_and_betweenness(fixture_data,monkeypatch):
     def forbidden(*args,**kwargs):

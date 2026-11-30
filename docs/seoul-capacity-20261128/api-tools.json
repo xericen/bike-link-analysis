@@ -1,0 +1,72 @@
+{
+  "api": [
+    {
+      "start": "2025-12-01",
+      "seconds": 0.05571498302742839,
+      "version": "9808a1c2568ec185052e5aa8ad9ed0b46ceed959eb103aed4b463407a7a6c6fb",
+      "station": {
+        "station_id": "ST-10",
+        "station_name": "서교동 사거리",
+        "official_number": "108",
+        "rack_count": 10,
+        "rental_count": 612,
+        "return_count": 640,
+        "rentals_per_rack_per_observed_day": 1.974193548387097
+      },
+      "candidate1": {
+        "site_id": "grid-961000-1952500",
+        "rank": 1,
+        "station_count_500m": 2,
+        "rack_total_500m": 27,
+        "id_matched_station_count": 1
+      }
+    },
+    {
+      "start": "2025-01-01",
+      "seconds": 0.04250568011775613,
+      "version": "9808a1c2568ec185052e5aa8ad9ed0b46ceed959eb103aed4b463407a7a6c6fb",
+      "station": {
+        "station_id": "ST-10",
+        "station_name": "서교동 사거리",
+        "official_number": "108",
+        "rack_count": 10,
+        "rental_count": 14603,
+        "return_count": 15272,
+        "rentals_per_rack_per_observed_day": 4.000821917808219
+      },
+      "candidate1": {
+        "site_id": "grid-961000-1952500",
+        "rank": 1,
+        "station_count_500m": 2,
+        "rack_total_500m": 27,
+        "id_matched_station_count": 1
+      }
+    }
+  ],
+  "tool_checks": [
+    {
+      "tool": "get_station_details",
+      "capacity_available": true,
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ]
+    },
+    {
+      "tool": "get_site_planning",
+      "capacity_available": true,
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ]
+    },
+    {
+      "tool": "get_relocation_candidates",
+      "capacity_available": true,
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ]
+    }
+  ]
+}

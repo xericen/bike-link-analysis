@@ -1,0 +1,29 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "app": "react",
+      "width": 1440,
+      "padding": "32px",
+      "contentInset": 45
+    },
+    {
+      "app": "react",
+      "width": 390,
+      "padding": "20px",
+      "contentInset": 25
+    },
+    {
+      "app": "prepared",
+      "width": 1440,
+      "padding": "32px",
+      "contentInset": 45
+    },
+    {
+      "app": "prepared",
+      "width": 390,
+      "padding": "20px",
+      "contentInset": 25
+    }
+  ]
+}

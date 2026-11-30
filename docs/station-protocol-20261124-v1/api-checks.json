@@ -1,0 +1,82 @@
+[
+  {
+    "city": "all",
+    "scope": "common",
+    "attempt": 0,
+    "status": 200,
+    "seconds": 0.14310801401734352,
+    "start": "2025-12-01",
+    "end": "2025-12-31",
+    "rows": 3
+  },
+  {
+    "city": "all",
+    "scope": "common",
+    "attempt": 1,
+    "status": 200,
+    "seconds": 0.11333405692130327,
+    "start": "2025-12-01",
+    "end": "2025-12-31",
+    "rows": 3
+  },
+  {
+    "city": "seoul",
+    "scope": "individual",
+    "attempt": 0,
+    "status": 200,
+    "seconds": 0.02732069487683475,
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "rows": 1
+  },
+  {
+    "city": "seoul",
+    "scope": "individual",
+    "attempt": 1,
+    "status": 200,
+    "seconds": 0.03138242592103779,
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "rows": 1
+  },
+  {
+    "city": "daejeon",
+    "scope": "individual",
+    "attempt": 0,
+    "status": 200,
+    "seconds": 0.025706693064421415,
+    "start": "2024-08-01",
+    "end": "2026-10-31",
+    "rows": 1
+  },
+  {
+    "city": "daejeon",
+    "scope": "individual",
+    "attempt": 1,
+    "status": 200,
+    "seconds": 0.035573657834902406,
+    "start": "2024-08-01",
+    "end": "2026-10-31",
+    "rows": 1
+  },
+  {
+    "city": "sejong",
+    "scope": "individual",
+    "attempt": 0,
+    "status": 200,
+    "seconds": 0.02795117488130927,
+    "start": "2020-01-01",
+    "end": "2025-12-31",
+    "rows": 1
+  },
+  {
+    "city": "sejong",
+    "scope": "individual",
+    "attempt": 1,
+    "status": 200,
+    "seconds": 0.037284485064446926,
+    "start": "2020-01-01",
+    "end": "2025-12-31",
+    "rows": 1
+  }
+]

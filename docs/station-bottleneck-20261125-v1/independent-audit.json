@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "original_function_cases": 6,
+  "raw_rows_checked": 600,
+  "all_three_city_pair_counts_independent": true,
+  "audit_code_sha256": "c954b28eca30c9f58f90631c4722e17f1d08acd13347eb7b6c1d50d52fcd1165",
+  "operational_update": false
+}

@@ -1,3 +1,5 @@
+import {UsageDiscovery} from './UsageDiscovery'
+import {StationProtocol} from './StationProtocol'
 import {IndividualRecovery} from './IndividualRecovery'
 import {BreadthProgress} from './BreadthProgress'
 import {RecoveryProgress} from './RecoveryProgress'
@@ -20,6 +22,7 @@ export function MethodValidation({city}:{city:string}){
  <h2>이 추천은 얼마나 믿을 수 있나요?</h2>
  <p>{city==='all'?'기본 검증은 공통 2025년 12월 자료입니다. 추가 실험은 별도 기간으로 구분해 표시합니다.':'선택 도시의 보유 전체 기간·도시 전역을 조회합니다.'}</p>
  {error?<p role="alert">{error}<button onClick={()=>setRetry(v=>v+1)}>다시 조회</button></p>:!report?<p role="status">오프라인 검증 결과를 조회 중입니다…</p>:<>
+ <UsageDiscovery data={report.usage_discovery}/><StationProtocol data={report.station_protocol}/>
  <BreadthProgress data={report.breadth_evaluation}/>
  <div className={report.breadth_evaluation?.available?"advanced-improvement":""}><RecoveryProgress data={report.recovery_evaluation}/></div>
  <p>아래는 기존 방법의 12월 점검입니다. 위의 다방법 탐색 결과와 구분합니다.</p>

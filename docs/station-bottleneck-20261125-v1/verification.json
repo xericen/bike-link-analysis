@@ -1,0 +1,21 @@
+{
+  "backend_tests": {
+    "passed": 276,
+    "warnings": 40,
+    "seconds": 23.34
+  },
+  "builds": {
+    "prepared": "passed",
+    "react": "TypeScript and Vite passed"
+  },
+  "baseline_parity_cases": 300,
+  "new_uniform_cases": 300,
+  "random_replicates": 30,
+  "independent_original_function_cases": 6,
+  "independent_pair_audits": 3,
+  "original_inputs_unchanged": true,
+  "december_variant_performance_run": false,
+  "holdout_run": false,
+  "operational_update": false,
+  "paid_solar_calls": 0
+}

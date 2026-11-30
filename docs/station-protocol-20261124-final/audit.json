@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "loo_cases": 600,
+  "methods": 5,
+  "independent_full_od_checks": 18,
+  "input_metadata_unchanged": true,
+  "operational_update": false,
+  "artifacts": {
+    "protocol.json": "be161004c17be7650a279dc5ff3c7878dd2304901b0b089f18158e4fb2515927",
+    "inputs.json": "5cee2909def479b1396ba6132e79f3896cb0cdc7941f8609b4f195e4e14a0fc1",
+    "summary.json": "af99ee09bdd4d2eb76f6eb95fb085977a16dc7a3dd3e9d0f6ff10608623d5639"
+  }
+}

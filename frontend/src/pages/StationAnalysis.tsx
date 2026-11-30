@@ -1,3 +1,4 @@
+import {CapacityContext} from '../components/CapacityContext'
 import { MonthlyTrends } from '../components/MonthlyTrends'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -88,6 +89,7 @@ function StationDetails({regionId,filter}:{regionId:string;filter:DateFilter}) {
         <ul className="summary-bullets"><li>{detail?.cluster?.description||'군집 설명을 확인 중입니다.'}</li><li>{groups?.confidence_warning||'군집은 운영 목적이나 인과 관계를 의미하지 않습니다.'}</li></ul>
       </SectionCard>
     </div>
+    <CapacityContext city={regionId} filter={filter} stationId={selected}/>
     <div className="grid-two"><SectionCard title="시간대별 이용 패턴" note="24시간 · 대여 / 반납 / 총 이용">{detail?<StationPatternChart station={detail.station}/>:<Skeleton rows={3}/>}</SectionCard>
     <SectionCard title="유사 대여소 TOP 5" note="코사인 유사도 · 최대 1">
       <SimpleDataTable headers={['순위','대여소 ID','대여소 위치 / 이름','코사인 유사도']} rows={(similar?.similar||[]).slice(0,5).map((x,i)=>[i+1,<button className="text-button" onClick={()=>setSelected(x.station_id)}>{x.station_id}</button>,x.station_name||'미확보',x.score.toFixed(3)])}/>

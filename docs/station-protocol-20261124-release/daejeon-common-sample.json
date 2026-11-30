@@ -1,0 +1,414 @@
+{
+  "period_start": "2025-12-01",
+  "period_end": "2025-12-31",
+  "sampling": {
+    "eligible": 1201,
+    "strata_count": 12,
+    "seed": 20261125,
+    "excluded_previously_evaluated": 171,
+    "n": 100,
+    "scheme": "rental tercile x 4 spatial sectors; equal allocation with small-stratum refill"
+  },
+  "targets": [
+    {
+      "station_id": "ST0006",
+      "observed_rentals": 329
+    },
+    {
+      "station_id": "ST0029",
+      "observed_rentals": 62
+    },
+    {
+      "station_id": "ST0077",
+      "observed_rentals": 42
+    },
+    {
+      "station_id": "ST0082",
+      "observed_rentals": 101
+    },
+    {
+      "station_id": "ST0092",
+      "observed_rentals": 184
+    },
+    {
+      "station_id": "ST0108",
+      "observed_rentals": 151
+    },
+    {
+      "station_id": "ST0117",
+      "observed_rentals": 340
+    },
+    {
+      "station_id": "ST0137",
+      "observed_rentals": 678
+    },
+    {
+      "station_id": "ST0151",
+      "observed_rentals": 744
+    },
+    {
+      "station_id": "ST0152",
+      "observed_rentals": 708
+    },
+    {
+      "station_id": "ST0155",
+      "observed_rentals": 123
+    },
+    {
+      "station_id": "ST0162",
+      "observed_rentals": 208
+    },
+    {
+      "station_id": "ST0178",
+      "observed_rentals": 52
+    },
+    {
+      "station_id": "ST0186",
+      "observed_rentals": 160
+    },
+    {
+      "station_id": "ST0196",
+      "observed_rentals": 572
+    },
+    {
+      "station_id": "ST0217",
+      "observed_rentals": 43
+    },
+    {
+      "station_id": "ST0237",
+      "observed_rentals": 288
+    },
+    {
+      "station_id": "ST0280",
+      "observed_rentals": 56
+    },
+    {
+      "station_id": "ST0287",
+      "observed_rentals": 355
+    },
+    {
+      "station_id": "ST0288",
+      "observed_rentals": 380
+    },
+    {
+      "station_id": "ST0297",
+      "observed_rentals": 44
+    },
+    {
+      "station_id": "ST0315",
+      "observed_rentals": 357
+    },
+    {
+      "station_id": "ST0320",
+      "observed_rentals": 1282
+    },
+    {
+      "station_id": "ST0327",
+      "observed_rentals": 578
+    },
+    {
+      "station_id": "ST0338",
+      "observed_rentals": 311
+    },
+    {
+      "station_id": "ST0421",
+      "observed_rentals": 110
+    },
+    {
+      "station_id": "ST0461",
+      "observed_rentals": 422
+    },
+    {
+      "station_id": "ST0478",
+      "observed_rentals": 75
+    },
+    {
+      "station_id": "ST0500",
+      "observed_rentals": 62
+    },
+    {
+      "station_id": "ST0507",
+      "observed_rentals": 392
+    },
+    {
+      "station_id": "ST0511",
+      "observed_rentals": 775
+    },
+    {
+      "station_id": "ST0517",
+      "observed_rentals": 108
+    },
+    {
+      "station_id": "ST0527",
+      "observed_rentals": 249
+    },
+    {
+      "station_id": "ST0559",
+      "observed_rentals": 36
+    },
+    {
+      "station_id": "ST0563",
+      "observed_rentals": 17
+    },
+    {
+      "station_id": "ST0568",
+      "observed_rentals": 28
+    },
+    {
+      "station_id": "ST0575",
+      "observed_rentals": 82
+    },
+    {
+      "station_id": "ST0580",
+      "observed_rentals": 29
+    },
+    {
+      "station_id": "ST0586",
+      "observed_rentals": 183
+    },
+    {
+      "station_id": "ST0596",
+      "observed_rentals": 114
+    },
+    {
+      "station_id": "ST0600",
+      "observed_rentals": 475
+    },
+    {
+      "station_id": "ST0624",
+      "observed_rentals": 24
+    },
+    {
+      "station_id": "ST0629",
+      "observed_rentals": 65
+    },
+    {
+      "station_id": "ST0656",
+      "observed_rentals": 65
+    },
+    {
+      "station_id": "ST0664",
+      "observed_rentals": 50
+    },
+    {
+      "station_id": "ST0675",
+      "observed_rentals": 259
+    },
+    {
+      "station_id": "ST0692",
+      "observed_rentals": 29
+    },
+    {
+      "station_id": "ST0695",
+      "observed_rentals": 58
+    },
+    {
+      "station_id": "ST0705",
+      "observed_rentals": 499
+    },
+    {
+      "station_id": "ST0709",
+      "observed_rentals": 121
+    },
+    {
+      "station_id": "ST0739",
+      "observed_rentals": 316
+    },
+    {
+      "station_id": "ST0757",
+      "observed_rentals": 11
+    },
+    {
+      "station_id": "ST0760",
+      "observed_rentals": 199
+    },
+    {
+      "station_id": "ST0761",
+      "observed_rentals": 34
+    },
+    {
+      "station_id": "ST0777",
+      "observed_rentals": 349
+    },
+    {
+      "station_id": "ST0795",
+      "observed_rentals": 162
+    },
+    {
+      "station_id": "ST0803",
+      "observed_rentals": 28
+    },
+    {
+      "station_id": "ST0804",
+      "observed_rentals": 168
+    },
+    {
+      "station_id": "ST0805",
+      "observed_rentals": 151
+    },
+    {
+      "station_id": "ST0817",
+      "observed_rentals": 211
+    },
+    {
+      "station_id": "ST0830",
+      "observed_rentals": 105
+    },
+    {
+      "station_id": "ST0832",
+      "observed_rentals": 98
+    },
+    {
+      "station_id": "ST0833",
+      "observed_rentals": 284
+    },
+    {
+      "station_id": "ST0881",
+      "observed_rentals": 232
+    },
+    {
+      "station_id": "ST0896",
+      "observed_rentals": 325
+    },
+    {
+      "station_id": "ST0935",
+      "observed_rentals": 85
+    },
+    {
+      "station_id": "ST0941",
+      "observed_rentals": 301
+    },
+    {
+      "station_id": "ST0948",
+      "observed_rentals": 82
+    },
+    {
+      "station_id": "ST0950",
+      "observed_rentals": 121
+    },
+    {
+      "station_id": "ST0959",
+      "observed_rentals": 160
+    },
+    {
+      "station_id": "ST0960",
+      "observed_rentals": 234
+    },
+    {
+      "station_id": "ST0971",
+      "observed_rentals": 18
+    },
+    {
+      "station_id": "ST0991",
+      "observed_rentals": 81
+    },
+    {
+      "station_id": "ST1010",
+      "observed_rentals": 117
+    },
+    {
+      "station_id": "ST1018",
+      "observed_rentals": 604
+    },
+    {
+      "station_id": "ST1030",
+      "observed_rentals": 570
+    },
+    {
+      "station_id": "ST1054",
+      "observed_rentals": 133
+    },
+    {
+      "station_id": "ST1103",
+      "observed_rentals": 523
+    },
+    {
+      "station_id": "ST1106",
+      "observed_rentals": 85
+    },
+    {
+      "station_id": "ST1109",
+      "observed_rentals": 290
+    },
+    {
+      "station_id": "ST1119",
+      "observed_rentals": 87
+    },
+    {
+      "station_id": "ST1147",
+      "observed_rentals": 129
+    },
+    {
+      "station_id": "ST1154",
+      "observed_rentals": 191
+    },
+    {
+      "station_id": "ST1155",
+      "observed_rentals": 933
+    },
+    {
+      "station_id": "ST1159",
+      "observed_rentals": 6
+    },
+    {
+      "station_id": "ST1166",
+      "observed_rentals": 6
+    },
+    {
+      "station_id": "ST1170",
+      "observed_rentals": 4
+    },
+    {
+      "station_id": "ST1216",
+      "observed_rentals": 328
+    },
+    {
+      "station_id": "ST1266",
+      "observed_rentals": 114
+    },
+    {
+      "station_id": "ST1283",
+      "observed_rentals": 2
+    },
+    {
+      "station_id": "ST1348",
+      "observed_rentals": 477
+    },
+    {
+      "station_id": "ST1436",
+      "observed_rentals": 248
+    },
+    {
+      "station_id": "ST1437",
+      "observed_rentals": 13
+    },
+    {
+      "station_id": "ST1447",
+      "observed_rentals": 119
+    },
+    {
+      "station_id": "ST1508",
+      "observed_rentals": 23
+    },
+    {
+      "station_id": "ST1512",
+      "observed_rentals": 25
+    },
+    {
+      "station_id": "ST1519",
+      "observed_rentals": 158
+    },
+    {
+      "station_id": "ST1525",
+      "observed_rentals": 2
+    },
+    {
+      "station_id": "ST1526",
+      "observed_rentals": 3
+    },
+    {
+      "station_id": "ST1527",
+      "observed_rentals": 10
+    }
+  ]
+}

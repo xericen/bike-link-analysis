@@ -1,0 +1,96 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "app": "react",
+      "city": "seoul",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2025-01-01 ~ 2025-12-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-961500-1952500"
+    },
+    {
+      "app": "react",
+      "city": "seoul",
+      "map_window": "evening",
+      "markers": 100
+    },
+    {
+      "app": "react",
+      "city": "daejeon",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2024-08-01 ~ 2026-10-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-987500-1816500"
+    },
+    {
+      "app": "react",
+      "city": "daejeon",
+      "map_window": "evening",
+      "markers": 1
+    },
+    {
+      "app": "react",
+      "city": "sejong",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2020-01-01 ~ 2025-12-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-980000-1832500"
+    },
+    {
+      "app": "react",
+      "city": "sejong",
+      "map_window": "evening",
+      "markers": 22
+    },
+    {
+      "app": "prepared",
+      "city": "seoul",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2025-01-01 ~ 2025-12-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-961500-1952500"
+    },
+    {
+      "app": "prepared",
+      "city": "seoul",
+      "map_window": "evening",
+      "markers": 100
+    },
+    {
+      "app": "prepared",
+      "city": "daejeon",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2024-08-01 ~ 2026-10-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-987500-1816500"
+    },
+    {
+      "app": "prepared",
+      "city": "daejeon",
+      "map_window": "evening",
+      "markers": 1
+    },
+    {
+      "app": "prepared",
+      "city": "sejong",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2020-01-01 ~ 2025-12-31",
+      "variant_rows": 3,
+      "monthly_choice": "grid-980000-1832500"
+    },
+    {
+      "app": "prepared",
+      "city": "sejong",
+      "map_window": "evening",
+      "markers": 22
+    },
+    {
+      "app": "prepared",
+      "city": "all",
+      "version": "입력·분석 버전 일치 · b48f52a3a65d · 2025-12-01 ~ 2025-12-31",
+      "variant_rows": 9,
+      "monthly_choice": "grid-961500-1952500"
+    },
+    {
+      "app": "prepared",
+      "city": "all",
+      "map_window": "evening",
+      "markers": 160
+    }
+  ]
+}

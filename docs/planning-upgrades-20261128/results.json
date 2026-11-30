@@ -1,0 +1,2058 @@
+{
+  "version": "b48f52a3a65d17ba99bf2a1217fd6020d6d846d60ac985cb3e8fb43abfe7904c",
+  "built_at": "2026-11-28T13:50:45.327720+00:00",
+  "cities": {
+    "seoul-common": {
+      "city": "seoul",
+      "scope": "common",
+      "period_start": "2025-12-01",
+      "period_end": "2025-12-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 17,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 0.22587905554611856,
+          "demand_hits10": 0
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 81,
+          "hits10": 1,
+          "hits20": 1,
+          "random_expected10": 0.49160818010792967,
+          "demand_hits10": 1
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 9,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 1.3107947823650798,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-961000-1952500",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 1
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-961500-1952500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 2
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-942000-1946000",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 3
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-961000-1952500",
+          "original_rank": 1,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-961500-1952500",
+          "original_rank": 2,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-942000-1946000",
+          "original_rank": 3,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 976,
+          "displayed": 100
+        },
+        "evening": {
+          "total": 430,
+          "displayed": 100
+        }
+      },
+      "threshold_p25_m": 101.64045265247333,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.5206730030477047
+    },
+    "seoul-individual": {
+      "city": "seoul",
+      "scope": "individual",
+      "period_start": "2025-01-01",
+      "period_end": "2025-12-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 18,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 0.23782648684838856,
+          "demand_hits10": 0
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 74,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 0.42959033414241254,
+          "demand_hits10": 0
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 11,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 0.9212549928027731,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-961000-1952500",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2025-01",
+              "rank": 1
+            },
+            {
+              "month": "2025-02",
+              "rank": 1
+            },
+            {
+              "month": "2025-03",
+              "rank": 1
+            },
+            {
+              "month": "2025-04",
+              "rank": 1
+            },
+            {
+              "month": "2025-05",
+              "rank": 1
+            },
+            {
+              "month": "2025-06",
+              "rank": 1
+            },
+            {
+              "month": "2025-07",
+              "rank": 1
+            },
+            {
+              "month": "2025-08",
+              "rank": 1
+            },
+            {
+              "month": "2025-09",
+              "rank": 1
+            },
+            {
+              "month": "2025-10",
+              "rank": 1
+            },
+            {
+              "month": "2025-11",
+              "rank": 1
+            },
+            {
+              "month": "2025-12",
+              "rank": 1
+            }
+          ],
+          "known_months": 12,
+          "displayed_months": 12,
+          "top10_months": 12,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-961500-1952500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2025-01",
+              "rank": 2
+            },
+            {
+              "month": "2025-02",
+              "rank": 2
+            },
+            {
+              "month": "2025-03",
+              "rank": 2
+            },
+            {
+              "month": "2025-04",
+              "rank": 2
+            },
+            {
+              "month": "2025-05",
+              "rank": 2
+            },
+            {
+              "month": "2025-06",
+              "rank": 2
+            },
+            {
+              "month": "2025-07",
+              "rank": 2
+            },
+            {
+              "month": "2025-08",
+              "rank": 2
+            },
+            {
+              "month": "2025-09",
+              "rank": 2
+            },
+            {
+              "month": "2025-10",
+              "rank": 2
+            },
+            {
+              "month": "2025-11",
+              "rank": 2
+            },
+            {
+              "month": "2025-12",
+              "rank": 2
+            }
+          ],
+          "known_months": 12,
+          "displayed_months": 12,
+          "top10_months": 12,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-942000-1946000",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2025-01",
+              "rank": 3
+            },
+            {
+              "month": "2025-02",
+              "rank": 3
+            },
+            {
+              "month": "2025-03",
+              "rank": 3
+            },
+            {
+              "month": "2025-04",
+              "rank": 3
+            },
+            {
+              "month": "2025-05",
+              "rank": 3
+            },
+            {
+              "month": "2025-06",
+              "rank": 3
+            },
+            {
+              "month": "2025-07",
+              "rank": 3
+            },
+            {
+              "month": "2025-08",
+              "rank": 3
+            },
+            {
+              "month": "2025-09",
+              "rank": 3
+            },
+            {
+              "month": "2025-10",
+              "rank": 3
+            },
+            {
+              "month": "2025-11",
+              "rank": 3
+            },
+            {
+              "month": "2025-12",
+              "rank": 3
+            }
+          ],
+          "known_months": 12,
+          "displayed_months": 12,
+          "top10_months": 12,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-961500-1952500",
+          "original_rank": 2,
+          "model_gain_minutes": 15.841666666666663,
+          "gain_5min": 12.841666666666663,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 12,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": 1
+        },
+        {
+          "site_id": "grid-961000-1952500",
+          "original_rank": 1,
+          "model_gain_minutes": 8.425,
+          "gain_5min": 5.425000000000001,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 12,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": 2
+        },
+        {
+          "site_id": "grid-942000-1946000",
+          "original_rank": 3,
+          "model_gain_minutes": 1.8716666666666697,
+          "gain_5min": -1.1283333333333303,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 12,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": 3
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 913,
+          "displayed": 100
+        },
+        "evening": {
+          "total": 488,
+          "displayed": 100
+        }
+      },
+      "threshold_p25_m": 101.64045265247333,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.2725089150480926
+    },
+    "daejeon-common": {
+      "city": "daejeon",
+      "scope": "common",
+      "period_start": "2025-12-01",
+      "period_end": "2025-12-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 9,
+          "hits10": 0,
+          "hits20": 1,
+          "random_expected10": 0.20483944473787194,
+          "demand_hits10": 0
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 73,
+          "hits10": 1,
+          "hits20": 4,
+          "random_expected10": 0.8876303607178017,
+          "demand_hits10": 3
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 1,
+          "hits10": 1,
+          "hits20": 1,
+          "random_expected10": 1.0,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-987000-1811500",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 1
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-987500-1816500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 2
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-986500-1811000",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 3
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-987000-1811500",
+          "original_rank": 1,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-987500-1816500",
+          "original_rank": 2,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-986500-1811000",
+          "original_rank": 3,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 77,
+          "displayed": 77
+        },
+        "evening": {
+          "total": 12,
+          "displayed": 12
+        }
+      },
+      "threshold_p25_m": 82.4782676262231,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.0744677372276783
+    },
+    "daejeon-individual": {
+      "city": "daejeon",
+      "scope": "individual",
+      "period_start": "2024-08-01",
+      "period_end": "2026-10-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 10,
+          "hits10": 0,
+          "hits20": 0,
+          "random_expected10": 0.20491803278688525,
+          "demand_hits10": 1
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 77,
+          "hits10": 3,
+          "hits20": 5,
+          "random_expected10": 0.9092037003333304,
+          "demand_hits10": 0
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 1,
+          "hits10": 1,
+          "hits20": 1,
+          "random_expected10": 1.0,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-987000-1811500",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2024-08",
+              "rank": 1
+            },
+            {
+              "month": "2024-09",
+              "rank": 1
+            },
+            {
+              "month": "2024-10",
+              "rank": 1
+            },
+            {
+              "month": "2024-11",
+              "rank": 1
+            },
+            {
+              "month": "2024-12",
+              "rank": 1
+            },
+            {
+              "month": "2025-01",
+              "rank": 1
+            },
+            {
+              "month": "2025-02",
+              "rank": null
+            },
+            {
+              "month": "2025-03",
+              "rank": null
+            },
+            {
+              "month": "2025-04",
+              "rank": 1
+            },
+            {
+              "month": "2025-05",
+              "rank": 1
+            },
+            {
+              "month": "2025-06",
+              "rank": 1
+            },
+            {
+              "month": "2025-07",
+              "rank": 1
+            },
+            {
+              "month": "2025-08",
+              "rank": 1
+            },
+            {
+              "month": "2025-09",
+              "rank": 1
+            },
+            {
+              "month": "2025-10",
+              "rank": 1
+            },
+            {
+              "month": "2025-11",
+              "rank": 1
+            },
+            {
+              "month": "2025-12",
+              "rank": 1
+            },
+            {
+              "month": "2026-01",
+              "rank": 1
+            },
+            {
+              "month": "2026-02",
+              "rank": 1
+            },
+            {
+              "month": "2026-03",
+              "rank": 1
+            },
+            {
+              "month": "2026-04",
+              "rank": 1
+            },
+            {
+              "month": "2026-05",
+              "rank": 1
+            },
+            {
+              "month": "2026-06",
+              "rank": 1
+            },
+            {
+              "month": "2026-07",
+              "rank": 2
+            },
+            {
+              "month": "2026-08",
+              "rank": 1
+            },
+            {
+              "month": "2026-09",
+              "rank": 1
+            },
+            {
+              "month": "2026-10",
+              "rank": 2
+            }
+          ],
+          "known_months": 25,
+          "displayed_months": 27,
+          "top10_months": 25,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-987500-1816500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2024-08",
+              "rank": 2
+            },
+            {
+              "month": "2024-09",
+              "rank": 2
+            },
+            {
+              "month": "2024-10",
+              "rank": 2
+            },
+            {
+              "month": "2024-11",
+              "rank": 2
+            },
+            {
+              "month": "2024-12",
+              "rank": 2
+            },
+            {
+              "month": "2025-01",
+              "rank": 2
+            },
+            {
+              "month": "2025-02",
+              "rank": null
+            },
+            {
+              "month": "2025-03",
+              "rank": null
+            },
+            {
+              "month": "2025-04",
+              "rank": 2
+            },
+            {
+              "month": "2025-05",
+              "rank": 2
+            },
+            {
+              "month": "2025-06",
+              "rank": 2
+            },
+            {
+              "month": "2025-07",
+              "rank": 2
+            },
+            {
+              "month": "2025-08",
+              "rank": 2
+            },
+            {
+              "month": "2025-09",
+              "rank": 2
+            },
+            {
+              "month": "2025-10",
+              "rank": 2
+            },
+            {
+              "month": "2025-11",
+              "rank": 2
+            },
+            {
+              "month": "2025-12",
+              "rank": 2
+            },
+            {
+              "month": "2026-01",
+              "rank": 2
+            },
+            {
+              "month": "2026-02",
+              "rank": 2
+            },
+            {
+              "month": "2026-03",
+              "rank": 2
+            },
+            {
+              "month": "2026-04",
+              "rank": 2
+            },
+            {
+              "month": "2026-05",
+              "rank": 2
+            },
+            {
+              "month": "2026-06",
+              "rank": 2
+            },
+            {
+              "month": "2026-07",
+              "rank": 1
+            },
+            {
+              "month": "2026-08",
+              "rank": 2
+            },
+            {
+              "month": "2026-09",
+              "rank": 2
+            },
+            {
+              "month": "2026-10",
+              "rank": 1
+            }
+          ],
+          "known_months": 25,
+          "displayed_months": 27,
+          "top10_months": 25,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-986500-1811000",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2024-08",
+              "rank": 3
+            },
+            {
+              "month": "2024-09",
+              "rank": 3
+            },
+            {
+              "month": "2024-10",
+              "rank": 3
+            },
+            {
+              "month": "2024-11",
+              "rank": 3
+            },
+            {
+              "month": "2024-12",
+              "rank": 3
+            },
+            {
+              "month": "2025-01",
+              "rank": 3
+            },
+            {
+              "month": "2025-02",
+              "rank": null
+            },
+            {
+              "month": "2025-03",
+              "rank": null
+            },
+            {
+              "month": "2025-04",
+              "rank": 3
+            },
+            {
+              "month": "2025-05",
+              "rank": 4
+            },
+            {
+              "month": "2025-06",
+              "rank": 4
+            },
+            {
+              "month": "2025-07",
+              "rank": 3
+            },
+            {
+              "month": "2025-08",
+              "rank": 3
+            },
+            {
+              "month": "2025-09",
+              "rank": 3
+            },
+            {
+              "month": "2025-10",
+              "rank": 3
+            },
+            {
+              "month": "2025-11",
+              "rank": 3
+            },
+            {
+              "month": "2025-12",
+              "rank": 3
+            },
+            {
+              "month": "2026-01",
+              "rank": 3
+            },
+            {
+              "month": "2026-02",
+              "rank": 3
+            },
+            {
+              "month": "2026-03",
+              "rank": 3
+            },
+            {
+              "month": "2026-04",
+              "rank": 3
+            },
+            {
+              "month": "2026-05",
+              "rank": 3
+            },
+            {
+              "month": "2026-06",
+              "rank": 3
+            },
+            {
+              "month": "2026-07",
+              "rank": 4
+            },
+            {
+              "month": "2026-08",
+              "rank": 4
+            },
+            {
+              "month": "2026-09",
+              "rank": 3
+            },
+            {
+              "month": "2026-10",
+              "rank": 3
+            }
+          ],
+          "known_months": 25,
+          "displayed_months": 27,
+          "top10_months": 25,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-986500-1811000",
+          "original_rank": 3,
+          "model_gain_minutes": 70.27666666666667,
+          "gain_5min": 67.27666666666667,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 25,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": 1
+        },
+        {
+          "site_id": "grid-987500-1816500",
+          "original_rank": 2,
+          "model_gain_minutes": -3.8949999999999996,
+          "gain_5min": -6.895,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 25,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-987000-1811500",
+          "original_rank": 1,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "route_unconfirmed",
+          "top10_fraction": 1.0,
+          "known_months": 25,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 42,
+          "displayed": 42
+        },
+        "evening": {
+          "total": 1,
+          "displayed": 1
+        }
+      },
+      "threshold_p25_m": 82.4782676262231,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.20386451575905085
+    },
+    "sejong-common": {
+      "city": "sejong",
+      "scope": "common",
+      "period_start": "2025-12-01",
+      "period_end": "2025-12-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 6,
+          "hits10": 4,
+          "hits20": 4,
+          "random_expected10": 0.3974464822703478,
+          "demand_hits10": 0
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 94,
+          "hits10": 10,
+          "hits20": 17,
+          "random_expected10": 3.0876040580532487,
+          "demand_hits10": 17
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 1,
+          "hits10": 1,
+          "hits20": 1,
+          "random_expected10": 0.28571428571428575,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-981000-1830000",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 1
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-980000-1832500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 2
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-982000-1844000",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2025-12",
+              "rank": 3
+            }
+          ],
+          "known_months": 1,
+          "displayed_months": 1,
+          "top10_months": 1,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-981000-1830000",
+          "original_rank": 1,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-980000-1832500",
+          "original_rank": 2,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-982000-1844000",
+          "original_rank": 3,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "period_unlinked",
+          "top10_fraction": 1.0,
+          "known_months": 1,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 135,
+          "displayed": 100
+        },
+        "evening": {
+          "total": 48,
+          "displayed": 48
+        }
+      },
+      "threshold_p25_m": 42.02523621075668,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.05677204206585884
+    },
+    "sejong-individual": {
+      "city": "sejong",
+      "scope": "individual",
+      "period_start": "2020-01-01",
+      "period_end": "2025-12-31",
+      "experiments": {
+        "legacy300": {
+          "n": 100,
+          "generated": 7,
+          "hits10": 4,
+          "hits20": 4,
+          "random_expected10": 0.4476977385517548,
+          "demand_hits10": 0
+        },
+        "observed_p25": {
+          "n": 100,
+          "generated": 84,
+          "hits10": 13,
+          "hits20": 17,
+          "random_expected10": 2.7783810401713054,
+          "demand_hits10": 8
+        },
+        "anchor125": {
+          "n": 100,
+          "generated": 1,
+          "hits10": 1,
+          "hits20": 1,
+          "random_expected10": 0.48412698412698413,
+          "demand_hits10": 1
+        }
+      },
+      "monthly": [
+        {
+          "site_id": "grid-981000-1830000",
+          "original_rank": 1,
+          "points": [
+            {
+              "month": "2020-01",
+              "rank": 1
+            },
+            {
+              "month": "2020-02",
+              "rank": 1
+            },
+            {
+              "month": "2020-03",
+              "rank": 2
+            },
+            {
+              "month": "2020-04",
+              "rank": 1
+            },
+            {
+              "month": "2020-05",
+              "rank": 1
+            },
+            {
+              "month": "2020-06",
+              "rank": 1
+            },
+            {
+              "month": "2020-07",
+              "rank": 1
+            },
+            {
+              "month": "2020-08",
+              "rank": 1
+            },
+            {
+              "month": "2020-09",
+              "rank": 1
+            },
+            {
+              "month": "2020-10",
+              "rank": 1
+            },
+            {
+              "month": "2020-11",
+              "rank": 2
+            },
+            {
+              "month": "2020-12",
+              "rank": 1
+            },
+            {
+              "month": "2021-01",
+              "rank": 2
+            },
+            {
+              "month": "2021-02",
+              "rank": 2
+            },
+            {
+              "month": "2021-03",
+              "rank": 2
+            },
+            {
+              "month": "2021-04",
+              "rank": 2
+            },
+            {
+              "month": "2021-05",
+              "rank": 2
+            },
+            {
+              "month": "2021-06",
+              "rank": 2
+            },
+            {
+              "month": "2021-07",
+              "rank": 1
+            },
+            {
+              "month": "2021-08",
+              "rank": 2
+            },
+            {
+              "month": "2021-09",
+              "rank": 2
+            },
+            {
+              "month": "2021-10",
+              "rank": 2
+            },
+            {
+              "month": "2021-11",
+              "rank": 1
+            },
+            {
+              "month": "2021-12",
+              "rank": 1
+            },
+            {
+              "month": "2022-01",
+              "rank": 1
+            },
+            {
+              "month": "2022-02",
+              "rank": 1
+            },
+            {
+              "month": "2022-03",
+              "rank": 1
+            },
+            {
+              "month": "2022-04",
+              "rank": 2
+            },
+            {
+              "month": "2022-05",
+              "rank": 1
+            },
+            {
+              "month": "2022-06",
+              "rank": 1
+            },
+            {
+              "month": "2022-07",
+              "rank": 1
+            },
+            {
+              "month": "2022-08",
+              "rank": 1
+            },
+            {
+              "month": "2022-09",
+              "rank": 1
+            },
+            {
+              "month": "2022-10",
+              "rank": 2
+            },
+            {
+              "month": "2022-11",
+              "rank": 1
+            },
+            {
+              "month": "2022-12",
+              "rank": 1
+            },
+            {
+              "month": "2023-01",
+              "rank": 1
+            },
+            {
+              "month": "2023-02",
+              "rank": 1
+            },
+            {
+              "month": "2023-03",
+              "rank": 1
+            },
+            {
+              "month": "2023-04",
+              "rank": 1
+            },
+            {
+              "month": "2023-05",
+              "rank": 1
+            },
+            {
+              "month": "2023-06",
+              "rank": 1
+            },
+            {
+              "month": "2023-07",
+              "rank": null
+            },
+            {
+              "month": "2023-08",
+              "rank": 1
+            },
+            {
+              "month": "2023-09",
+              "rank": 1
+            },
+            {
+              "month": "2023-10",
+              "rank": 1
+            },
+            {
+              "month": "2023-11",
+              "rank": 1
+            },
+            {
+              "month": "2023-12",
+              "rank": 1
+            },
+            {
+              "month": "2024-01",
+              "rank": 1
+            },
+            {
+              "month": "2024-02",
+              "rank": 1
+            },
+            {
+              "month": "2024-03",
+              "rank": 1
+            },
+            {
+              "month": "2024-04",
+              "rank": 1
+            },
+            {
+              "month": "2024-05",
+              "rank": 1
+            },
+            {
+              "month": "2024-06",
+              "rank": 1
+            },
+            {
+              "month": "2024-07",
+              "rank": 1
+            },
+            {
+              "month": "2024-08",
+              "rank": 1
+            },
+            {
+              "month": "2024-09",
+              "rank": 1
+            },
+            {
+              "month": "2024-10",
+              "rank": 1
+            },
+            {
+              "month": "2024-11",
+              "rank": 1
+            },
+            {
+              "month": "2024-12",
+              "rank": 1
+            },
+            {
+              "month": "2025-01",
+              "rank": 1
+            },
+            {
+              "month": "2025-02",
+              "rank": 1
+            },
+            {
+              "month": "2025-03",
+              "rank": 1
+            },
+            {
+              "month": "2025-04",
+              "rank": 1
+            },
+            {
+              "month": "2025-05",
+              "rank": 1
+            },
+            {
+              "month": "2025-06",
+              "rank": 1
+            },
+            {
+              "month": "2025-07",
+              "rank": 1
+            },
+            {
+              "month": "2025-08",
+              "rank": 1
+            },
+            {
+              "month": "2025-09",
+              "rank": 1
+            },
+            {
+              "month": "2025-10",
+              "rank": 1
+            },
+            {
+              "month": "2025-11",
+              "rank": 1
+            },
+            {
+              "month": "2025-12",
+              "rank": 1
+            }
+          ],
+          "known_months": 71,
+          "displayed_months": 72,
+          "top10_months": 71,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-980000-1832500",
+          "original_rank": 2,
+          "points": [
+            {
+              "month": "2020-01",
+              "rank": 2
+            },
+            {
+              "month": "2020-02",
+              "rank": 2
+            },
+            {
+              "month": "2020-03",
+              "rank": 1
+            },
+            {
+              "month": "2020-04",
+              "rank": 2
+            },
+            {
+              "month": "2020-05",
+              "rank": 2
+            },
+            {
+              "month": "2020-06",
+              "rank": 2
+            },
+            {
+              "month": "2020-07",
+              "rank": 2
+            },
+            {
+              "month": "2020-08",
+              "rank": 2
+            },
+            {
+              "month": "2020-09",
+              "rank": 2
+            },
+            {
+              "month": "2020-10",
+              "rank": 2
+            },
+            {
+              "month": "2020-11",
+              "rank": 1
+            },
+            {
+              "month": "2020-12",
+              "rank": 2
+            },
+            {
+              "month": "2021-01",
+              "rank": 1
+            },
+            {
+              "month": "2021-02",
+              "rank": 1
+            },
+            {
+              "month": "2021-03",
+              "rank": 1
+            },
+            {
+              "month": "2021-04",
+              "rank": 1
+            },
+            {
+              "month": "2021-05",
+              "rank": 1
+            },
+            {
+              "month": "2021-06",
+              "rank": 1
+            },
+            {
+              "month": "2021-07",
+              "rank": 2
+            },
+            {
+              "month": "2021-08",
+              "rank": 1
+            },
+            {
+              "month": "2021-09",
+              "rank": 1
+            },
+            {
+              "month": "2021-10",
+              "rank": 1
+            },
+            {
+              "month": "2021-11",
+              "rank": 2
+            },
+            {
+              "month": "2021-12",
+              "rank": 2
+            },
+            {
+              "month": "2022-01",
+              "rank": 2
+            },
+            {
+              "month": "2022-02",
+              "rank": 2
+            },
+            {
+              "month": "2022-03",
+              "rank": 2
+            },
+            {
+              "month": "2022-04",
+              "rank": 1
+            },
+            {
+              "month": "2022-05",
+              "rank": 2
+            },
+            {
+              "month": "2022-06",
+              "rank": 2
+            },
+            {
+              "month": "2022-07",
+              "rank": 2
+            },
+            {
+              "month": "2022-08",
+              "rank": 2
+            },
+            {
+              "month": "2022-09",
+              "rank": 2
+            },
+            {
+              "month": "2022-10",
+              "rank": 1
+            },
+            {
+              "month": "2022-11",
+              "rank": 2
+            },
+            {
+              "month": "2022-12",
+              "rank": 2
+            },
+            {
+              "month": "2023-01",
+              "rank": 2
+            },
+            {
+              "month": "2023-02",
+              "rank": 2
+            },
+            {
+              "month": "2023-03",
+              "rank": 2
+            },
+            {
+              "month": "2023-04",
+              "rank": 2
+            },
+            {
+              "month": "2023-05",
+              "rank": 2
+            },
+            {
+              "month": "2023-06",
+              "rank": 2
+            },
+            {
+              "month": "2023-07",
+              "rank": null
+            },
+            {
+              "month": "2023-08",
+              "rank": 2
+            },
+            {
+              "month": "2023-09",
+              "rank": 2
+            },
+            {
+              "month": "2023-10",
+              "rank": 2
+            },
+            {
+              "month": "2023-11",
+              "rank": 2
+            },
+            {
+              "month": "2023-12",
+              "rank": 2
+            },
+            {
+              "month": "2024-01",
+              "rank": 2
+            },
+            {
+              "month": "2024-02",
+              "rank": 2
+            },
+            {
+              "month": "2024-03",
+              "rank": 2
+            },
+            {
+              "month": "2024-04",
+              "rank": 2
+            },
+            {
+              "month": "2024-05",
+              "rank": 2
+            },
+            {
+              "month": "2024-06",
+              "rank": 2
+            },
+            {
+              "month": "2024-07",
+              "rank": 2
+            },
+            {
+              "month": "2024-08",
+              "rank": 2
+            },
+            {
+              "month": "2024-09",
+              "rank": 2
+            },
+            {
+              "month": "2024-10",
+              "rank": 2
+            },
+            {
+              "month": "2024-11",
+              "rank": 2
+            },
+            {
+              "month": "2024-12",
+              "rank": 2
+            },
+            {
+              "month": "2025-01",
+              "rank": 2
+            },
+            {
+              "month": "2025-02",
+              "rank": 2
+            },
+            {
+              "month": "2025-03",
+              "rank": 2
+            },
+            {
+              "month": "2025-04",
+              "rank": 2
+            },
+            {
+              "month": "2025-05",
+              "rank": 2
+            },
+            {
+              "month": "2025-06",
+              "rank": 2
+            },
+            {
+              "month": "2025-07",
+              "rank": 2
+            },
+            {
+              "month": "2025-08",
+              "rank": 2
+            },
+            {
+              "month": "2025-09",
+              "rank": 2
+            },
+            {
+              "month": "2025-10",
+              "rank": 2
+            },
+            {
+              "month": "2025-11",
+              "rank": 2
+            },
+            {
+              "month": "2025-12",
+              "rank": 2
+            }
+          ],
+          "known_months": 71,
+          "displayed_months": 72,
+          "top10_months": 71,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        },
+        {
+          "site_id": "grid-980500-1843500",
+          "original_rank": 3,
+          "points": [
+            {
+              "month": "2020-01",
+              "rank": 11
+            },
+            {
+              "month": "2020-02",
+              "rank": 12
+            },
+            {
+              "month": "2020-03",
+              "rank": 10
+            },
+            {
+              "month": "2020-04",
+              "rank": 11
+            },
+            {
+              "month": "2020-05",
+              "rank": 9
+            },
+            {
+              "month": "2020-06",
+              "rank": 10
+            },
+            {
+              "month": "2020-07",
+              "rank": 7
+            },
+            {
+              "month": "2020-08",
+              "rank": 7
+            },
+            {
+              "month": "2020-09",
+              "rank": 7
+            },
+            {
+              "month": "2020-10",
+              "rank": 7
+            },
+            {
+              "month": "2020-11",
+              "rank": 5
+            },
+            {
+              "month": "2020-12",
+              "rank": 3
+            },
+            {
+              "month": "2021-01",
+              "rank": 3
+            },
+            {
+              "month": "2021-02",
+              "rank": 3
+            },
+            {
+              "month": "2021-03",
+              "rank": 3
+            },
+            {
+              "month": "2021-04",
+              "rank": 3
+            },
+            {
+              "month": "2021-05",
+              "rank": 3
+            },
+            {
+              "month": "2021-06",
+              "rank": 3
+            },
+            {
+              "month": "2021-07",
+              "rank": 3
+            },
+            {
+              "month": "2021-08",
+              "rank": 3
+            },
+            {
+              "month": "2021-09",
+              "rank": 3
+            },
+            {
+              "month": "2021-10",
+              "rank": 3
+            },
+            {
+              "month": "2021-11",
+              "rank": 3
+            },
+            {
+              "month": "2021-12",
+              "rank": 3
+            },
+            {
+              "month": "2022-01",
+              "rank": 4
+            },
+            {
+              "month": "2022-02",
+              "rank": 3
+            },
+            {
+              "month": "2022-03",
+              "rank": 4
+            },
+            {
+              "month": "2022-04",
+              "rank": 4
+            },
+            {
+              "month": "2022-05",
+              "rank": 3
+            },
+            {
+              "month": "2022-06",
+              "rank": 3
+            },
+            {
+              "month": "2022-07",
+              "rank": 4
+            },
+            {
+              "month": "2022-08",
+              "rank": 3
+            },
+            {
+              "month": "2022-09",
+              "rank": 3
+            },
+            {
+              "month": "2022-10",
+              "rank": 3
+            },
+            {
+              "month": "2022-11",
+              "rank": 3
+            },
+            {
+              "month": "2022-12",
+              "rank": 4
+            },
+            {
+              "month": "2023-01",
+              "rank": 3
+            },
+            {
+              "month": "2023-02",
+              "rank": 3
+            },
+            {
+              "month": "2023-03",
+              "rank": 4
+            },
+            {
+              "month": "2023-04",
+              "rank": 3
+            },
+            {
+              "month": "2023-05",
+              "rank": 3
+            },
+            {
+              "month": "2023-06",
+              "rank": 3
+            },
+            {
+              "month": "2023-07",
+              "rank": null
+            },
+            {
+              "month": "2023-08",
+              "rank": 3
+            },
+            {
+              "month": "2023-09",
+              "rank": 3
+            },
+            {
+              "month": "2023-10",
+              "rank": 4
+            },
+            {
+              "month": "2023-11",
+              "rank": 4
+            },
+            {
+              "month": "2023-12",
+              "rank": 4
+            },
+            {
+              "month": "2024-01",
+              "rank": 7
+            },
+            {
+              "month": "2024-02",
+              "rank": 5
+            },
+            {
+              "month": "2024-03",
+              "rank": 4
+            },
+            {
+              "month": "2024-04",
+              "rank": 3
+            },
+            {
+              "month": "2024-05",
+              "rank": 3
+            },
+            {
+              "month": "2024-06",
+              "rank": 3
+            },
+            {
+              "month": "2024-07",
+              "rank": 4
+            },
+            {
+              "month": "2024-08",
+              "rank": 4
+            },
+            {
+              "month": "2024-09",
+              "rank": 4
+            },
+            {
+              "month": "2024-10",
+              "rank": 4
+            },
+            {
+              "month": "2024-11",
+              "rank": 4
+            },
+            {
+              "month": "2024-12",
+              "rank": 4
+            },
+            {
+              "month": "2025-01",
+              "rank": 4
+            },
+            {
+              "month": "2025-02",
+              "rank": 3
+            },
+            {
+              "month": "2025-03",
+              "rank": 3
+            },
+            {
+              "month": "2025-04",
+              "rank": 3
+            },
+            {
+              "month": "2025-05",
+              "rank": 4
+            },
+            {
+              "month": "2025-06",
+              "rank": 4
+            },
+            {
+              "month": "2025-07",
+              "rank": 3
+            },
+            {
+              "month": "2025-08",
+              "rank": 4
+            },
+            {
+              "month": "2025-09",
+              "rank": 4
+            },
+            {
+              "month": "2025-10",
+              "rank": 4
+            },
+            {
+              "month": "2025-11",
+              "rank": 4
+            },
+            {
+              "month": "2025-12",
+              "rank": 5
+            }
+          ],
+          "known_months": 71,
+          "displayed_months": 72,
+          "top10_months": 68,
+          "note": "전체기간 선택 후보의 월별 순위 관측; 미래 예측이 아니며 공백은 0위가 아님"
+        }
+      ],
+      "review_order": [
+        {
+          "site_id": "grid-980000-1832500",
+          "original_rank": 2,
+          "model_gain_minutes": 20.99833333333334,
+          "gain_5min": 17.99833333333334,
+          "route_status": "model_connected",
+          "top10_fraction": 1.0,
+          "known_months": 71,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": 1
+        },
+        {
+          "site_id": "grid-981000-1830000",
+          "original_rank": 1,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "route_unconfirmed",
+          "top10_fraction": 1.0,
+          "known_months": 71,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        },
+        {
+          "site_id": "grid-980500-1843500",
+          "original_rank": 3,
+          "model_gain_minutes": null,
+          "gain_5min": null,
+          "route_status": "anchor_dock_missing",
+          "top10_fraction": 0.9577464788732394,
+          "known_months": 71,
+          "model_note": "기본 현재 OSM 경로·대여반납 가정. 후속 대안 경로와 구분. 실측 효과 아님",
+          "review_rank": null
+        }
+      ],
+      "window_map": {
+        "morning": {
+          "total": 64,
+          "displayed": 64
+        },
+        "evening": {
+          "total": 22,
+          "displayed": 22
+        }
+      },
+      "threshold_p25_m": 42.02523621075668,
+      "review_scope": "보유된 기본 상위3후보만 비교, 공간 점수순 유지; 현재 OSM 모델의 조건부 검토순서",
+      "monthly_scope": "전체 선택은 12월 후보의 당월 순위만, 개별은 전체기간 후보의 월별 기존순위; 결측/미평가월은 빈칸",
+      "experiment_note": "이미 탐색한 자료·동일표본 재사용의 탐색 비교. 최적 위치·독립 정확도 증명 아님",
+      "seconds": 0.19000971363857388
+    }
+  }
+}

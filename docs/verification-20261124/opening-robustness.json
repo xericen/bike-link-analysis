@@ -1,0 +1,1223 @@
+{
+  "city": "seoul",
+  "source_revision": "d242f70d56bf206bc15b06e7e22b4cc8ca4c4a57de2983e1f4e001c823d91cb6",
+  "source_sha256": "1dbdb4b4858cb00a9f7764a5903ea63be57045acef706ffc5fdf14246cdffb07",
+  "case_count": 55,
+  "cases": [
+    {
+      "station_id": "ST-3356",
+      "station_name": "서울동물복지지원센터 동대문",
+      "event_date": "2025-03-28",
+      "weekly_pre_difference": [
+        3.2857142857142856,
+        49.42857142857143,
+        6.857142857142857,
+        17.857142857142858
+      ],
+      "pre_weekly_slope": 0.11428571428571188,
+      "pre_placebo_difference_daily": -14.0,
+      "observed_difference_daily": -51.285714285714285,
+      "placebo_adjusted_difference_daily": -37.285714285714285,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -98.07142857142858,
+        -4.499999999999998
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3357",
+      "station_name": "공릉동효성아파트 앞",
+      "event_date": "2025-04-09",
+      "weekly_pre_difference": [
+        16.571428571428573,
+        24.571428571428573,
+        -36.285714285714285,
+        -36.857142857142854
+      ],
+      "pre_weekly_slope": -22.11428571428572,
+      "pre_placebo_difference_daily": -57.14285714285714,
+      "observed_difference_daily": -20.678571428571427,
+      "placebo_adjusted_difference_daily": 36.46428571428571,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -76.92857142857143,
+        26.107142857142858
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3358",
+      "station_name": "고덕비즈밸리 지식산업센터 A",
+      "event_date": "2025-04-09",
+      "weekly_pre_difference": [
+        -56.42857142857143,
+        -90.0,
+        -58.285714285714285,
+        -82.57142857142857
+      ],
+      "pre_weekly_slope": -4.67142857142856,
+      "pre_placebo_difference_daily": 2.7857142857142776,
+      "observed_difference_daily": 53.71428571428571,
+      "placebo_adjusted_difference_daily": 50.92857142857143,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        11.892857142857142,
+        90.28571428571428
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3359",
+      "station_name": "신풍역 2번출구",
+      "event_date": "2025-04-09",
+      "weekly_pre_difference": [
+        -7.285714285714286,
+        -153.85714285714286,
+        -122.28571428571429,
+        247.57142857142858
+      ],
+      "pre_weekly_slope": 79.61428571428574,
+      "pre_placebo_difference_daily": 143.21428571428572,
+      "observed_difference_daily": -109.96428571428572,
+      "placebo_adjusted_difference_daily": -253.17857142857144,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -253.39285714285714,
+        12.321428571428577
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3360",
+      "station_name": "장학재단빌딩 앞",
+      "event_date": "2025-04-09",
+      "weekly_pre_difference": [
+        -15.428571428571429,
+        -12.571428571428571,
+        20.857142857142858,
+        14.857142857142858
+      ],
+      "pre_weekly_slope": 12.42857142857143,
+      "pre_placebo_difference_daily": 31.857142857142858,
+      "observed_difference_daily": 36.964285714285715,
+      "placebo_adjusted_difference_daily": 5.107142857142858,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        20.035714285714285,
+        49.285714285714285
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3361",
+      "station_name": "삼성화재서초타워",
+      "event_date": "2025-04-09",
+      "weekly_pre_difference": [
+        22.714285714285715,
+        -47.42857142857143,
+        28.571428571428573,
+        1.1428571428571428
+      ],
+      "pre_weekly_slope": 1.1285714285714288,
+      "pre_placebo_difference_daily": 27.214285714285715,
+      "observed_difference_daily": -64.10714285714286,
+      "placebo_adjusted_difference_daily": -91.32142857142858,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -144.5,
+        16.285714285714285
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3362",
+      "station_name": "청량리동 주민센터",
+      "event_date": "2025-04-11",
+      "weekly_pre_difference": [
+        44.142857142857146,
+        21.857142857142858,
+        55.714285714285715,
+        5.857142857142857
+      ],
+      "pre_weekly_slope": -8.100000000000014,
+      "pre_placebo_difference_daily": -2.2142857142857153,
+      "observed_difference_daily": -9.75,
+      "placebo_adjusted_difference_daily": -7.535714285714285,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -27.68839285714286,
+        8.142857142857144
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3363",
+      "station_name": "시립대학교 박물관 앞",
+      "event_date": "2025-04-11",
+      "weekly_pre_difference": [
+        -33.142857142857146,
+        -56.57142857142857,
+        -21.714285714285715,
+        -47.142857142857146
+      ],
+      "pre_weekly_slope": -0.7142857142857131,
+      "pre_placebo_difference_daily": 10.428571428571423,
+      "observed_difference_daily": -12.428571428571423,
+      "placebo_adjusted_difference_daily": -22.857142857142847,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -28.42857142857143,
+        9.285714285714286
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3364",
+      "station_name": "개포래미안포레스트126동 앞",
+      "event_date": "2025-04-30",
+      "weekly_pre_difference": [
+        25.0,
+        40.857142857142854,
+        -31.142857142857142,
+        -30.571428571428573
+      ],
+      "pre_weekly_slope": -23.87142857142858,
+      "pre_placebo_difference_daily": -63.78571428571429,
+      "observed_difference_daily": -10.642857142857144,
+      "placebo_adjusted_difference_daily": 53.142857142857146,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -70.64285714285714,
+        39.28571428571429
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3368",
+      "station_name": "창동역2번출구 하나은행365 앞",
+      "event_date": "2025-05-08",
+      "weekly_pre_difference": [
+        98.71428571428571,
+        119.14285714285714,
+        94.71428571428571,
+        77.0
+      ],
+      "pre_weekly_slope": -8.957142857142879,
+      "pre_placebo_difference_daily": -23.07142857142857,
+      "observed_difference_daily": 84.96428571428572,
+      "placebo_adjusted_difference_daily": 108.03571428571429,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        30.53571428571429,
+        128.71428571428572
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3370",
+      "station_name": "오스템임플란트 비전타워",
+      "event_date": "2025-05-21",
+      "weekly_pre_difference": [
+        404.57142857142856,
+        98.71428571428571,
+        354.2857142857143,
+        264.2857142857143
+      ],
+      "pre_weekly_slope": -16.528571428571478,
+      "pre_placebo_difference_daily": 57.64285714285714,
+      "observed_difference_daily": 23.64285714285711,
+      "placebo_adjusted_difference_daily": -34.00000000000003,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -60.3098214285714,
+        111.78571428571429
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3372",
+      "station_name": "암사역사공원역1번출구 A",
+      "event_date": "2025-05-23",
+      "weekly_pre_difference": [
+        -46.42857142857143,
+        -18.142857142857142,
+        -17.428571428571427,
+        -12.428571428571429
+      ],
+      "pre_weekly_slope": 10.27142857142858,
+      "pre_placebo_difference_daily": 17.357142857142854,
+      "observed_difference_daily": -24.499999999999996,
+      "placebo_adjusted_difference_daily": -41.85714285714285,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -46.35714285714286,
+        -2.6428571428571423
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3373",
+      "station_name": "고덕비즈밸리 쿠쿠강동빌딩",
+      "event_date": "2025-05-23",
+      "weekly_pre_difference": [
+        -38.857142857142854,
+        -27.714285714285715,
+        -51.285714285714285,
+        -54.42857142857143
+      ],
+      "pre_weekly_slope": -7.028571428571424,
+      "pre_placebo_difference_daily": -19.57142857142857,
+      "observed_difference_daily": -13.5,
+      "placebo_adjusted_difference_daily": 6.071428571428569,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -33.32142857142857,
+        3.2142857142857135
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3374",
+      "station_name": "나루마을 마당공원",
+      "event_date": "2025-06-04",
+      "weekly_pre_difference": [
+        436.0,
+        291.2857142857143,
+        445.0,
+        448.14285714285717
+      ],
+      "pre_weekly_slope": 19.014285714285645,
+      "pre_placebo_difference_daily": 82.92857142857139,
+      "observed_difference_daily": -10.785714285714278,
+      "placebo_adjusted_difference_daily": -93.71428571428567,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -95.75000000000001,
+        63.249999999999986
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3375",
+      "station_name": "여의도성당",
+      "event_date": "2025-06-05",
+      "weekly_pre_difference": [
+        23.857142857142858,
+        -5.285714285714286,
+        -2.142857142857143,
+        75.71428571428571
+      ],
+      "pre_weekly_slope": 15.871428571428567,
+      "pre_placebo_difference_daily": 27.5,
+      "observed_difference_daily": -101.5,
+      "placebo_adjusted_difference_daily": -129.0,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -216.2142857142857,
+        11.642857142857146
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3376",
+      "station_name": "LH수서2단지 201동 앞",
+      "event_date": "2025-06-05",
+      "weekly_pre_difference": [
+        -26.142857142857142,
+        -5.714285714285714,
+        24.285714285714285,
+        6.142857142857143
+      ],
+      "pre_weekly_slope": 12.685714285714294,
+      "pre_placebo_difference_daily": 31.142857142857142,
+      "observed_difference_daily": 66.28571428571429,
+      "placebo_adjusted_difference_daily": 35.14285714285715,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        43.285714285714285,
+        90.57142857142856
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3377",
+      "station_name": "의원회관 출입구 앞",
+      "event_date": "2025-06-11",
+      "weekly_pre_difference": [
+        -32.57142857142857,
+        24.571428571428573,
+        -19.285714285714285,
+        -19.714285714285715
+      ],
+      "pre_weekly_slope": -0.5285714285714268,
+      "pre_placebo_difference_daily": -15.5,
+      "observed_difference_daily": -37.17857142857143,
+      "placebo_adjusted_difference_daily": -21.67857142857143,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -88.14285714285715,
+        3.678571428571428
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3378",
+      "station_name": "돈암동부센트레빌상가",
+      "event_date": "2025-06-11",
+      "weekly_pre_difference": [
+        16.428571428571427,
+        23.0,
+        45.142857142857146,
+        13.857142857142858
+      ],
+      "pre_weekly_slope": 1.4428571428571386,
+      "pre_placebo_difference_daily": 9.785714285714285,
+      "observed_difference_daily": 49.96428571428571,
+      "placebo_adjusted_difference_daily": 40.17857142857142,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        35.53571428571429,
+        70.03571428571428
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3379",
+      "station_name": "누리숲어린이공원 앞",
+      "event_date": "2025-06-12",
+      "weekly_pre_difference": [
+        5.571428571428571,
+        -38.142857142857146,
+        34.42857142857143,
+        57.285714285714285
+      ],
+      "pre_weekly_slope": 22.771428571428576,
+      "pre_placebo_difference_daily": 62.14285714285714,
+      "observed_difference_daily": 29.642857142857146,
+      "placebo_adjusted_difference_daily": -32.49999999999999,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -4.571428571428569,
+        74.71428571428572
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3380",
+      "station_name": "공덕역 1번출구",
+      "event_date": "2025-06-18",
+      "weekly_pre_difference": [
+        -57.57142857142857,
+        -71.0,
+        -26.428571428571427,
+        3.5714285714285716
+      ],
+      "pre_weekly_slope": 22.800000000000015,
+      "pre_placebo_difference_daily": 52.85714285714286,
+      "observed_difference_daily": 60.64285714285714,
+      "placebo_adjusted_difference_daily": 7.785714285714278,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        38.74999999999999,
+        85.60714285714286
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3381",
+      "station_name": "충무아트센터",
+      "event_date": "2025-07-02",
+      "weekly_pre_difference": [
+        141.0,
+        -48.857142857142854,
+        -9.428571428571429,
+        55.42857142857143
+      ],
+      "pre_weekly_slope": -21.728571428571446,
+      "pre_placebo_difference_daily": -23.07142857142857,
+      "observed_difference_daily": -38.714285714285715,
+      "placebo_adjusted_difference_daily": -15.642857142857146,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -125.35714285714286,
+        30.642857142857142
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3382",
+      "station_name": "이삭어린이공원",
+      "event_date": "2025-07-08",
+      "weekly_pre_difference": [
+        136.71428571428572,
+        171.14285714285714,
+        193.57142857142858,
+        147.71428571428572
+      ],
+      "pre_weekly_slope": 5.542857142857127,
+      "pre_placebo_difference_daily": 16.714285714285722,
+      "observed_difference_daily": 4.892857142857139,
+      "placebo_adjusted_difference_daily": -11.821428571428584,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -39.78571428571429,
+        49.571428571428555
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3383",
+      "station_name": "국회의사당 본관 좌측",
+      "event_date": "2025-07-18",
+      "weekly_pre_difference": [
+        12.714285714285714,
+        5.714285714285714,
+        55.714285714285715,
+        -16.0
+      ],
+      "pre_weekly_slope": -3.614285714285717,
+      "pre_placebo_difference_daily": 10.642857142857144,
+      "observed_difference_daily": 46.5,
+      "placebo_adjusted_difference_daily": 35.857142857142854,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -15.714285714285715,
+        135.21428571428572
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3385",
+      "station_name": "서울AI허브 앞",
+      "event_date": "2025-07-31",
+      "weekly_pre_difference": [
+        -19.285714285714285,
+        15.285714285714286,
+        6.285714285714286,
+        11.714285714285714
+      ],
+      "pre_weekly_slope": 8.400000000000004,
+      "pre_placebo_difference_daily": 11.0,
+      "observed_difference_daily": -2.892857142857143,
+      "placebo_adjusted_difference_daily": -13.892857142857142,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -15.892857142857142,
+        9.142857142857142
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3388",
+      "station_name": "한강버스 망원 선착장",
+      "event_date": "2025-08-01",
+      "weekly_pre_difference": [
+        -11.0,
+        1.0,
+        -5.142857142857143,
+        -36.0
+      ],
+      "pre_weekly_slope": -8.114285714285714,
+      "pre_placebo_difference_daily": -15.571428571428573,
+      "observed_difference_daily": 90.60714285714286,
+      "placebo_adjusted_difference_daily": 106.17857142857143,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        41.42857142857142,
+        123.39285714285714
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3389",
+      "station_name": "한강버스 압구정 선착장",
+      "event_date": "2025-08-01",
+      "weekly_pre_difference": [
+        -13.714285714285714,
+        -9.857142857142858,
+        -12.571428571428571,
+        0.42857142857142855
+      ],
+      "pre_weekly_slope": 3.9714285714285733,
+      "pre_placebo_difference_daily": 5.714285714285715,
+      "observed_difference_daily": 102.57142857142857,
+      "placebo_adjusted_difference_daily": 96.85714285714286,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        90.07142857142857,
+        114.92857142857142
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3390",
+      "station_name": "한강버스 뚝섬 선착장",
+      "event_date": "2025-08-01",
+      "weekly_pre_difference": [
+        -0.14285714285714285,
+        19.857142857142858,
+        9.0,
+        -20.714285714285715
+      ],
+      "pre_weekly_slope": -7.257142857142861,
+      "pre_placebo_difference_daily": -15.714285714285715,
+      "observed_difference_daily": 119.03571428571429,
+      "placebo_adjusted_difference_daily": 134.75,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        76.96428571428572,
+        153.64285714285714
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3391",
+      "station_name": "한강버스 잠실 선착장",
+      "event_date": "2025-08-01",
+      "weekly_pre_difference": [
+        -0.5714285714285714,
+        -24.142857142857142,
+        11.714285714285714,
+        33.857142857142854
+      ],
+      "pre_weekly_slope": 13.914285714285715,
+      "pre_placebo_difference_daily": 35.14285714285714,
+      "observed_difference_daily": 96.21428571428572,
+      "placebo_adjusted_difference_daily": 61.071428571428584,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        70.0,
+        122.42857142857143
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3386",
+      "station_name": "도산공원",
+      "event_date": "2025-08-04",
+      "weekly_pre_difference": [
+        15.285714285714286,
+        -27.285714285714285,
+        17.571428571428573,
+        2.5714285714285716
+      ],
+      "pre_weekly_slope": 0.6714285714285698,
+      "pre_placebo_difference_daily": 16.07142857142857,
+      "observed_difference_daily": 12.035714285714285,
+      "placebo_adjusted_difference_daily": -4.035714285714285,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -2.8571428571428585,
+        35.75
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3392",
+      "station_name": "보라매병원역 2번출구",
+      "event_date": "2025-08-08",
+      "weekly_pre_difference": [
+        259.57142857142856,
+        304.42857142857144,
+        300.14285714285717,
+        325.7142857142857
+      ],
+      "pre_weekly_slope": 19.4142857142857,
+      "pre_placebo_difference_daily": 30.928571428571445,
+      "observed_difference_daily": 71.78571428571428,
+      "placebo_adjusted_difference_daily": 40.85714285714283,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        35.571428571428555,
+        92.0
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3394",
+      "station_name": "압구정로 11길",
+      "event_date": "2025-08-19",
+      "weekly_pre_difference": [
+        -81.71428571428571,
+        4.428571428571429,
+        49.42857142857143,
+        23.714285714285715
+      ],
+      "pre_weekly_slope": 36.12857142857144,
+      "pre_placebo_difference_daily": 75.21428571428572,
+      "observed_difference_daily": 71.75,
+      "placebo_adjusted_difference_daily": -3.4642857142857224,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        28.142857142857142,
+        115.35714285714285
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3393",
+      "station_name": "뚝섬유수지 공영주차장",
+      "event_date": "2025-08-22",
+      "weekly_pre_difference": [
+        -870.5714285714286,
+        -728.2857142857143,
+        -673.1428571428571,
+        -847.4285714285714
+      ],
+      "pre_weekly_slope": 12.45714285714294,
+      "pre_placebo_difference_daily": 39.14285714285711,
+      "observed_difference_daily": -79.5,
+      "placebo_adjusted_difference_daily": -118.64285714285711,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -196.92857142857144,
+        39.14285714285714
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3384",
+      "station_name": "성내5교 2",
+      "event_date": "2025-08-25",
+      "weekly_pre_difference": [
+        -21.714285714285715,
+        22.428571428571427,
+        14.285714285714286,
+        33.42857142857143
+      ],
+      "pre_weekly_slope": 15.728571428571435,
+      "pre_placebo_difference_daily": 23.5,
+      "observed_difference_daily": 2.071428571428571,
+      "placebo_adjusted_difference_daily": -21.42857142857143,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -27.142857142857142,
+        31.28571428571429
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3397",
+      "station_name": "한국산업은행",
+      "event_date": "2025-08-27",
+      "weekly_pre_difference": [
+        -93.0,
+        85.42857142857143,
+        -44.0,
+        -114.14285714285714
+      ],
+      "pre_weekly_slope": -19.285714285714278,
+      "pre_placebo_difference_daily": -75.28571428571428,
+      "observed_difference_daily": 152.57142857142856,
+      "placebo_adjusted_difference_daily": 227.85714285714283,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -72.78571428571428,
+        354.92857142857144
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3398",
+      "station_name": "영등포세무서",
+      "event_date": "2025-08-27",
+      "weekly_pre_difference": [
+        49.57142857142857,
+        -122.0,
+        -21.0,
+        11.857142857142858
+      ],
+      "pre_weekly_slope": -1.214285714285715,
+      "pre_placebo_difference_daily": 31.642857142857146,
+      "observed_difference_daily": -316.07142857142856,
+      "placebo_adjusted_difference_daily": -347.7142857142857,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -654.0714285714286,
+        28.464285714285715
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3400",
+      "station_name": "광진구청 앞",
+      "event_date": "2025-09-08",
+      "weekly_pre_difference": [
+        338.42857142857144,
+        399.42857142857144,
+        343.0,
+        356.57142857142856
+      ],
+      "pre_weekly_slope": -0.20000000000008675,
+      "pre_placebo_difference_daily": -19.142857142857167,
+      "observed_difference_daily": -12.464285714285666,
+      "placebo_adjusted_difference_daily": 6.678571428571502,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -66.14285714285714,
+        41.214285714285694
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3401",
+      "station_name": "여의나루역 3번출구",
+      "event_date": "2025-09-09",
+      "weekly_pre_difference": [
+        54.0,
+        3.142857142857143,
+        -35.42857142857143,
+        -21.428571428571427
+      ],
+      "pre_weekly_slope": -26.485714285714298,
+      "pre_placebo_difference_daily": -57.0,
+      "observed_difference_daily": 391.14285714285717,
+      "placebo_adjusted_difference_daily": 448.14285714285717,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        312.42857142857144,
+        507.8571428571429
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3402",
+      "station_name": "한강버스 여의도 선착장",
+      "event_date": "2025-09-11",
+      "weekly_pre_difference": [
+        49.0,
+        -90.42857142857143,
+        -35.57142857142857,
+        -10.142857142857142
+      ],
+      "pre_weekly_slope": -12.257142857142862,
+      "pre_placebo_difference_daily": -2.1428571428571423,
+      "observed_difference_daily": 418.07142857142856,
+      "placebo_adjusted_difference_daily": 420.2142857142857,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        311.14285714285717,
+        561.4285714285714
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3404",
+      "station_name": "생각공장 당산",
+      "event_date": "2025-09-22",
+      "weekly_pre_difference": [
+        1358.7142857142858,
+        1193.857142857143,
+        827.2857142857143,
+        475.2857142857143
+      ],
+      "pre_weekly_slope": -301.6857142857145,
+      "pre_placebo_difference_daily": -624.9999999999999,
+      "observed_difference_daily": -281.9642857142858,
+      "placebo_adjusted_difference_daily": 343.0357142857141,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -584.9651785714286,
+        105.32142857142857
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3405",
+      "station_name": "청량리역 광장",
+      "event_date": "2025-09-30",
+      "weekly_pre_difference": [
+        21.0,
+        -12.857142857142858,
+        -3.142857142857143,
+        12.857142857142858
+      ],
+      "pre_weekly_slope": -1.471428571428574,
+      "pre_placebo_difference_daily": 0.7857142857142856,
+      "observed_difference_daily": 45.357142857142854,
+      "placebo_adjusted_difference_daily": 44.57142857142857,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -19.892857142857142,
+        105.64285714285714
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3406",
+      "station_name": "감정평가사 회관 앞",
+      "event_date": "2025-10-01",
+      "weekly_pre_difference": [
+        11.428571428571429,
+        -6.428571428571429,
+        -8.0,
+        6.0
+      ],
+      "pre_weekly_slope": -1.7857142857142876,
+      "pre_placebo_difference_daily": -3.5,
+      "observed_difference_daily": 22.142857142857142,
+      "placebo_adjusted_difference_daily": 25.642857142857142,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        7.035714285714286,
+        36.39285714285714
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3407",
+      "station_name": "신목동역 1번 출구",
+      "event_date": "2025-10-02",
+      "weekly_pre_difference": [
+        -215.14285714285714,
+        -186.0,
+        -137.85714285714286,
+        -121.0
+      ],
+      "pre_weekly_slope": 33.057142857142885,
+      "pre_placebo_difference_daily": 71.14285714285717,
+      "observed_difference_daily": 18.071428571428584,
+      "placebo_adjusted_difference_daily": -53.071428571428584,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -72.42857142857143,
+        108.57142857142858
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3408",
+      "station_name": "신석초교 앞",
+      "event_date": "2025-10-14",
+      "weekly_pre_difference": [
+        -52.0,
+        13.142857142857142,
+        -80.85714285714286,
+        44.857142857142854
+      ],
+      "pre_weekly_slope": 19.657142857142865,
+      "pre_placebo_difference_daily": 1.428571428571427,
+      "observed_difference_daily": -103.21428571428572,
+      "placebo_adjusted_difference_daily": -104.64285714285715,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -156.5,
+        -48.25178571428764
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3409",
+      "station_name": "한림연예 예술고등학교",
+      "event_date": "2025-10-18",
+      "weekly_pre_difference": [
+        -39.714285714285715,
+        48.857142857142854,
+        -129.14285714285714,
+        103.42857142857143
+      ],
+      "pre_weekly_slope": 25.14285714285715,
+      "pre_placebo_difference_daily": -17.42857142857143,
+      "observed_difference_daily": 168.17857142857142,
+      "placebo_adjusted_difference_daily": 185.60714285714283,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        92.92857142857142,
+        258.2267857142834
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3413",
+      "station_name": "서울역 파출소",
+      "event_date": "2025-10-23",
+      "weekly_pre_difference": [
+        203.57142857142858,
+        -51.285714285714285,
+        30.857142857142858,
+        144.14285714285714
+      ],
+      "pre_weekly_slope": -9.61428571428575,
+      "pre_placebo_difference_daily": 11.357142857142861,
+      "observed_difference_daily": 75.10714285714285,
+      "placebo_adjusted_difference_daily": 63.749999999999986,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -17.714285714285722,
+        167.92857142857144
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3412",
+      "station_name": "NH농협은행(신당역 6번출구)",
+      "event_date": "2025-10-23",
+      "weekly_pre_difference": [
+        -149.71428571428572,
+        164.57142857142858,
+        88.57142857142857,
+        -47.142857142857146
+      ],
+      "pre_weekly_slope": 23.171428571428592,
+      "pre_placebo_difference_daily": 13.285714285714286,
+      "observed_difference_daily": -78.78571428571428,
+      "placebo_adjusted_difference_daily": -92.07142857142857,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -197.2857142857143,
+        39.71428571428572
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3414",
+      "station_name": "율현삼거리",
+      "event_date": "2025-10-28",
+      "weekly_pre_difference": [
+        7.571428571428571,
+        -8.857142857142858,
+        8.428571428571429,
+        3.2857142857142856
+      ],
+      "pre_weekly_slope": 0.4428571428571427,
+      "pre_placebo_difference_daily": 6.5,
+      "observed_difference_daily": 5.535714285714285,
+      "placebo_adjusted_difference_daily": -0.9642857142857153,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        2.7142857142857144,
+        9.821428571428571
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3415",
+      "station_name": "마곡 119 안전센터 맞은편",
+      "event_date": "2025-10-30",
+      "weekly_pre_difference": [
+        379.2857142857143,
+        472.0,
+        757.4285714285714,
+        805.2857142857143
+      ],
+      "pre_weekly_slope": 156.34285714285716,
+      "pre_placebo_difference_daily": 355.7142857142857,
+      "observed_difference_daily": 211.96428571428567,
+      "placebo_adjusted_difference_daily": -143.75000000000006,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        13.28571428571422,
+        422.82142857142856
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3416",
+      "station_name": "목동4단지 아파트",
+      "event_date": "2025-11-03",
+      "weekly_pre_difference": [
+        578.7142857142857,
+        675.7142857142857,
+        820.2857142857143,
+        730.2857142857143
+      ],
+      "pre_weekly_slope": 59.92857142857139,
+      "pre_placebo_difference_daily": 148.07142857142867,
+      "observed_difference_daily": 25.321428571428555,
+      "placebo_adjusted_difference_daily": -122.75000000000011,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -103.9285714285715,
+        154.5714285714286
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3417",
+      "station_name": "영등포구청역 6번출구",
+      "event_date": "2025-11-13",
+      "weekly_pre_difference": [
+        1300.4285714285713,
+        1361.5714285714287,
+        1495.7142857142858,
+        1448.5714285714287
+      ],
+      "pre_weekly_slope": 57.85714285714255,
+      "pre_placebo_difference_daily": 141.1428571428571,
+      "observed_difference_daily": -146.53571428571445,
+      "placebo_adjusted_difference_daily": -287.67857142857156,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -320.78571428571433,
+        27.71428571428578
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3418",
+      "station_name": "가양나들목",
+      "event_date": "2025-11-13",
+      "weekly_pre_difference": [
+        54.285714285714285,
+        -30.285714285714285,
+        -10.571428571428571,
+        -23.714285714285715
+      ],
+      "pre_weekly_slope": -21.42857142857144,
+      "pre_placebo_difference_daily": -29.142857142857142,
+      "observed_difference_daily": -50.892857142857146,
+      "placebo_adjusted_difference_daily": -21.750000000000004,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -80.32142857142857,
+        -23.928571428571427
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3419",
+      "station_name": "금호아파트",
+      "event_date": "2025-11-13",
+      "weekly_pre_difference": [
+        47.857142857142854,
+        45.285714285714285,
+        85.42857142857143,
+        60.42857142857143
+      ],
+      "pre_weekly_slope": 7.785714285714277,
+      "pre_placebo_difference_daily": 26.35714285714286,
+      "observed_difference_daily": -15.142857142857146,
+      "placebo_adjusted_difference_daily": -41.50000000000001,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -44.42857142857143,
+        14.142857142857146
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3422",
+      "station_name": "광진경찰서 앞",
+      "event_date": "2025-11-28",
+      "weekly_pre_difference": [
+        586.5714285714286,
+        637.4285714285714,
+        552.5714285714286,
+        576.1428571428571
+      ],
+      "pre_weekly_slope": -11.614285714285844,
+      "pre_placebo_difference_daily": -47.64285714285711,
+      "observed_difference_daily": -153.78571428571428,
+      "placebo_adjusted_difference_daily": -106.14285714285717,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -209.0,
+        -98.57142857142858
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3423",
+      "station_name": "강동구 자원순환센터",
+      "event_date": "2025-12-02",
+      "weekly_pre_difference": [
+        -12.571428571428571,
+        -4.142857142857143,
+        -8.0,
+        1.7142857142857142
+      ],
+      "pre_weekly_slope": 3.9000000000000026,
+      "pre_placebo_difference_daily": 5.214285714285715,
+      "observed_difference_daily": 6.75,
+      "placebo_adjusted_difference_daily": 1.5357142857142847,
+      "sign_changes_after_placebo": false,
+      "weekly_block_interval": [
+        -1.6071428571428574,
+        14.097321428571288
+      ],
+      "interval_contains_zero": true,
+      "causal_effect_verified": false
+    },
+    {
+      "station_id": "ST-3424",
+      "station_name": "데시앙 플렉스 지식산업센터",
+      "event_date": "2025-12-02",
+      "weekly_pre_difference": [
+        36.714285714285715,
+        64.0,
+        -35.42857142857143,
+        -55.42857142857143
+      ],
+      "pre_weekly_slope": -37.58571428571431,
+      "pre_placebo_difference_daily": -95.78571428571428,
+      "observed_difference_daily": -58.892857142857146,
+      "placebo_adjusted_difference_daily": 36.89285714285713,
+      "sign_changes_after_placebo": true,
+      "weekly_block_interval": [
+        -105.42857142857143,
+        -12.928571428571427
+      ],
+      "interval_contains_zero": false,
+      "causal_effect_verified": false
+    }
+  ],
+  "sign_change_count": 16,
+  "interval_contains_zero_count": 31,
+  "method": "실제 개설55사례의 기존 대상·비교지역 고정. 사전4주 차이·사전14일 가짜 시행일·주간쌍4개 블록 부트스트랩2000회. 신규 후보 점수는 변경하지 않음.",
+  "limitations": "주간 블록4개뿐인 탐색적 변동구간입니다. 평행추세 성립이나 독립 표본 신뢰구간을 입증하지 않습니다. 날씨·행사·시설·과거 위치·재고는 완전히 통제하지 못했고, 제안 후보는 미설치입니다.",
+  "operational_update": false
+}

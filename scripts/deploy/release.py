@@ -69,6 +69,8 @@ def main():
             if a.read_bytes()!=b.read_bytes():raise RuntimeError("Different individual release copies")
         full_ready[city]={"start":scope["start"],"end":scope["end"],"actions":len(scope["actions"])}
     print(json.dumps({"individual":full_ready,"ready": True, "combinations": len(combos), "entries": count, "monthly_2025_months":monthly_months}), flush=True)
+    # Derived research results must share a verified version; no implicit deployment here.
+    subprocess.run([sys.executable,"-m","scripts.preprocess.update_planning_analysis"]+([] if args.verify_only else ["--refresh"]),cwd=ROOT,env=env,check=True)
     command = args.command
     if command[:1] == ["--"]:
         command = command[1:]

@@ -1,0 +1,18 @@
+{
+  "built_at": "2026-11-26T06:30:25.753283+00:00",
+  "selection_rule": "각 도시 개별 전체기간 기본점수1위. 성공한 경로만 선택하지 않음.",
+  "sources": {
+    "docs/conclusion-20261123/results.json": "49e487138fd2c666156a7b79d6956575c227cab811b33ca329d4f080ac2cea9e",
+    "data/individual/seoul/sources.json": "c14baa6e6f1cb3338a9c6c4223ebdc22c4591200d0c06abf5e93f82ec0606d5e",
+    "data/reference/individual_scopes.json": "77d0f1c2110cb73327c579b0fd78b4e185012988e11cbd3f7b77d7f6b5a4bb75",
+    "data/individual/daejeon/sources.json": "722a464c88d4568788360f82d769157662ced72f34d0a1395911be1712a028a1",
+    "data/individual/sejong/sources.json": "9925bc51db7de184de2c9590502846ead5987eeb5b4de519e510663355ab1830"
+  },
+  "artifacts": {
+    "seoul-source.json": "9532a77acbff1eb35f58ed1600651bd7cfd01aa7e14feebfec04ed2ffed4ed06",
+    "sejong-source.json": "14c0e89db3ccc9476fa4b0d9974c90f4de5c8c78a0afdff6de0fa1b7443eefff",
+    "candidates.json": "037c26aef3afc400e1b95f49f194b9f245f289c130d85605bc427cee73a030be",
+    "daejeon-source.json": "93364ab464a358c5bce34afb8e25a1fdbf4e519bbb89b3c3cb565f1e3c9fe1ad"
+  },
+  "operational_update": false
+}

@@ -1,0 +1,10 @@
+{
+  "scenario_count": 3,
+  "http_success_count": 3,
+  "provider_tokens": 38254,
+  "withheld_count": 2,
+  "manual_review_complete": true,
+  "general_accuracy_claimed": false,
+  "scope": "기존 질문·오류 문장과 다른 신규3질문. 같은 개발 환경의 소규모 평가로 외부 독립 평가나 전체 정확도 추정이 아님.",
+  "review_summary": "새 3질문의 원문과 화면 응답을 실제 도구 패킷과 대조했습니다. 대전 원문에 빠름·느림 방향 오류가 있었고 도구값 요약으로 대체됐습니다. 서울 병렬 나열과 대전 중첩 후보에서는 보수적 검사에 따른 오탐도 확인해, 보류 2개를 실제 오류 2개로 집계하지 않았습니다. 동일 개발 에이전트의 검토이며 외부 평가가 아닙니다."
+}

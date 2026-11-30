@@ -1,0 +1,118 @@
+{
+  "checked_at": "2026-11-24",
+  "raw_rows": 532832,
+  "sha256": "46b6d9e2c2e1e23632fa72208a3ca5dc6aeba9013c403ee6f52747fec2b9a9e2",
+  "missing_weekday_rows": 109481,
+  "lines": [
+    {
+      "line": "1",
+      "rows": 116995,
+      "missing_weekday": 28564,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "2",
+      "rows": 76788,
+      "missing_weekday": 14927,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "3",
+      "rows": 44409,
+      "missing_weekday": 1656,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "4",
+      "rows": 62834,
+      "missing_weekday": 14671,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "5",
+      "rows": 63642,
+      "missing_weekday": 13658,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "6",
+      "rows": 37083,
+      "missing_weekday": 7448,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "7",
+      "rows": 63068,
+      "missing_weekday": 13451,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "8",
+      "rows": 23868,
+      "missing_weekday": 4791,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    },
+    {
+      "line": "9",
+      "rows": 44145,
+      "missing_weekday": 10315,
+      "weekday_values": [
+        "DAY",
+        "END",
+        "SAT"
+      ]
+    }
+  ],
+  "december_effective_verified": false,
+  "weekday_imputation_performed": false,
+  "sources": [
+    {
+      "name": "서울 공식 시간표",
+      "url": "https://data.seoul.go.kr/dataList/OA-22522/L/1/datasetView.do",
+      "finding": "공개 목록의 파일은250930.csv. 12월 시행 이력은 제공 내용에서 확인되지 않음."
+    },
+    {
+      "name": "세종 BRT 공식 정류장 현황",
+      "url": "https://www.data.go.kr/data/15118026/fileData.do",
+      "finding": "정류장 순번·좌표 자료. 정류장별 과거 도착 시각 증거로 사용할 수 없음."
+    },
+    {
+      "name": "세종 공식 출발 시간표",
+      "url": "https://www.sctc.kr/www/conts/view.do?mnucd=140",
+      "finding": "기존 확보2025-10-24 시행 출발표 재사용. 중간 정류장 시각 자료가 아니므로 보간하지 않음."
+    }
+  ],
+  "note": "공개 기준일을 시행일로 간주하거나 요일 누락을 평일로 채우지 않았습니다."
+}

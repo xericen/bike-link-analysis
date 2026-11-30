@@ -1,0 +1,98 @@
+{
+  "backend/research/usage_discovery.py": {
+    "size": 6748,
+    "mtime_ns": 1795588346823544395,
+    "sha256": "e5abd51da589e2e39459fdd4f3e04e50cdb97094b8bf2e26752e4f705bcc778e",
+    "proof": "fresh SHA"
+  },
+  "scripts/validate/build_usage_discovery.py": {
+    "size": 8144,
+    "mtime_ns": 1795588346876543736,
+    "sha256": "0467cea20dc0b32b9cf144a7e70a612188f11bb3fc5a6c326da61a7393d25e54",
+    "proof": "fresh SHA"
+  },
+  "data/reference/individual_scopes.json": {
+    "size": 14912,
+    "mtime_ns": 1795410549591739883,
+    "sha256": "77d0f1c2110cb73327c579b0fd78b4e185012988e11cbd3f7b77d7f6b5a4bb75",
+    "proof": "fresh SHA"
+  },
+  "docs/station-bottleneck-20261125-v1/registered-thresholds.json": {
+    "size": 95,
+    "mtime_ns": 1795587304517803012,
+    "sha256": "f7798b52013eef68b48345e44c6ffb52c209745ced35ba549e36f3264832a097",
+    "proof": "fresh SHA"
+  },
+  "data/individual/seoul/analysis.sqlite": {
+    "size": 4545523712,
+    "mtime_ns": 1795409465683542030,
+    "sha256": "43115932e06f5a865026548396a337516bfa6712689d90dedca2684f0ccb93db",
+    "proof": "prior full SHA; unchanged size/mtime"
+  },
+  "data/individual/seoul/stations.csv": {
+    "size": 189487,
+    "mtime_ns": 1795409372453716005,
+    "sha256": "357538c348d859dbc6dd87b6f0825de5c464f6655be3d55a5a23f703ca1b238c",
+    "proof": "fresh SHA"
+  },
+  "data/individual/seoul/sources.json": {
+    "size": 512,
+    "mtime_ns": 1795409465770377716,
+    "sha256": "c14baa6e6f1cb3338a9c6c4223ebdc22c4591200d0c06abf5e93f82ec0606d5e",
+    "proof": "fresh SHA"
+  },
+  "data/processed/planning_boundary_seoul.json": {
+    "size": 925027,
+    "mtime_ns": 1794837847881197851,
+    "sha256": "edffca362978fc0a55d2a94d27281ef824349cff5ff7942ae3fa55478a5a3f5b",
+    "proof": "fresh SHA"
+  },
+  "data/individual/daejeon/analysis.sqlite": {
+    "size": 2548576256,
+    "mtime_ns": 1795409623229558167,
+    "sha256": "e731852c6010a0fd0d6851d795d8aed03587eca000ff22e905de3a74e3e3612b",
+    "proof": "prior full SHA; unchanged size/mtime"
+  },
+  "data/individual/daejeon/stations.csv": {
+    "size": 108695,
+    "mtime_ns": 1795409552071454210,
+    "sha256": "17930e007752c1044206fc88492c96c673209e80dbea471acee3e245864c52a1",
+    "proof": "fresh SHA"
+  },
+  "data/individual/daejeon/sources.json": {
+    "size": 505,
+    "mtime_ns": 1795409623269347485,
+    "sha256": "722a464c88d4568788360f82d769157662ced72f34d0a1395911be1712a028a1",
+    "proof": "fresh SHA"
+  },
+  "data/processed/planning_boundary_daejeon.json": {
+    "size": 449261,
+    "mtime_ns": 1794837848506787991,
+    "sha256": "a76a45bde692c0a35a3fdd67e651656c8a4d69ad513f3eff4b9323efcd4d494a",
+    "proof": "fresh SHA"
+  },
+  "data/individual/sejong/analysis.sqlite": {
+    "size": 2579873792,
+    "mtime_ns": 1795409778093587342,
+    "sha256": "fabbdd94ea89682effc14d16e62dfd433453780ae42784ad6f07d710747e7292",
+    "proof": "prior full SHA; unchanged size/mtime"
+  },
+  "data/individual/sejong/stations.csv": {
+    "size": 54756,
+    "mtime_ns": 1795409705006520230,
+    "sha256": "79c14373601ebacb0a1a298e8547d3d1eafe60534f042e700522907769eb3689",
+    "proof": "fresh SHA"
+  },
+  "data/individual/sejong/sources.json": {
+    "size": 502,
+    "mtime_ns": 1795409778124462472,
+    "sha256": "9925bc51db7de184de2c9590502846ead5987eeb5b4de519e510663355ab1830",
+    "proof": "fresh SHA"
+  },
+  "data/processed/planning_boundary_sejong.json": {
+    "size": 195315,
+    "mtime_ns": 1794837848983821101,
+    "sha256": "0caa7a021d4b1a06d87d3d320a19f7e565c6dd9d05b8b183a39105113f5794d5",
+    "proof": "fresh SHA"
+  }
+}

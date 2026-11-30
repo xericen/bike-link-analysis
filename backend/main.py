@@ -353,3 +353,31 @@ def advanced_research(city: str="all", scope: str|None=None, date_start: str|Non
 def project_conclusion(city: str="all", scope: str|None=None):
     from backend.research.conclusion_runtime import presentation
     return presentation().read(city,scope)
+
+
+@app.get("/api/candidate-notes")
+def candidate_notes(city: str, date_start: str, date_end: str):
+    import importlib
+    from backend.presentation import candidate_notes as notes
+    return importlib.reload(notes).read(city,date_start,date_end)
+
+
+@app.get("/api/planning-upgrades")
+def planning_upgrades(city: str = "all", scope: str = "common"):
+    import importlib
+    from backend.presentation import planning_upgrade_view
+    from pathlib import Path
+    stamp=Path(planning_upgrade_view.__file__).stat().st_mtime_ns
+    if getattr(planning_upgrade_view,"_source_stamp",None)!=stamp:
+        importlib.reload(planning_upgrade_view);planning_upgrade_view._source_stamp=stamp
+    return planning_upgrade_view.read(city,scope)
+
+
+@app.get("/api/station-capacity")
+def station_capacity(city: str, date_start: str, date_end: str, station_id: str|None=None):
+    import importlib
+    from backend.presentation import station_capacity as capacity
+    stamp=Path(capacity.__file__).stat().st_mtime_ns
+    if getattr(capacity,"_source_stamp",None)!=stamp:
+        importlib.reload(capacity);capacity._source_stamp=stamp
+    return capacity.read(city,date_start,date_end,station_id)

@@ -92,6 +92,15 @@ def _top(value, default=5):
     return n
 
 
+def _rack_evidence(result,name,region_id,start,end,station_id=None):
+    if region_id!="seoul" or name not in {"get_station_details","get_site_planning","get_relocation_candidates"} or not result.get("available",True):
+        return result
+    if not start or not end:return result
+    from backend.presentation.station_capacity import read
+    racks=read(region_id,start,end,station_id if name=="get_station_details" else None)
+    if name=="get_station_details":racks={k:v for k,v in racks.items() if k not in {"candidates","relocation"}}
+    return {**result,"rack_context":racks}
+
 def run_tool(name, arguments, context=None):
     """Return compact actual data. Invalid calls are explicit errors, never fabricated facts."""
     try:
@@ -136,10 +145,18 @@ def run_tool(name, arguments, context=None):
             from backend.research.runtime import presentation
             start,end=_dates(arguments)
             return presentation().tool_report(region_id,start,end,arguments.get("anchor_name"),arguments.get("station_id"),_top(arguments.get("top_n")))
+        if name == "get_centrality_ranking":
+            metric=str(arguments.get("metric","")).lower().replace("page_rank","pagerank").replace("weighted_degree","weighted_out_degree")
+            if metric not in METRICS:raise ValueError("허용되지 않는 중심성 지표입니다.")
+            arguments={**arguments,"metric":metric}
         from backend.presentation.individual import tool as individual_tool
         try: individual_result=individual_tool(name,{**arguments,"region_id":region_id},context)
         except HTTPException as error:return {"available":False,"error":str(error.detail),"region_id":region_id,"period_start":(context or arguments.get("date_range") or {}).get("date_start"),"period_end":(context or arguments.get("date_range") or {}).get("date_end")}
-        if individual_result is not None:return individual_result
+        if individual_result is not None:
+            if name=="get_centrality_ranking" and individual_result.get("available"):
+                individual_result={**individual_result,"metric":arguments["metric"]}
+            rs,re=_dates(arguments)
+            return _rack_evidence(individual_result,name,region_id,rs,re,arguments.get("station_id"))
         if name == "get_city_monthly_trends":
             from backend.presentation.monthly_trends import read
             return read(region_id, arguments.get("year"))
@@ -171,12 +188,12 @@ def run_tool(name, arguments, context=None):
             except (HTTPException,ValueError) as error:
                 return {"available":False,"message":str(getattr(error,"detail",error))}
             if name=="get_relocation_candidates":
-                return {**result.get("relocation",{}),"city":region_id,"period_start":start,"period_end":end}
+                return _rack_evidence({**result.get("relocation",{}),"city":region_id,"period_start":start,"period_end":end},name,region_id,start,end)
             compact={k:result.get(k) for k in ("available","city","new_sites","new_site_count","population_basis","facility_count","source_provenance","assumptions")} | {"period_start":start,"period_end":end}
             if context and context.get("selected_candidates"):
                 compact["selected_candidates"]=[r for r in context["selected_candidates"] if r["region_id"]==region_id]
                 if compact["selected_candidates"]:compact["selected_scenario"]=context.get("selected_scenario")
-            return compact
+            return _rack_evidence(compact,name,region_id,start,end)
         if name == "get_transit_linkage":
             from backend.services.precomputed import read
             from backend.services.periods import resolve
@@ -210,8 +227,8 @@ def run_tool(name, arguments, context=None):
             if item is None:
                 return {"available": False, "message": "대여소 ID가 확인되지 않았습니다.", "station_id": station_id}
             cluster = next((c for c in real_data.clusters(region_id, start, end)["clusters"] if c["station_id"] == station_id), None)
-            return {**real_data.source_meta(region_id), "available": True, "station": item, "cluster": cluster,
-                    "observed_dates": real_data.observed_dates(region_id, start, end)}
+            return _rack_evidence({**real_data.source_meta(region_id), "available": True, "station": item, "cluster": cluster,
+                    "observed_dates": real_data.observed_dates(region_id, start, end)},name,region_id,start,end,station_id)
         if name == "get_station_clusters":
             result = real_data.clusters(region_id, start, end)
             return {**result, "clusters": result["clusters"][:20], "returned_count": min(20, len(result["clusters"]))}
@@ -607,12 +624,9 @@ def finalize_answer(question, answer, evidence, context=None, finish_reason=None
     held = not grounding["passed"] or not station_check["passed"] or not semantic["passed"] or finish_reason == "length" or bool(fallback_reason)
     original = answer
     if held:
-        facts = report["key_findings"]
-        lines = [x["label"] + ": " + str(x["value"]) + x["unit"] for x in facts[:12]]
-        answer = ("Solar 최종 요약을 완료하지 못해 실제 도구 결과로 요약합니다.\n" if fallback_reason else "Solar 원문의 일부 주장을 검증하지 못해 실제 도구 결과로 요약합니다.\n") + "\n".join(lines)
-        if context:
-            answer += "\n분석 기간: " + str(context.get("date_start")) + " ~ " + str(context.get("date_end"))
-        answer += "\n같은 기간의 도시별 대여량 배율만으로 운영 성과를 비교하지 않습니다. 재고 부족과 개선 효과는 추가 자료 없이 확정할 수 없습니다."
+        from importlib import reload
+        from backend.agents import plain_summary
+        answer = reload(plain_summary).summarize(report,evidence,context)
         report = _report(question,answer,evidence)
         report["limitations"].append("Solar 최종 요약 상태: "+fallback_reason if fallback_reason else "Solar 원문은 수치·대여소·일별 극값 또는 종료 상태 검증을 통과하지 못해 보류했습니다. 기본 본문은 실제 도구 값 요약입니다.")
     return {"answer":answer,"solar_answer":original if held and original else None,
@@ -621,10 +635,20 @@ def finalize_answer(question, answer, evidence, context=None, finish_reason=None
             "anchor_population_validation":population_validation,"decision_validation":decision_validation,"completion_validation":completion_validation,"analysis_context":context, "model_finish_reason":finish_reason,"fallback_reason":fallback_reason}
 
 def chat(question, context=None):
-    if not os.getenv("UPSTAGE_API_KEY"):
-        raise HTTPException(503, "UPSTAGE_API_KEY가 없습니다. .env에 설정하세요.")
     if not isinstance(question, str) or not question.strip() or len(question) > 2000:
         raise HTTPException(400, "질문은 1~2000자로 입력하세요.")
+    import importlib
+    from pathlib import Path
+    from backend.agents import question_scope as scope_module
+    stamp=Path(scope_module.__file__).stat().st_mtime_ns
+    if getattr(scope_module,"_source_stamp",None)!=stamp:
+        scope_module=importlib.reload(scope_module);scope_module._source_stamp=stamp
+    guidance=scope_module.guidance
+    status, explanation = scope_module.assess(question, context)
+    if status != "supported":
+        return guidance(status, explanation, _report(question, "", []), context)
+    if not os.getenv("UPSTAGE_API_KEY"):
+        raise HTTPException(503, "UPSTAGE_API_KEY가 없습니다. .env에 설정하세요.")
     if context:
         from backend.services.periods import resolve
         ids = list(dict.fromkeys(_region(rid) for rid in context.get("region_ids", [])))
@@ -647,11 +671,11 @@ def chat(question, context=None):
         else:context={**context,"region_ids":ids,"date_start":start,"date_end":end}
     individual = bool(context) and individual
     client = OpenAI(api_key=os.environ["UPSTAGE_API_KEY"], base_url="https://api.upstage.ai/v1",
-                    timeout=45.0, max_retries=0)
-    prompt = ("서울·대전·세종 공공자전거 분석가입니다. 질문에 맞는 실제 도구를 먼저 호출하세요. 방법 검증·재발견·민감도·반복 후보·수요 사분면·연계 여건 점검 역 질문에는 get_method_validation을 사용하세요. 상위 이용 가림 실패를 검증 성공으로 말하지 말고, 공간 조건 후속 코호트는 같은 월의 탐색적 평가임을 구분하세요. 사분면의 높은 승하차/낮은 자전거 활동을 신규 설치 필요나 실제 미충족 수요로 단정하지 마세요. 후보3곳 근거·도로망 검증·알고리즘 판단 사례 질문은 get_decision_evidence를 사용하세요. 실제 환승 여부 컬럼의 공식 정의는 미확인이고 세종 N코드를 실제 비환승으로 확정하지 마세요.  도시별 앵커는 서울·대전 지하철역, 세종 BRT 정류장입니다. 세종 신규 입지의 인구밀도는 열과 점수에서 완전히 제외했으며 행정구·시 전체 밀도로 대체하지 않았습니다.  일반 버스 포함 500m 기준은 보조 지표이며 새 후보 수·800~1500m 구간·접근 공백 보완율을 이전 기준과 혼동하지 마세요. "
+                    timeout=20.0, max_retries=0)
+    prompt = ("서울·대전·세종 공공자전거 분석가입니다. 질문에 맞는 실제 도구를 먼저 호출하세요. 적합한 도구가 없으면 억지로 관련 없는 도구를 선택하지 말고 도구 호출 없이 응답하세요. 질문의 요청 지표를 다른 지표로 바꿔 답하거나 자료 없는 수치·원인을 추측하지 마세요. 방법 검증·재발견·민감도·반복 후보·수요 사분면·연계 여건 점검 역 질문에는 get_method_validation을 사용하세요. 상위 이용 가림 실패를 검증 성공으로 말하지 말고, 공간 조건 후속 코호트는 같은 월의 탐색적 평가임을 구분하세요. 사분면의 높은 승하차/낮은 자전거 활동을 신규 설치 필요나 실제 미충족 수요로 단정하지 마세요. 후보3곳 근거·도로망 검증·알고리즘 판단 사례 질문은 get_decision_evidence를 사용하세요. 실제 환승 여부 컬럼의 공식 정의는 미확인이고 세종 N코드를 실제 비환승으로 확정하지 마세요.  도시별 앵커는 서울·대전 지하철역, 세종 BRT 정류장입니다. 세종 신규 입지의 인구밀도는 열과 점수에서 완전히 제외했으며 행정구·시 전체 밀도로 대체하지 않았습니다.  일반 버스 포함 500m 기준은 보조 지표이며 새 후보 수·800~1500m 구간·접근 공백 보완율을 이전 기준과 혼동하지 마세요. "
               "전체 도시 비교는 2025년12월이고 개별 도시 분석은 화면에 고정된 전체 관측기간입니다. 각 도구 반환의 실제 기간과 공간 연결 누락을 명시하세요. 대전은 개별 Trip, "
                "세종 상세이력에2026-05 공식 위치 마스터를 ID 연결했습니다. 과거 좌표 동일성은 미검증이며 미매칭 ID는 제외합니다. 선택 기간의 도구 반환값을 우선하세요. get_method_validation은전체도시선택이면공통12월,개별도시선택이면그도시의보유전체기간결과를사용하세요. 반환되지않은기간의실험수치를대체하지마세요. separate_method_experiment가반환된경우6월개발·7월평가의 별도 실험입니다. 기본12월 결과와 수치를 섞거나 운영 추천 정확도가 입증됐다고 설명하지 마세요. get_city_monthly_trends는 별도의 도시별 장기 자료이므로 해당 도구의 display_start/display_end와 selected_year를 명시하고 선택된 12월 공통 결과와 합산하거나 도시 간 비교하지 마세요. 개별 전체 기간이 지정되면 전체 기간 사전 집계 도구를 사용하고 공통12월로 대체하지 마세요. 질문이 분석 결론·연결 경로·후보의 시간상 이점을 묻는다면 get_project_conclusion을 먼저 선택하고 scope=individual로 지정하세요. 사용자가 공통10개월을 명시한 때에만 scope=common을 선택하세요. 원래 점수순과 별도 경로 검토 순서를 구분하세요. 관측 날짜는 불연속일 수 있습니다. "
-              "기존 후보가5개 미만이면 점수를 우수성으로 해석하지 말고 거리·실제 수요 근거를 우선하세요. 신규 입지·대여소 없는 지역 질문은 get_site_planning, 재배치는 get_relocation_candidates를 사용하세요. 구 단위 인구밀도를 실측 격자인구로 말하지 말고 재고 없이 재배치 수량을 생성하지 마세요. 역 연계 시간대 질문에는 get_transit_linkage를 사용하고 linked_count 최대 시간과 linkage_share 최대 시간을 구분하세요. 대중교통 연계 취약 질문에는 get_transit_vulnerability 또는 get_improvement_ranking을 사용하세요. 정류장 데이터 미확보는 분석 불가이며 공간 버퍼 시나리오를 실제 환승률·운영 개선 효과로 말하지 마세요. "
+              "기존 후보가5개 미만이면 점수를 우수성으로 해석하지 말고 거리·실제 수요 근거를 우선하세요. 신규 입지·대여소 없는 지역 질문은 get_site_planning, 재배치는 get_relocation_candidates를 사용하세요. 구 단위 인구밀도를 실측 격자인구로 말하지 말고 재고 없이 재배치 수량을 생성하지 마세요. rack_context는팀업로드2025년12월거치대스냅샷이며실제재고가아닙니다. 다른관측기간에사용할때시설시점차이를명시하고거치대당대여량으로부족·증설필요를단정하지마세요. 역 연계 시간대 질문에는 get_transit_linkage를 사용하고 linked_count 최대 시간과 linkage_share 최대 시간을 구분하세요. 대중교통 연계 취약 질문에는 get_transit_vulnerability 또는 get_improvement_ranking을 사용하세요. 정류장 데이터 미확보는 분석 불가이며 공간 버퍼 시나리오를 실제 환승률·운영 개선 효과로 말하지 마세요. "
               "거리를 언급할 때는 앵커 유형(서울·대전=지하철역, 세종=BRT 정류장)을 명시하고, 정류장 단독 표기로 앵커를 지칭하지 마세요. 서울·대전은 최근접 지하철역(앵커) 거리, 세종은 최근접 BRT 정류장(앵커) 거리로 표현하세요. 직선거리·버퍼 도구는 공간 시나리오임을 명시하고, get_project_conclusion의 경로는 현재 OSRM 도로망 모델임을 명시하세요. 두 방법을 같은 것으로 서술하지 말고 실제 환승 효과와 구분하세요. 일반 버스 정류장 보조 지표는 명시적으로 구분하세요. 도구 수치와 대여소 ID를 그대로 인용하고 없는 값을 만들지 마세요. 일별 최대·최소는 daily 배열 전체를 비교해 날짜와 건수를 함께 인용하세요. 실제 관측일수는 observed_dates의 고유 날짜 수입니다. "
               "관측 사실·해석·운영 제안을 분리한 한국어 답변을 작성하세요. "
               "재고·재배치 자료가 없으므로 부족이나 재배치 필요를 단정하지 말고 PageRank를 환승의 증거로 단정하지 마세요. "
@@ -677,12 +701,13 @@ def chat(question, context=None):
     try:
         if len(json.dumps({"messages":messages,"tools":TOOLS},ensure_ascii=False).encode())>100000:
             return failure(413,"질문과 분석 조건이 AI 입력 예산을 초과했습니다. 분석 조건을 줄여 주세요.")
-        completion = audit.complete(client, "tool_selection", messages=messages, tools=TOOLS, tool_choice="required", max_tokens=550)
+        completion = audit.complete(client, "tool_selection", messages=messages, tools=TOOLS, tool_choice="auto", max_tokens=550)
         if completion.usage:
             for key in usage: usage[key] += getattr(completion.usage, key, 0) or 0
         reply = completion.choices[0].message
         if not reply.tool_calls:
-            return failure(502, "Solar가 분석 도구를 선택하지 않았습니다.")
+            result=guidance("needs_clarification", "이 질문에 맞는 분석 도구를 선택하지 못했습니다. 대여·반납, 연결 중요도, 개선 후보 중 확인할 항목을 구체적으로 입력해 주세요.", _report(question,"",[]),context)
+            return {**result, **audit.summary(), "llm_status":"no_matching_tool"}
         messages.append(reply.model_dump(exclude_none=True))
         for call in reply.tool_calls:
             try: args = json.loads(call.function.arguments or "{}")
@@ -711,6 +736,8 @@ def chat(question, context=None):
                 and (name != "get_project_conclusion" or e["result"].get("scope") == ("individual_full" if args.get("scope")=="individual" else "common_multi_month"))
                 and (name != "compare_region_patterns" or e["arguments"].get("region_ids") == args.get("region_ids"))
                 for e in evidence):
+                return
+            if time.monotonic()-started >= 40:
                 return
             tool_started = time.monotonic()
             result = run_tool(name, args, context)
@@ -751,6 +778,9 @@ def chat(question, context=None):
                     for item in ranking["rankings"][:3]:
                         ensure("get_station_details", {"region_id": rid, "station_id": item["station_id"],
                                                        "date_range": date_range})
+        if evidence and all(e["result"].get("error") or e["result"].get("available") is False for e in evidence):
+            result = guidance("data_unavailable", "선택한 도시·기간·대여소에서 요청한 분석 근거를 확인하지 못했습니다. 대상 ID나 분석 종류를 확인하거나 다른 질문을 선택해 주세요.", _report(question, "", evidence), context, evidence)
+            return {**result, **audit.summary(), "llm_status":"tool_data_unavailable"}
         facts = _report(question, "", evidence)["key_findings"]
         messages.append({"role":"system","content":"서버에서 도구로 확정한 사실입니다. 최대·최소와 관측일수는 이 값을 우선 인용하세요: "+json.dumps(facts,ensure_ascii=False)})
         messages.append({"role": "system", "content": "이제 도구를 더 호출하지 마세요. 한국어 일반 문장만 작성하고 내부 도구 문법을 출력하지 마세요. 제공된 수치와 ID만 인용하세요. 오류가 난 도구 결과는 분석에 사용하지 마세요."})
@@ -761,13 +791,13 @@ def chat(question, context=None):
         phase = "final_answer"
         if context and context.get("selected_candidates"):
             messages.append({"role":"system","content":"이번 보고서의 핵심 대상은 사용자가 선택한 후보입니다. 첫 문장에 선택 후보 site_id와 신규 입지/기존 대여소 유형, 도시·기간을 명시하세요. get_site_planning의 selected_candidates 및 selected_scenario에 있는 추가 면적·중복 면적을 근거로 이유를 설명하세요. 전체 신규 후보 수와 앵커 밖 기존 대여소 수를 섞거나 선택 후보를 전체 순위로 대체하지 마세요. 선택 대여소는 별도 대상이며 get_station_details로 확인하지 않은 이용 수치를 덧붙이지 마세요. 끝에는 실제 운영 효과가 아닌 공간 시나리오라는 한계를 명시하세요."})
-        remaining = 100 - (time.monotonic() - started)
+        remaining = 45 - (time.monotonic() - started)
         if remaining <= 0:
             return failure(504, "분석 시간 제한을 초과했습니다.")
         if len(json.dumps({"messages":messages,"tools":TOOLS},ensure_ascii=False).encode())>100000:
             return failure(413,"분석 근거가 AI 입력 예산을 초과해 서버의 검증된 결과로 요약합니다.")
         completion = audit.complete(client, "final_answer", messages=messages, tools=TOOLS,
-                                    tool_choice="none", max_tokens=600, timeout=min(45.0, remaining))
+                                    tool_choice="none", max_tokens=600, timeout=min(20.0, remaining))
         if completion.usage:
             for key in usage: usage[key] += getattr(completion.usage, key, 0) or 0
         answer = completion.choices[0].message.content or ""

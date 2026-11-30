@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scopes": {
+    "seoul-common": {
+      "source_rentals": 1954344,
+      "od_total": 1954344,
+      "source_window_rentals": 841410,
+      "source_window_returns": 840158,
+      "passed": true
+    },
+    "seoul-individual": {
+      "source_rentals": 37176546,
+      "od_total": 37176546,
+      "source_window_rentals": 15668965,
+      "source_window_returns": 15493085,
+      "passed": true
+    },
+    "daejeon-common": {
+      "source_rentals": 368491,
+      "od_total": 368491,
+      "source_window_rentals": 136313,
+      "source_window_returns": 137567,
+      "passed": true
+    },
+    "daejeon-individual": {
+      "source_rentals": 14992420,
+      "od_total": 14992420,
+      "source_window_rentals": 5513091,
+      "source_window_returns": 5473875,
+      "passed": true
+    },
+    "sejong-common": {
+      "source_rentals": 164366,
+      "od_total": 164366,
+      "source_window_rentals": 73946,
+      "source_window_returns": 74084,
+      "passed": true
+    },
+    "sejong-individual": {
+      "source_rentals": 12903589,
+      "od_total": 12903589,
+      "source_window_rentals": 5885765,
+      "source_window_returns": 5821752,
+      "passed": true
+    }
+  },
+  "artifacts": {
+    "inputs.json": "6255c665b21878c95bc681e55bb2d3f51e2d9a631567a94a97e64ae8d3fef56d",
+    "protocol.json": "0c8c9d48cf99e5bffc8581c3f1d9da7e8eeb095c2804e0aab6e560bc32936fa0",
+    "daejeon-common.json": "9d605047d12fdb8d1ef2eb2d3a035536d8d6b08c64c6f4c87f820b6fe94a8679",
+    "sejong-individual.json": "78aeeb905a601d9cab91af1125d96a2d8e4c023fbd33bd0457aaef611ef58683",
+    "seoul-common.json": "5dd7de4a017ce622bc66693f17bb7b37cc83120017049c2411e1d9eca5456455",
+    "summary.json": "36c37c17fca5aedcab48977c1755c5ba2e69056d86a6642dccd00d4a3670d51c",
+    "sejong-common.json": "6800146ee01d7b419962eb0c7816f7c8cb6e1c62e0450ff409d0b90dd254d0f5",
+    "daejeon-individual.json": "f06a142ebc85fc912b7cb2508054071ba598fa80d5966c86bd67eb2a42eacdf0",
+    "seoul-individual.json": "cc0e01a80f877aab33f2616cc5918ac55d2989927c8299bc15f29eb01ca039c7"
+  },
+  "operational_update": false
+}

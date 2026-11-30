@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-11-25T06:32:57.935584+00:00",
+  "windows": {
+    "morning": [
+      7,
+      10
+    ],
+    "evening": [
+      17,
+      20
+    ]
+  },
+  "minimum_days": 7,
+  "minimum_window_events": 30,
+  "direction_persistence": 0.75,
+  "zero_days_in_denominator": true,
+  "month_rule": "same direction / all observed months; require >=2 months to label repeated-months",
+  "bands_m": [
+    [
+      0,
+      100
+    ],
+    [
+      100,
+      300
+    ],
+    [
+      300,
+      500
+    ],
+    [
+      500,
+      1000
+    ]
+  ],
+  "scope_rule": "all common December2025; individual full available periods",
+  "study_type": "descriptive exploration of previously examined data; not independent holdout",
+  "pair_rule": "unordered pairs within1000m, actual positive rentals and valid in-boundary coordinates; shared stations, no causal inference",
+  "variants": [
+    {
+      "id": "legacy_equal_observed_p25",
+      "status": "registered only; no December performance evaluation",
+      "minimum_existing_distance_by_city": {
+        "seoul": 101.64045265247333,
+        "daejeon": 82.4782676262231,
+        "sejong": 42.02523621075668
+      },
+      "candidate_grid_m": 500,
+      "score": "unchanged legacy equal"
+    },
+    {
+      "id": "anchor_template125",
+      "status": "registered only; second and final variant, no performance evaluation",
+      "definition": "125m fixed lattice inside observed boundary and <=300m of official anchor; existing station clearance >300m; observed nonself rental demand within1km or facility support",
+      "score": "unchanged legacy equal features on this pool; lexicographic cell ID ties"
+    }
+  ],
+  "evaluation_rule": "preserve prior one-use future holdout reservation; no unused period identified; do not evaluate these variants on December",
+  "operational_update": false
+}

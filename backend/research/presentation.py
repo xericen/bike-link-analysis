@@ -25,9 +25,30 @@ def read(city="all"):
     return copy.deepcopy(result)
 
 
+def protocol_read(city,scope):
+    import importlib
+    from pathlib import Path
+    from backend.research import station_protocol_view as module
+    stamp=Path(module.__file__).stat().st_mtime_ns
+    if getattr(module,"_source_stamp",None)!=stamp:
+        module=importlib.reload(module)
+        module._source_stamp=stamp
+    return module.read(city,scope)
+
+def discovery_read(city,scope):
+    import importlib
+    from pathlib import Path
+    from backend.research import usage_discovery_view as module
+    stamp=Path(module.__file__).stat().st_mtime_ns
+    if getattr(module,"_source_stamp",None)!=stamp:
+        module=importlib.reload(module);module._source_stamp=stamp
+    return module.read(city,scope)
+
 def read_support(city="all"):
     from backend.research import validation_followup as followup
     result=read(city)
+    result["station_protocol"]=protocol_read(city,"common")
+    result["usage_discovery"]=discovery_read(city,"common")
     # Source-aware optional reader even when the worker imported runtime before this feature.
     import importlib
     from pathlib import Path
@@ -70,13 +91,18 @@ def anchor(city,name):
 
 def individual_report(city):
     from backend.research.individual_recovery import read
-    return read(city)
+    result=read(city)
+    result["station_protocol"]=protocol_read(city,"individual")
+    result["usage_discovery"]=discovery_read(city,"individual")
+    return result
 
 
 def tool_report(city,start=None,end=None,anchor_name=None,station_id=None,top_n=5):
     if start not in (None,experiments.START) or end not in (None,experiments.END):
         from backend.research.individual_recovery import read
         result=read(city,start,end)
+        result["station_protocol"]=protocol_read(city,"individual")
+        result["usage_discovery"]=discovery_read(city,"individual")
         if result.get("available"):
             result["sources"]=json.loads((experiments.ROOT/"data/individual"/city/"sources.json").read_text())
             result["source_names"]=[s["dataset_name"] for s in result["sources"]]
@@ -92,6 +118,8 @@ def tool_report(city,start=None,end=None,anchor_name=None,station_id=None,top_n=
     output["method_document"]="docs/METHOD_VALIDATION.md"
     output["city"]=city
     output["findings"]=c.get("finding_summary",[])
+    output["station_protocol"]=copy.deepcopy(value.get("station_protocol",{"available":False}))
+    output["usage_discovery"]=copy.deepcopy(value.get("usage_discovery",{"available":False}))
     output["separate_method_experiment"]=copy.deepcopy(value.get("recovery_evaluation",{"available":False}))
     output["breadth_method_experiment"]=copy.deepcopy(value.get("breadth_evaluation",{"available":False}))
     output["breadth_experiment_note"]="12월 다방법 탐색 최고값과 잠금 후8월회고평가를 구분하세요.50m간격진단은 신규 설치 추천이 아니며 운영점수는 유지합니다."

@@ -1,0 +1,79 @@
+{
+  "source_rows": 2799,
+  "matched": 2680,
+  "unmatched": 119,
+  "reasons": {
+    "name_unmatched": 84,
+    "missing_master_coordinates": 25,
+    "ambiguous_name": 8,
+    "coordinate_difference_over_30m": 2
+  },
+  "raw_sha256": "dd6877f4781cefcd6513a6610b9f3a217017f99097ac00c47077d90f0912c010",
+  "source_racks": 33780,
+  "matched_racks": 32323,
+  "api": [
+    {
+      "start": "2025-12-01",
+      "end": "2025-12-31",
+      "http_status": 200,
+      "seconds": 0.09685734612867236,
+      "version": "7edcc5b77169bb4d442a7b188599bef666dfd8df39ab33a2e3c886dc6712e2f0",
+      "station": {
+        "station_id": "ST-10",
+        "station_name": "서교동 사거리",
+        "official_number": "108",
+        "rack_count": 10,
+        "rental_count": 612,
+        "return_count": 640,
+        "rentals_per_rack_per_observed_day": 1.974193548387097
+      },
+      "candidate1": {
+        "site_id": "grid-961000-1952500",
+        "rank": 1,
+        "station_count_500m": 2,
+        "rack_total_500m": 27,
+        "id_matched_station_count": 1
+      }
+    },
+    {
+      "start": "2025-01-01",
+      "end": "2025-12-31",
+      "http_status": 200,
+      "seconds": 0.03486901102587581,
+      "version": "7edcc5b77169bb4d442a7b188599bef666dfd8df39ab33a2e3c886dc6712e2f0",
+      "station": {
+        "station_id": "ST-10",
+        "station_name": "서교동 사거리",
+        "official_number": "108",
+        "rack_count": 10,
+        "rental_count": 14603,
+        "return_count": 15272,
+        "rentals_per_rack_per_observed_day": 4.000821917808219
+      },
+      "candidate1": {
+        "site_id": "grid-961000-1952500",
+        "rank": 1,
+        "station_count_500m": 2,
+        "rack_total_500m": 27,
+        "id_matched_station_count": 1
+      }
+    }
+  ],
+  "tool_checks": [
+    {
+      "tool": "get_station_details",
+      "capacity_available": true
+    },
+    {
+      "tool": "get_site_planning",
+      "capacity_available": true
+    },
+    {
+      "tool": "get_relocation_candidates",
+      "capacity_available": true
+    }
+  ],
+  "paid_solar_call": false,
+  "operational_ranking_changed": false,
+  "kpi_revision": "e830d4d1d65fbd2f25d771678f3fc182779b7dabaffb1e7dca65777012cb9a59"
+}

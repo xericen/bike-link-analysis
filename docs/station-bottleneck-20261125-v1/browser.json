@@ -1,0 +1,97 @@
+{
+  "screens": [
+    [
+      "prepared",
+      "전체",
+      1440
+    ],
+    [
+      "prepared",
+      "전체",
+      390
+    ],
+    [
+      "prepared",
+      "서울",
+      1440
+    ],
+    [
+      "prepared",
+      "서울",
+      390
+    ],
+    [
+      "prepared",
+      "대전",
+      1440
+    ],
+    [
+      "prepared",
+      "대전",
+      390
+    ],
+    [
+      "prepared",
+      "세종",
+      1440
+    ],
+    [
+      "prepared",
+      "세종",
+      390
+    ],
+    [
+      "react",
+      "seoul",
+      1440
+    ],
+    [
+      "react",
+      "seoul",
+      390
+    ],
+    [
+      "react",
+      "daejeon",
+      1440
+    ],
+    [
+      "react",
+      "daejeon",
+      390
+    ],
+    [
+      "react",
+      "sejong",
+      1440
+    ],
+    [
+      "react",
+      "sejong",
+      390
+    ]
+  ],
+  "errors": [],
+  "api": [
+    {
+      "city": "all",
+      "scope": "common",
+      "rows": 3
+    },
+    {
+      "city": "seoul",
+      "scope": "individual",
+      "rows": 1
+    },
+    {
+      "city": "daejeon",
+      "scope": "individual",
+      "rows": 1
+    },
+    {
+      "city": "sejong",
+      "scope": "individual",
+      "rows": 1
+    }
+  ]
+}

@@ -19,7 +19,9 @@ def requires_local_inputs(report):
     if not path.is_file():
         unavailable.append(report)
     else:
-        for relative, meta in json.loads(path.read_text()).get("inputs", {}).items():
+        report_data = json.loads(path.read_text())
+        inputs = report_data.get("inputs", report_data)
+        for relative, meta in inputs.items():
             source = ROOT / relative
             if not source.is_file() or (source.stat().st_size, source.stat().st_mtime_ns) != (meta["size"], meta["mtime_ns"]):
                 unavailable.append(relative)

@@ -1,0 +1,124 @@
+{
+  "questions": [
+    {
+      "city": "seoul",
+      "question": "서울에서 이동 연결상 가장 중요한 대여소 한 곳의 ID와 PageRank 값을 알려 주세요. 인기 대여소와 같은 의미인가요?",
+      "expected_start": "2025-01-01",
+      "expected_end": "2025-12-31",
+      "state": "client_error",
+      "error_type": "JSONDecodeError",
+      "seconds": 1.4326531179249287
+    },
+    {
+      "city": "daejeon",
+      "question": "대전에서 대여와 반납 차이가 반복되는 대여소 한 곳을 관측기간과 함께 설명해 주세요. 실제 자전거 부족으로 확정할 수 있나요?",
+      "expected_start": "2024-08-01",
+      "expected_end": "2026-10-31",
+      "state": "received",
+      "http_status": 200,
+      "envelope_code": 200,
+      "seconds": 7.222475249087438,
+      "usage": {
+        "prompt_tokens": 14641,
+        "completion_tokens": 330,
+        "total_tokens": 14971
+      },
+      "provider_calls": [
+        {
+          "stage": "tool_selection",
+          "state": "completed",
+          "usage": {
+            "prompt_tokens": 4979,
+            "completion_tokens": 128,
+            "total_tokens": 5107
+          },
+          "http_status": 200,
+          "response_id": "433b2ca1-9757-4857-8b9c-054ed276451b",
+          "model": "solar-mini4-260922",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "stage": "final_answer",
+          "state": "completed",
+          "usage": {
+            "prompt_tokens": 9662,
+            "completion_tokens": 202,
+            "total_tokens": 9864
+          },
+          "http_status": 200,
+          "response_id": "49322c0c-b883-4656-bc0f-ff949822845e",
+          "model": "solar-mini4-260922",
+          "finish_reason": "stop"
+        }
+      ],
+      "llm_status": "completed",
+      "answer_basis": "solar_interpretation",
+      "tools": [
+        "get_station_imbalance",
+        "get_station_role_history"
+      ],
+      "context_matches": true,
+      "raw_numeric_check": true,
+      "raw_station_check": true,
+      "visible_answer": "Solar 자유 서술·해석\n\n대전에서 대여와 반납 차이가 반복되는 대여소는 **ST0051 목동 한사랑아파트 109동**입니다. 전체 관측기간 2024-08-01~2026-10-31에서 대여 19,859건, 반납 16,442건, 순유출 3,417건, 불균형 비율 0.0941로 나타났고, 평일 584일·주말 233일 모두 순유출이 유지되며 지속적 순유출 방향은 717일 중 69.6%입니다.\n\n다만 실제 자전거 부족으로 확정할 수는 없습니다. 이 수치는 대여-반납 관측값의 불균형일 뿐이고, 제공 자료에는 재고 수량이나 실제 보유 자전거 수가 포함되어 있지 않아 물리적 부족·재배치 필요라고 단정할 수 없습니다. 따라서 운영 검토에서는 대여소 위치·시간대·수요 근거를 먼저 확인하고, 추가 관측과 위치·원천 데이터로 검증해야 합니다."
+    },
+    {
+      "city": "sejong",
+      "question": "세종의 보유 전체기간 신규 대여소 후보 1위는 어디인가요? 선정 이유와 바로 설치해도 된다고 말할 수 없는 이유를 알려 주세요.",
+      "expected_start": "2020-01-01",
+      "expected_end": "2025-12-31",
+      "state": "received",
+      "http_status": 200,
+      "envelope_code": 200,
+      "seconds": 5.955624140100554,
+      "usage": {
+        "prompt_tokens": 11815,
+        "completion_tokens": 283,
+        "total_tokens": 12098
+      },
+      "provider_calls": [
+        {
+          "stage": "tool_selection",
+          "state": "completed",
+          "usage": {
+            "prompt_tokens": 4981,
+            "completion_tokens": 115,
+            "total_tokens": 5096
+          },
+          "http_status": 200,
+          "response_id": "27f84a68-5977-45ea-8a2d-58ef79002651",
+          "model": "solar-mini4-260922",
+          "finish_reason": "tool_calls"
+        },
+        {
+          "stage": "final_answer",
+          "state": "completed",
+          "usage": {
+            "prompt_tokens": 6834,
+            "completion_tokens": 168,
+            "total_tokens": 7002
+          },
+          "http_status": 200,
+          "response_id": "da4592ec-7ac1-4c8f-b8ab-79ead724a7dc",
+          "model": "solar-mini4-260922",
+          "finish_reason": "stop"
+        }
+      ],
+      "llm_status": "completed",
+      "answer_basis": "solar_interpretation",
+      "tools": [
+        "get_site_planning",
+        "get_project_conclusion"
+      ],
+      "context_matches": true,
+      "raw_numeric_check": true,
+      "raw_station_check": true,
+      "visible_answer": "Solar 자유 서술·해석\n\n세종 보유 전체기간 기준 신규 대여소 후보 1위는 `grid-981000-1830000`(보람동_금강시티타워 앞)입니다. 선정 근거는 해당 격자에서 주변 1km 기존 대여소의 관측 대여가 419,902건으로 시 전체에서 가장 많고, 행정구·시 전체 밀도가 아닌 열·점수는 제외해 동일 조건의 혼잡·보정 지도에서 최상위 점수를 보였다는 점입니다. 다만 바로 설치할 수 있다고 말할 수 없는 이유는 현재 경로의 모델 연결 여부가 0으로 확인됐고, 경로 미확인으로 판단 보류 상태이며, 현장 설치·배터리·거치 용량·실제 통행시간과 환승 효과는 아직 검증되지 않았기 때문입니다. 또한 이 지위는 상위3곳 중 하나로, 후보 관찰 대여도 신규 수요 예측이 아니라 인근 기존 대여소의 관측값입니다."
+    }
+  ],
+  "errors": [],
+  "new_paid_question_limit": 3,
+  "mobile_overflow": false,
+  "known_total_tokens": 27069,
+  "usage_note": "응답에서 확인한 토큰만 합산. 사용량 미보고 호출의 과금은 미확인."
+}
