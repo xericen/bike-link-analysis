@@ -4,7 +4,14 @@
 
 **기준 서비스 기간: 2025-12-01 ~ 2025-12-31** — 전체 도시의 공통 비교 기준입니다.
 
-> 기존 5·6·7·8번 보고서는 서울 2026년 10월 사례입니다. 이후 서울·대전 2026-10 / 세종 2025-10 심화 기록과 도시별 보유 전체기간 분석은 별도 범위입니다. 현재 공개 서비스의 개별 도시는 서울 2025년, 대전 2024-08~2026-10, 세종 2020~2025년 자료를 사용하며, 모든 분석을 상단 기간 필터로 임의 전환할 수 있다는 의미는 아닙니다. 아래 최종 후보·시간 검증은 **공통 10개월**로 따로 표시합니다. [기간 안내](docs/REPORT_PERIODS.md) · [최신 범위 기록](docs/README_RELIABILITY.md#조회-범위)
+| 분석 범위 | 기간 | 읽는 방법 |
+|---|---|---|
+| 전체 도시 기본 비교 | 2025-12-01~31 | 같은 31일의 도시별 핵심 지표 |
+| 최종 후보·시간 강건성 | 2025년 1월·4~12월, 10개월·306일 | 2·3월 제외. 12월 표와 별도 범위 |
+| 개별 도시 전체기간 | 서울 2025년 / 대전 2024-08~2026-10 / 세종 2020~2025년 | 기간이 다른 총량을 합산·순위 비교하지 않음 |
+| 이전 보고서·심화 기록 | 5~8번 보고서 서울 2026-10, 별도 심화 서울·대전 2026-10 / 세종 2025-10 | 당시 방법·사례이며 현재 기본값과 혼용하지 않음 |
+
+모든 분석을 상단 필터로 임의 기간 전환할 수 있다는 의미는 아닙니다. [기간 안내](docs/REPORT_PERIODS.md) · [범위 기록](docs/README_RELIABILITY.md#조회-범위)
 
 ## 1. 연구 질문과 분석 범위
 
@@ -35,6 +42,17 @@
 | 세종 어울링 | 164,366건 | 727개 | BRT 정류장 |
 | 합계 | **2,487,201건** | 도시별 ID 분리 | 도시 간 간선 없음 |
 
+관측 대여소 ID는 유효 OD의 출발·도착 ID 합집합이며, 좌표 확인 수·API의 이용 집계 대상 수와 다릅니다.
+
+| 도시 | OD 관측 ID | 좌표 확인 ID·300m 비율 분모 | 검증 API의 station_count |
+|---|---:|---:|---:|
+| 서울 | 2,778 | 2,757 | 2,770 |
+| 대전 | 1,374 | 1,374 | 1,372 |
+| 세종 | 727 | 725 | 726 |
+
+앞의 두 열은 [정규화 검산](docs/COMMON_PERIOD_202512_validation.json), 마지막 열은 [API 검증 기록](docs/common-december-validation-20261118.json) 기준입니다. 좌표 미연결 ID·집계 모집단 차이가 있어 서로 대체할 수 없습니다. `station_count`의 세부 ID 차집합은 이 기록만으로 확정하지 않습니다.
+
+
 ## 2. 핵심 결과 요약
 
 ### 공통 2025년 12월 핵심 지표
@@ -49,6 +67,10 @@
 앵커는 서울·대전의 지하철역, 세종의 BRT 거점입니다. 300m 비율은 위치가 확인된 대여소 기준이며, 연계 OD는 출발·도착 중 한쪽 이상이 앵커 300m 안인 이동입니다. **실제 환승률이 아닙니다.**
 
 
+
+![도시별 거리 기반 연결 지표 비교](docs/readme-results/city_metrics.png)
+
+[그래프 수치 CSV](docs/readme-results/city_metrics.csv) · 서울·대전은 지하철, 세종은 BRT 기준이므로 도시 운영 성과 순위로 해석하지 않습니다.
 
 **최종 후보 요약:** 공통 10개월의 도시별 3곳씩 총 9곳에서 도로망 연결 6곳, 도보보다 모델 시간이 짧은 후보 5곳을 확인했습니다. 나머지는 경로·반납소 미확인 또는 시간 보완 근거 부족으로 보류·재검토합니다. [후보별 근거](#5-주요-분석-결과)
 
@@ -87,6 +109,8 @@
 | 이미 탐색한 600개 사례를 독립 검증으로 주장 | 같은 자료를 재사용한 후보 생성 변형 비교이기 때문 | 탐색 결과로 한정. [후속 비교](docs/PLANNING_UPGRADES_20261128.md) |
 | 연계 OD·모델 시간·거치대 수를 환승률·실제 절감 시간·재고로 해석 | 이용자 환승 추적·현장 실측·시점별 재고가 없음 | 관측·공간 계산·시나리오를 구분. [거치대 한계](docs/SEOUL_CAPACITY_20261128.md) |
 | AI 자유 서술을 검증 없이 결론으로 채택 | 수치·기간·ID가 실제 도구 근거와 다를 수 있음 | 검사 실패 시 원문 보류와 근거 요약 사용. [보호 동작](docs/COMPLETION_AUDIT_20261123.md) |
+| 설명 모델의 일괄 운영 적용 | 시간 홀드아웃 MAE가 서울 68.786 대 기준 63.726, 대전 60.327 대 44.867로 악화 | 세종은 12.797 대 16.657로 작았으나 동일 지역·기간 검증에 한정. [결과](docs/advanced-research-20261123/REPORT.md) |
+| MCLP·Spark의 우위를 전제 | 이 자료에서는 탐욕법도 MCLP 목적 최적값 도달, 100만 집계 행 pandas 0.834초 대 Spark p=2 3.078초 | 최적화는 축소 후보 집합 안에서만, 처리 시간은 해당 로컬 집계 단계만 해석. [비교 기록](docs/advanced-research-20261123/REPORT.md) |
 
 ## 5. 주요 분석 결과
 
@@ -131,6 +155,10 @@
 | 대전 | 90% / 100% / 80% | 90% / 100% | 30% / 10% |
 | 세종 | 90% / 100% / 100% | 40% / 100% | 10% / 40% |
 
+![거리·가중치 변화에 따른 후보 겹침](docs/readme-results/sensitivity.png)
+
+[그래프 수치 CSV](docs/readme-results/sensitivity.csv) · 아래 그림은 격자 500m 고정 조건만 비교하며, 격자 변경 결과는 위 표에 함께 공개합니다.
+
 격자가 달라질 때는 300m 이내 일대일 대응을 사용합니다. 특히 격자 변경에 민감하므로 “모든 조건에서 안정적”이라고 결론내리지 않습니다. [조건·가중치·순위 이동 기록](docs/README_EVIDENCE_20261123.json) · [해석](docs/README_RELIABILITY.md#파라미터-강건성)
 
 ### 6.2 시간 강건성 — 한 달을 넘어 반복되는가?
@@ -154,6 +182,10 @@
 | 서울 | 2/10 (20%) | 155.7m | 3/10 · 2/10 | 0.67% |
 | 대전 | 1/10 (10%) | 25.3m | 0/10 · 1/10 | 0.67% |
 | 세종 | 1/10 (10%) | 160.3m | 1/10 · 0/10 | 2.00% |
+
+![재발견률과 베이스라인 비교](docs/readme-results/masking_recall.png)
+
+[그래프 수치 CSV](docs/readme-results/masking_recall.csv) · 높은 값이 더 많은 목표를 재발견한 경우입니다. 도시별 n=10으로 표본이 작으며 통계적 우위를 주장하지 않습니다.
 
 복구 반경은 300m, 매칭은 일대일입니다. 거리는 **복구된 쌍에 한정**하며 전체 목표의 평균 오차가 아닙니다. 서울은 기존 점수보다 낮았고 대전은 수요만 기준과 같았습니다. 무작위·공간 블록 평가까지 일관되게 우수하지 않아 운영 추천을 교체하지 않았습니다. [전체 fold·베이스라인·실패 단계](docs/README_EVIDENCE_20261123.json) · [해석](docs/README_RELIABILITY.md#방법-검증)
 
@@ -189,19 +221,17 @@
 
 ### 실제 실행 화면
 
-### 전체 도시 한눈에 보기
+#### 최신 후보 검토 화면
 
-![전체 도시 핵심 지표와 지도](docs/common-december-all-20261118.png)
+![후보 생성·월별 검토 화면](docs/planning-upgrades-20261128/react-seoul-new.png)
 
-같은 2025년 12월 기준으로 세 도시의 핵심 지표와 대중교통 연결 현황을 한 화면에서 비교합니다.
+2026-11-28 React 실행 기록. 후보 비교·월별 검토 결과를 읽는 화면입니다.
 
-### 도시별 비교
+#### 서울 거치대 참고 정보
 
-![도시별 분석 비교](docs/plain-overview-comparison-20261118.png)
+![서울 후보 주변 거치대 참고 정보](docs/seoul-capacity-20261128/react-capacity-candidates.png)
 
-도시 규모가 다른 점을 고려해 총량뿐 아니라 비율, 연결 범위, 후보 근거를 함께 읽도록 구성했습니다.
-
-이미지는 2026-11-18 실행 기록이며, 위의 마크다운 표가 인용 가능한 수치 요약입니다. 이후 공개 서비스의 추가 분석 결론 화면은 별도 범위로 제공됩니다.
+2026-11-28 React 실행 기록. 거치대는 시설 스냅샷이며 현재 가용 자전거나 부족 대수가 아닙니다. 스크린샷은 해당 날짜의 실행 증거로, 최신 배포 커밋 일치를 보증하지 않습니다.
 
 ### 사용한 기술
 
@@ -283,7 +313,7 @@ DATA_GO_KR_API_KEY=
 
 ### 5. 데이터 준비
 
-현재 Git 추적 대상에는 원본 첨부 파일과 생성 데이터베이스를 포함하지 않습니다. 기존 원본·보고서 첨부 14개는 로컬에 보존하고 추적만 해제했습니다. 과거 Git 이력에는 남아 있으며 전체 clone 용량은 줄지 않습니다. 파일명·크기·SHA-256은 [원본 목록](docs/LOCAL_ATTACHMENTS.json)에서 확인할 수 있습니다. 원본을 확보한 뒤 다음 순서로 실행합니다.
+대용량 개별 이용이력·처리 데이터베이스·로컬 조회 번들은 Git에서 제외합니다. 사용자 업로드의 서울 대여소 XLSX·전국 자전거도로 CSV 등 일부 참고 자료는 추적하며, 아래의 과거 첨부 14개 제외 기록과 구별합니다. 기존 원본·보고서 첨부 14개는 로컬에 보존하고 추적만 해제했습니다. 과거 Git 이력에는 남아 있으며 전체 clone 용량은 줄지 않습니다. 파일명·크기·SHA-256은 [원본 목록](docs/LOCAL_ATTACHMENTS.json)에서 확인할 수 있습니다. 원본을 확보한 뒤 다음 순서로 실행합니다.
 
 ```bash
 export PYTHONPATH=.
@@ -301,7 +331,6 @@ python scripts/validate/anchor_presentation_audit.py
 python scripts/validate/decision_inputs.py
 python scripts/collect/audit_candidate_routes.py
 python scripts/validate/decision_evidence.py
-python scripts/deploy/release.py --verify-only
 ```
 
 정규화 결과를 활성화하기 전에 스테이징 검증을 완료해야 합니다. 기존 처리 데이터가 있으면 스크립트가 무조건 덮어쓰지 않으며, 기간별 보관 경로를 사용합니다.
@@ -347,8 +376,12 @@ npm run dev
 입력 파일의 크기·수정시각·버전이 다른 환경에서 고급 연구·결론 API가 409를 반환하는 것은 오래된 근거 사용을 막는 동작입니다. 원본과 로컬 DB를 준비하고 해당 배치를 다시 실행해야 합니다. 원본 없이 실행 상태만 바꾸지 않습니다.
 
 ```bash
-python -m scripts.preprocess.build_monthly_trends
-python -m scripts.preprocess.build_individual_analysis
+# 먼저 도시별 원본과 공통 정규화·참조 자료를 준비해야 합니다.
+python -m scripts.preprocess.build_individual_data --workers 4
+for city in seoul daejeon sejong; do
+  python -m scripts.preprocess.build_monthly_trends --city "$city"
+  python -m scripts.preprocess.build_individual_analysis --city "$city"
+done
 python -m scripts.preprocess.export_individual_analysis
 python -m scripts.preprocess.export_usage_views
 python -m scripts.validate.build_method_validation
@@ -364,6 +397,8 @@ python -m scripts.validate.build_conclusion
 ```bash
 python -m scripts.preprocess.update_planning_analysis --refresh
 python -m scripts.preprocess.precompute_seoul_capacity
+# 모든 선행 입력·집계·조회 번들 준비가 끝난 뒤 최종 확인
+python scripts/deploy/release.py --verify-only
 ```
 
 ### 준비 상태와 문제 해결
@@ -380,7 +415,9 @@ python -m scripts.preprocess.precompute_seoul_capacity
 
 [![checks](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml)
 
-실제 로컬 데이터가 있는 현재 프로젝트는 **332 passed**, 원본·처리 DB를 제외한 공개 복제본은 **293 passed, 39 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
+**검증 기준: 2026-11-30 · 코드 커밋 `1e0027a`** · [해당 CI 기록](https://github.com/xericen/bike-link-analysis/actions/runs/46333643475)
+
+당시 실제 로컬 데이터가 있는 프로젝트는 **332 passed**, 원본·처리 DB를 제외한 공개 복제본은 **293 passed, 39 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
 
 ```bash
 export PYTHONPATH=.
@@ -406,6 +443,17 @@ python scripts/deploy/release.py --verify-only
 ```bash
 python scripts/deploy/release.py --verify-only --check-url https://example.com
 ```
+
+### 수치 그래프 재현
+
+그래프는 새로운 실험 없이 Git에 보존된 JSON에서 생성했습니다. 원자료 SHA-256은 [그림 입력 목록](docs/readme-results/manifest.json), 복사 가능한 값은 같은 폴더의 CSV에 있습니다.
+
+```bash
+python -m pip install matplotlib
+python scripts/validate/readme_figures.py
+```
+
+한국어 글꼴은 NanumGothic 또는 Noto Sans CJK가 필요합니다. README의 수치 표를 유지하므로 이미지를 복사하지 않아도 인용할 수 있습니다.
 
 ### 재현 노트북과 CI
 
@@ -487,7 +535,7 @@ notebooks/               실행 가능한 OD·PageRank 예제 노트북
 - [분석 수식](docs/FINAL_ANALYSIS_FORMULAS.md)
 - [사전 집계 운영 절차](docs/PRECOMPUTED_KPIS.md)
 
-`docs/`의 날짜별 보고서와 화면은 당시 검증 기록입니다. 현재 서비스 수치와 기간은 2025년 12월 공통 기간 결과를 기준으로 확인합니다.
+`docs/`의 날짜별 보고서와 화면은 당시 검증 기록입니다. 기본 도시 비교는 공통 2025년 12월, 후보 결론은 공통 10개월, 개별 분석은 도시별 전체기간을 따르므로 각 표·화면에 명시된 범위를 먼저 확인합니다.
 
 ### 라이선스
 

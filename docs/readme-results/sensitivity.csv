@@ -1,0 +1,16 @@
+city,anchor_m,grid_m,policy,top10_overlap_pct
+seoul,300,500,equal,60.0
+seoul,500,500,equal,100.0
+seoul,800,500,equal,70.0
+seoul,500,500,demand,60.0
+seoul,500,500,gap,90.0
+daejeon,300,500,equal,90.0
+daejeon,500,500,equal,100.0
+daejeon,800,500,equal,80.0
+daejeon,500,500,demand,90.0
+daejeon,500,500,gap,100.0
+sejong,300,500,equal,90.0
+sejong,500,500,equal,100.0
+sejong,800,500,equal,100.0
+sejong,500,500,demand,40.0
+sejong,500,500,gap,100.0

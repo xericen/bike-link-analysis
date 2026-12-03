@@ -1,0 +1,17 @@
+{
+  "sources": [
+    {
+      "path": "docs/README_EVIDENCE_20261123.json",
+      "sha256": "ca7ad6e07a63a883cda49e886f80a89a0a46b2f5aa8460e8f359b36e678d6a7e"
+    },
+    {
+      "path": "docs/common-december-validation-20261118.json",
+      "sha256": "eb93b5f66984abf1f5b8222baf9cca3e4ce5e262f6d38189eafc2ff7fff275c6"
+    }
+  ],
+  "notes": [
+    "Existing committed analysis only; no new experiment.",
+    "Cities use different anchors: rail for Seoul/Daejeon, BRT for Sejong.",
+    "Recall panel is July gap_high_usage, n=10 each, one-to-one within 300m."
+  ]
+}

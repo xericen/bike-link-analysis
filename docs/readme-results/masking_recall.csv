@@ -1,0 +1,4 @@
+city,baseline_pct,selected_pct,demand_pct,random_pct
+seoul,30.0,20.0,20.0,0.6666666666666667
+daejeon,0.0,10.0,10.0,0.6666666666666667
+sejong,10.0,10.0,0.0,2.0
