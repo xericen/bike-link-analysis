@@ -2,7 +2,7 @@
 import re
 
 SUGGESTIONS=["현재 도시의 대여·반납 불균형을 알려줘.","이용량은 적지만 연결상 중요한 대여소를 알려줘.","개선 후보의 선정 이유와 한계를 설명해줘."]
-TOPICS=re.compile(r"현황|가능한\s*분석|데이터로.*분석|대여|반납|이용량|이용률|이용건수|이용 건수|사용량|빌리|빌린|빌려|순유출|순유입|불균형|쏠림|군집|클러스터|k.?means|silhouette|실루엣|ari\b|cosine|유사|pagerank|페이지.?랭크|중심성|네트워크|이동|연계|환승|앵커|brt|지하철|정류장|거점|취약|후보|입지|설치|확충|재배치|커버|보완율|공백|시나리오|최적|mclp|탐욕|재발견|민감도|검증|월별|월간|시간대|패턴|역할|보고서|결론|get_[a-z_]+|bike.*(?:usage|station|trip)|rental|ridership",re.I)
+TOPICS=re.compile(r"현황|가능한\s*분석|데이터로.*분석|대여|반납|이용량|이용률|이용건수|이용 건수|사용량|빌리|빌린|빌려|순유출|순유입|불균형|쏠림|군집|클러스터|k.?means|silhouette|실루엣|ari\b|cosine|유사|pagerank|페이지.?랭크|중심성|네트워크|연결|반복구간|이동|연계|환승|앵커|brt|지하철|정류장|거점|취약|후보|입지|설치|확충|재배치|커버|보완율|공백|시나리오|최적|mclp|탐욕|재발견|민감도|검증|월별|월간|시간대|패턴|역할|보고서|결론|get_[a-z_]+|bike.*(?:usage|station|trip)|rental|ridership",re.I)
 
 def assess(question,context=None):
     q=question.strip()
@@ -17,7 +17,7 @@ def assess(question,context=None):
             return ("data_unavailable","현재 분석에는 기상 자료가 연결되어 있지 않아 날씨나 날씨의 영향을 계산할 수 없습니다.")
         if re.search(r"(내일|다음주|미래).*(수요|이용|몇대|예측)",compact):
             return ("data_unavailable","현재 서비스는 관측 이력과 공간 시나리오를 분석하며 미래 이용량을 예측하는 검증된 모델은 제공하지 않습니다.")
-        if "실제환승률" in compact or re.search(r"몇대.*(옮|재배치)|재배치.*몇대",compact):
+        if any(x in compact for x in ("실제환승률","실제환승자수","실제환승인원","실제환승건수")) or re.search(r"몇대.*(옮|재배치)|재배치.*몇대",compact):
             return ("data_unavailable","실제 환승률이나 필요한 재배치 대수는 현재 자료로 확정할 수 없습니다. 앵커 인접 이동 비중·공간 시나리오·대여반납 불균형과 구분해야 합니다.")
     if TOPICS.search(q):
         return ("supported",None)

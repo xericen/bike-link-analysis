@@ -1,0 +1,28 @@
+const labels:Record<string,string>={
+  "get_connection_review": "동네와 교통거점 연결 분석",
+  "get_project_conclusion": "개선 후보 종합 분석",
+  "get_advanced_research": "설치 후보 조합 비교",
+  "get_method_validation": "추천 방법 검증",
+  "get_city_monthly_trends": "월별 이용 변화",
+  "get_transit_demand_comparison": "대중교통과 자전거 수요 비교",
+  "get_decision_evidence": "후보 선정 근거",
+  "get_site_planning": "신규 대여소 후보",
+  "get_relocation_candidates": "자전거 재배치 검토",
+  "get_transit_linkage": "대중교통 연결 분석",
+  "get_transit_vulnerability": "교통 연결 공백",
+  "get_improvement_ranking": "개선 우선 검토 순위",
+  "get_region_overview": "도시 이용 현황",
+  "get_station_details": "대여소 상세",
+  "get_station_clusters": "대여소 이용 유형",
+  "get_centrality_ranking": "연결 중요도 순위",
+  "get_network_analysis": "이동 연결 분석",
+  "find_similar_stations": "유사 대여소",
+  "compare_region_patterns": "도시 이용 패턴 비교",
+  "get_data_availability": "자료 확보 현황",
+  "get_cluster_stability": "유형 구분의 안정성",
+  "get_station_imbalance": "대여·반납 쏠림",
+  "get_hidden_hubs": "숨은 연결 거점",
+  "get_station_role_history": "대여소 역할 변화",
+  "get_role_candidates": "특징별 검토 후보"
+}
+export const toolLabel=(name:string)=>labels[name]||'추가 분석'

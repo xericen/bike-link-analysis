@@ -1,0 +1,54 @@
+{
+  "version": "2998f03763194010bb71b844b90023bcdad88c5bc18e186cb40c5963c18a43ab",
+  "cities": [
+    {
+      "city": "seoul",
+      "daily_sql_equal": true,
+      "representative": "ST-2013",
+      "baseline_changed": 0.1374492828280311
+    },
+    {
+      "city": "daejeon",
+      "daily_sql_equal": true,
+      "representative": "ST0408",
+      "baseline_changed": 0.2990509391360444
+    },
+    {
+      "city": "sejong",
+      "daily_sql_equal": true,
+      "representative": "SJ_00351",
+      "baseline_changed": 0.5405275479943812
+    }
+  ],
+  "masked_cases": 300,
+  "masked_method_rows": 900,
+  "masking_equal_score_prior_parity": true,
+  "route_connected": 6,
+  "route_model_faster": 5,
+  "route_model_slower": 1,
+  "route_unconfirmed": 3,
+  "http": [
+    {
+      "city": "all",
+      "status": 200,
+      "seconds": 0.318458067253232
+    },
+    {
+      "city": "seoul",
+      "status": 200,
+      "seconds": 0.09782087383791804
+    },
+    {
+      "city": "daejeon",
+      "status": 200,
+      "seconds": 0.09964873408898711
+    },
+    {
+      "city": "sejong",
+      "status": 200,
+      "seconds": 0.11533067189157009
+    }
+  ],
+  "independent_holdout": false,
+  "official_cycleway_geometry_obtained": false
+}

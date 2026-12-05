@@ -39,6 +39,6 @@ export function PlanningPanel({city,start,end,mode,compact=false}:{city:string;s
  {mode!=='new'&&<><h4>재배치 검토</h4><p>재고 미확보로 실제 부족 여부와 이동 수량은 제안하지 않습니다.</p>
  <SimpleDataTable headers={['대여소','관측 순유출','변동 최대 시간','시간 순유출']} rows={plan.relocation.items.slice(0,compact?3:plan.relocation.items.length).map(s=>[<Link to={'/stations?station='+encodeURIComponent(s.station_id)}>{s.station_id}</Link>,(s.net_outflow<0?'순유입 ':'순유출 ')+Math.abs(s.net_outflow).toLocaleString()+'건',s.peak_hour+'시',s.peak_net_outflow])}/>
  </>}
- <details className="advanced-improvement"><summary>자료 기준일·선정 근거</summary><p>관측 {start} ~ {end}. 위치·인구·시설 기준일은 아래 확보 원본에 따릅니다. 실측 격자인구·실제 환승 효과·설치 가능성은 검증하지 않았습니다. 세종은 인구밀도를 점수와 표에서 제외합니다.</p><pre>{JSON.stringify({sources:plan.source_provenance,population:plan.population_basis},null,2)}</pre></details>
+ <details className="advanced-improvement"><summary>자료 기준일·선정 근거</summary><p>관측 {start} ~ {end}. 위치·인구·시설 기준일은 아래 확보 원본에 따릅니다. 실측 격자인구·실제 환승 효과·설치 가능성은 검증하지 않았습니다. 세종은 인구밀도를 점수와 표에서 제외합니다.</p><p>자료별 출처와 수집일은 페이지 하단에서 확인할 수 있습니다.</p></details>
  </SectionCard>
 }

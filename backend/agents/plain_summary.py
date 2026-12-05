@@ -25,6 +25,26 @@ def summarize(report, evidence, context=None):
     paragraphs=["확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다."]
     if context and context.get("date_start") and context.get("date_end"):
         paragraphs.append("분석 기간: "+day(context["date_start"])+" ~ "+day(context["date_end"]))
+    for call in evidence:
+        packet=call.get("result",{})
+        if call.get("tool")!="get_connection_review" or not packet.get("available"):continue
+        paragraphs.append("별도 공통월 관측: 2025년12월, 주말·성탄절 제외22평일. 현재 선택기간을 대체하지 않습니다.")
+        for city in packet.get("cities",[]):
+            row=city["links"][0]
+            paragraphs.append(row["station_id"]+" "+row["station_name"]+" ↔ "+row["anchor_name"]+
+              ": 오전 "+number(row["morning"])+"건 / 전체 오전출발 "+number(row["morning_origin_total"])+"건 = "+
+              number(row["morning_share"]*100)+"%, 오후 "+number(row["evening"])+"건, 두 방향 모두 "+
+              number(row["both_days"])+"/22일 관측. 개인 왕복·실제 환승은 미확인입니다.")
+        paragraphs.append("경로 부분은 별도 공통10개월의 현재 도로망 모델이며 실제 현장 단축시간이 아닙니다.")
+        for row in packet.get("routes",[]):
+            before=row.get("before_minutes");after=row.get("after_minutes")
+            if before is None or after is None:
+                paragraphs.append(row["site_id"]+" "+str(row["anchor_name"])+": 경로 미확인. 0분이나 통행 불가로 판단하지 않습니다.")
+            else:
+                paragraphs.append(row["site_id"]+" "+str(row["anchor_name"])+": 직접 도보 "+
+                  format(before,".1f")+"분 → 자전거 연계 "+format(after,".1f")+"분, "+
+                  ("연계가 느림" if after>before else "모델상 연계가 빠름")+
+                  ". 실제 원인은 현장 확인 필요·미확인입니다.")
     described=set()
     handled_labels=set()
     for call in evidence:
@@ -54,6 +74,20 @@ def summarize(report, evidence, context=None):
                 handled_labels.add(name+" "+("일별 최대" if most else "일별 최소")+" ("+", ".join(raw_dates)+")")
                 lines.append("하루 이용이 가장 "+("많은" if most else "적은")+" 날은 "+", ".join(dates)+"이며, "+number(value)+"건입니다.")
         paragraphs.append("\n".join(lines))
+    for call in evidence:
+        result=call.get("result",{})
+        if call.get("tool")!="get_project_conclusion" or not result.get("available"):continue
+        paragraphs.append("별도 결론의 선정기간: "+result.get("period_label",result.get("scope_note","별도 공통10개월 또는 개별전체기간"))+
+                          ". 아래는 현재 도로망 모델이며 현재 선택12월의 실제 통행시간이 아닙니다.")
+        for city in result.get("cities",[]):
+            for row in city.get("candidates",[]):
+                route=row.get("route",{});before=route.get("before_minutes");after=route.get("after_minutes")
+                label=row["site_id"]+" "+str(route.get("anchor_name") or "")
+                if not isinstance(before,(int,float)) or not isinstance(after,(int,float)):
+                    paragraphs.append(label+": 경로 미확인. 실제 시간과 통행 가능 여부는 추가 확인이 필요합니다.")
+                else:
+                    paragraphs.append(label+": 직접 도보 "+format(before,".1f")+"분 → 자전거 연계 "+format(after,".1f")+"분, "+
+                      ("연계가 느림" if after>before else "모델상 연계가 빠름")+". 느리거나 크게 우회하는 실제 원인은 현장 확인 필요·미확인입니다.")
     # Preserve other tool facts, including station/candidate IDs, instead of inventing interpretation.
     facts=[x for x in report.get("key_findings",[]) if x["label"] not in handled_labels]
     if facts:

@@ -18,7 +18,7 @@ export function TransitPanel({city,start,end,compact=false}:{city:string;start?:
  return()=>controller.abort()
  },[city,start,end])
  return <SectionCard title="교통거점과 멀지만 실제 이용이 있는 대여소" note={(result?.period_start||start||'')+' ~ '+(result?.period_end||end||'')+' · m / km² / 건 · 전국 버스·도시철도 원본'}>
- {error?<p role="alert">{error}</p>:!result?<p>사전 집계된 취약 후보와 공간 시나리오를 조회 중입니다…</p>:!result.available?<p>{result.message}</p>:<>
+ {error?<p role="alert">{error}</p>:!result?<p>개선 후보와 공간 변화 결과를 불러오는 중입니다…</p>:!result.available?<p>{result.message}</p>:<>
  <p>지하철역·BRT 앵커 500m 밖이며 실제 대여량이 있는 후보 {number(result.candidate_count)}개. 실제 보행 경로나 환승 여부를 확정하지 않습니다.</p>
  <label><input type="checkbox" checked={visible} onChange={e=>setVisible(e.target.checked)}/> 취약 후보 지도 레이어</label>
  <StationMap stations={city==='sejong'?(linkage.value?.stations||[]):visible?result.candidates:[]} unclustered={city==='sejong'} anchorCity={city} transitStops={city==='sejong'?linkage.value?.map_stops:undefined} colorById={Object.fromEntries(result.candidates.map(x=>[x.station_id,'#df704f']))} height={320}/>

@@ -1,4 +1,5 @@
 """Read verified versioned outputs only; dirty inputs never fall back to an older version."""
+from backend.presentation.json_evidence import object_json
 import copy,json,re
 from functools import lru_cache
 from pathlib import Path
@@ -7,23 +8,23 @@ BASE=m.ROOT/"data/derived/planning-upgrades"
 def digest(p):return m.sha(p)
 @lru_cache(maxsize=2)
 def _load(signature,version):
- folder=BASE/version;audit=json.loads((folder/"audit.json").read_text())
+ folder=BASE/version;audit=object_json((folder/"audit.json").read_text())
  if not audit.get("passed") or audit.get("version")!=version:raise ValueError("Audit missing")
  for name,h in audit["artifacts"].items():
   if Path(name).name!=name or digest(folder/name)!=h:raise ValueError("Artifact changed")
- manifest=json.loads((folder/"inputs.json").read_text())
+ manifest=object_json((folder/"inputs.json").read_text())
  for rel,value in manifest.items():
   path=m.ROOT/rel;st=path.stat()
   if(st.st_size,st.st_mtime_ns)!=(value["size"],value["mtime_ns"]):raise ValueError("Input changed")
   if path.suffix!=".sqlite" and digest(path)!=value["sha256"]:raise ValueError("Source changed")
- return json.loads((folder/"summary.json").read_text())
+ return object_json((folder/"summary.json").read_text())
 def read(city="all",scope="common"):
  if city not in ("all",*m.CITIES) or scope not in ("common","individual") or city=="all" and scope=="individual":
   return {"available":False,"status":"invalid_scope","message":"도시·분석 범위를 확인하세요."}
  try:
-  active=json.loads((BASE/"active.json").read_text());version=active["version"]
+  active=object_json((BASE/"active.json").read_text());version=active["version"]
   if not re.fullmatch(r"[0-9a-f]{64}",version):raise ValueError("Invalid version")
-  folder=BASE/version;inputs=json.loads((folder/"inputs.json").read_text())
+  folder=BASE/version;inputs=object_json((folder/"inputs.json").read_text())
   paths=list(folder.glob("*.json"))+[BASE/"active.json"]+[m.ROOT/r for r in inputs]
   signature=tuple((str(p),p.stat().st_size,p.stat().st_mtime_ns) for p in paths)
   result=_load(signature,version)

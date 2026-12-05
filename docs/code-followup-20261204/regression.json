@@ -1,0 +1,34 @@
+{
+  "route_values_unchanged": true,
+  "route_version": "2bb77ce1ca0d4f357b95a35c7b19d64b7cb320087c0be8e755bda812693c0780",
+  "connection_version": "2998f03763194010bb71b844b90023bcdad88c5bc18e186cb40c5963c18a43ab",
+  "planning_ready": true,
+  "http": [
+    {
+      "city": "all",
+      "http": 200,
+      "seconds": 0.4635305181145668,
+      "route_version": "2bb77ce1ca0d4f357b95a35c7b19d64b7cb320087c0be8e755bda812693c0780"
+    },
+    {
+      "city": "seoul",
+      "http": 200,
+      "seconds": 0.33486874075606465,
+      "route_version": "2bb77ce1ca0d4f357b95a35c7b19d64b7cb320087c0be8e755bda812693c0780"
+    },
+    {
+      "city": "daejeon",
+      "http": 200,
+      "seconds": 0.4073998755775392,
+      "route_version": "2bb77ce1ca0d4f357b95a35c7b19d64b7cb320087c0be8e755bda812693c0780"
+    },
+    {
+      "city": "sejong",
+      "http": 200,
+      "seconds": 0.2290959907695651,
+      "route_version": "2bb77ce1ca0d4f357b95a35c7b19d64b7cb320087c0be8e755bda812693c0780"
+    }
+  ],
+  "paid_solar_calls": 0,
+  "new_OSRM_requests": 0
+}

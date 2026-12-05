@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "slow_station": "ST-891",
+  "latest_station": "ST-2045",
+  "latest_live_capacity_text": "거치대 55개 · 거치대당 하루 대여 5.38건\n\n2025년 12월(팀 업로드 파일명 기준) · 365관측일 기준. 실제 자전거 재고가 아닙니다.",
+  "injection": "older A request returns delayed1500ms HTTP500 in this browser only",
+  "errors": []
+}

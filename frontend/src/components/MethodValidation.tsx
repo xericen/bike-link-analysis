@@ -21,7 +21,7 @@ export function MethodValidation({city}:{city:string}){
  return <section className="panel method-validation">
  <h2>이 추천은 얼마나 믿을 수 있나요?</h2>
  <p>{city==='all'?'기본 검증은 공통 2025년 12월 자료입니다. 추가 실험은 별도 기간으로 구분해 표시합니다.':'선택 도시의 보유 전체 기간·도시 전역을 조회합니다.'}</p>
- {error?<p role="alert">{error}<button onClick={()=>setRetry(v=>v+1)}>다시 조회</button></p>:!report?<p role="status">오프라인 검증 결과를 조회 중입니다…</p>:<>
+ {error?<p role="alert">{error}<button onClick={()=>setRetry(v=>v+1)}>다시 조회</button></p>:!report?<p role="status">검증 결과를 불러오는 중입니다…</p>:<>
  <UsageDiscovery data={report.usage_discovery}/><StationProtocol data={report.station_protocol}/>
  <BreadthProgress data={report.breadth_evaluation}/>
  <div className={report.breadth_evaluation?.available?"advanced-improvement":""}><RecoveryProgress data={report.recovery_evaluation}/></div>
@@ -44,7 +44,7 @@ export function MethodValidation({city}:{city:string}){
  {c.backtest.map((r:any,i:number)=><tr key={i}><td>{({high_usage:'이용 상위',stratified:'이용량 구간 표본',spatial_1km_block:'인접1km 구역'} as Record<string,string>)[r.fold]} · {r.seed}</td><td>{r.target_count}/{r.feasible_within_match_radius_count}</td><td>{r.methods.full.hits}/{r.target_count} ({pct(r.methods.full.recall)})</td><td>{r.methods.demand_only.hits}/{r.target_count}</td><td>{r.methods.facilities_population_only.hits}/{r.target_count}</td><td>{pct(r.random_recall_mean)}</td></tr>)}</tbody></table></div>
  <p>후보를 생성할 수 없는 위치도 전체 분모에서 제외하지 않았습니다. 낮은 결과는 방법의 한계로 공개하며 신규 설치 후 수요·환승 증가를 보증하지 않습니다.</p></section>
  </div></section>)}
- <section className="advanced-improvement"><h4>검증 조건·자료 버전·한계</h4><p>생성 {report.built_at} · 자료 버전 {report.revision}</p>{report.limitations.map((x:string)=><p key={x}>{x}</p>)}</section>
+ <section className="advanced-improvement"><h4>검증 조건과 한계</h4>{report.limitations.map((x:string)=><p key={x}>{x}</p>)}</section>
  </>}
  </section>
 }

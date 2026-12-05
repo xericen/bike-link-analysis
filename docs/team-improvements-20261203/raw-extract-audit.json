@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "cities": [
+    {
+      "city": "daejeon",
+      "source_archive": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/15137219.zip",
+      "source_sha256": "3eb6be64074830e5a37bbcab3fd4f68fe2b67958979d5c5cd68f386cd9f17e8e",
+      "source_member": "대전시 공영자전거 타슈 대여이력 정보(25년12월).csv",
+      "rows": 368491,
+      "four_field_multiset_equal": true,
+      "note": "64-bit row hash multiset equality plus row count; daily SQL checked separately. Not GPS or transfer verification."
+    },
+    {
+      "city": "sejong",
+      "source_archive": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/sejong-details-15106191.zip",
+      "source_sha256": "3c62db85280a20eda1e879d07afd61473b46fe37ba2959b8293048e9994983e8",
+      "source_member": "세종도시교통공사_공공자전거(어울링) 이용 현황 2025년 4분기.csv",
+      "rows": 164366,
+      "four_field_multiset_equal": true,
+      "note": "64-bit row hash multiset equality plus row count; daily SQL checked separately. Not GPS or transfer verification."
+    }
+  ],
+  "seoul": "Missing supplied extract; rebuilt December directly from pinned local archive and checked every day against SQL in main pipeline."
+}

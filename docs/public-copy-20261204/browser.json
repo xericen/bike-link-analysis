@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "app": "react",
+      "page": "한눈에 보기",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "한눈에 보기-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "개선 지역 찾기-기존 대여소 보완",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "개선 지역 찾기-새 대여소 후보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "개선 지역 찾기-자전거 재배치 점검",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "개선 지역 찾기",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "개선 지역 찾기-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "자전거 이용 분석",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "자전거 이용 분석-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "AI 분석 보고서",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "AI 분석 보고서-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "분석 결론",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "react",
+      "page": "AI-저장응답재생",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "한눈에 보기",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "한눈에 보기-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "개선 지역 찾기-기존 대여소 보완",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "개선 지역 찾기-새 대여소 후보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "개선 지역 찾기-자전거 재배치 점검",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "개선 지역 찾기",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "개선 지역 찾기-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "자전거 이용 분석",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "자전거 이용 분석-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "AI 분석 보고서",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "AI 분석 보고서-자료정보",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "분석 결론",
+      "internal_copy_absent": true
+    },
+    {
+      "app": "prepared",
+      "page": "AI-저장응답재생",
+      "internal_copy_absent": true
+    }
+  ],
+  "errors": [],
+  "paid_calls": 0
+}

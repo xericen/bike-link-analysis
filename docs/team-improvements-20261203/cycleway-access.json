@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-03",
+  "requests": [
+    {
+      "url": "https://www.data.go.kr/catalog/15100063/standard.json",
+      "status": 200,
+      "bytes": 1527,
+      "sha256": "3042e3063773b939ea3d7ddadc6389c2fe8969e0e22a835969813295b79c9a5c",
+      "dataset_name": "전국자전거도로표준데이터",
+      "description": "노선, 거리 등 전국 자전거 도로 현황 정보 *항목명: 노선명,노선번호,시도명,시군구명,기점도로명주소,기점지번주소,종점도로명주소,종점지번주소,기점위도,기점경도,종점위도,종점경도,주요경유지,총길이(㎞),일반도로너비(m),자전거도로너비(m),자전거도로종류,자전거도로고시유무,관리기관명,관리기관전화번호",
+      "line_geometry_confirmed": false
+    },
+    {
+      "url": "https://news.seoul.go.kr/traffic/archives/509372",
+      "status": 200,
+      "bytes": 118403,
+      "sha256": "d5cb96458d58f83d58c8cc03b84474ecd179e39b78e6d72f95577627d600f89b"
+    },
+    {
+      "url": "https://map.seoul.go.kr/smgis2/short/6NWYp",
+      "status": 200,
+      "bytes": 88953,
+      "sha256": "9b7114587d2be8f1722b8276d611eb3111376690f874a6eb897a80a59b9951bb"
+    }
+  ],
+  "official_line_file_acquired": false,
+  "reason": "Standard metadata lists start/end points, not actual line geometry. Public map access alone does not provide a verified downloadable source line file."
+}

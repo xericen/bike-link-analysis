@@ -1,0 +1,283 @@
+[
+  {
+    "city": "seoul",
+    "station_id": "ST-2013",
+    "status": 200,
+    "elapsed_seconds": 7.476407197769731,
+    "result": {
+      "sources": [
+        {
+          "source_id": "seoul-stations-202606",
+          "region_id": "seoul",
+          "dataset_name": "서울시 공공자전거 따릉이 대여소 정보",
+          "source_url": "https://data.seoul.go.kr/dataList/OA-13252/F/1/datasetView.do",
+          "date_start": "2026-06-30",
+          "date_end": "2026-06-30",
+          "collected_at": "2026-11-04T04:53:59.993091Z",
+          "verification_status": "VERIFIED",
+          "available_columns": [
+            "대여소 번호",
+            "보관소(대여소)명",
+            "소재지(위치)",
+            "위도",
+            "경도",
+            "설치 시기",
+            "LCD 거치대수",
+            "QR 거치대수",
+            "운영 방식"
+          ]
+        },
+        {
+          "source_id": "seoul-station-master-oa-21235",
+          "region_id": "seoul",
+          "dataset_name": "서울시 따릉이대여소 마스터 정보",
+          "source_url": "https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do",
+          "date_start": null,
+          "date_end": null,
+          "collected_at": "2026-11-09T01:56:36.503651+00:00",
+          "verification_status": "VERIFIED",
+          "available_columns": [
+            "RNTLS_ID",
+            "ADDR1",
+            "ADDR2",
+            "LAT",
+            "LOT"
+          ],
+          "origin": "official_sheet",
+          "note": "OD ST ID와 직접 매칭한 유효 좌표만 반영. OA-21235는 2026-11-16 종료 예정"
+        },
+        {
+          "source_id": "seoul-trips-202512",
+          "region_id": "seoul",
+          "dataset_name": "서울 따릉이 개별 대여이력 2025년12월",
+          "source_url": "https://data.seoul.go.kr/dataList/OA-15182/F/1/datasetView.do",
+          "date_start": "2025-12-01",
+          "date_end": "2025-12-31",
+          "collected_at": "2026-11-18T04:57:34.577816+00:00",
+          "verification_status": "VERIFIED",
+          "available_columns": [
+            "자전거번호",
+            "대여일시",
+            "대여 대여소번호",
+            "대여 대여소명",
+            "대여거치대",
+            "반납일시",
+            "반납대여소번호",
+            "반납대여소명",
+            "반납거치대",
+            "이용시간(분)",
+            "이용거리(M)",
+            "생년",
+            "성별",
+            "이용자종류",
+            "대여대여소ID",
+            "반납대여소ID",
+            "자전거구분"
+          ],
+          "note": "출발일 기준 공통 기간. 월 이후 반납 이벤트는 기간 내 이용 합계에서 제외. 과거 좌표 동일성 미검증."
+        }
+      ],
+      "source_names": [
+        "서울 따릉이 개별 대여이력 2025년12월",
+        "서울시 공공자전거 따릉이 대여소 정보",
+        "서울시 따릉이대여소 마스터 정보"
+      ],
+      "last_updated": "2026-11-18T04:57:34.577816+00:00",
+      "verification_status": "VERIFIED",
+      "available": true,
+      "station_id": "ST-2013",
+      "period_end": "2025-12-31",
+      "windows": [
+        {
+          "days": 7,
+          "date_start": "2025-12-25",
+          "date_end": "2025-12-31",
+          "observed_day_count": 7,
+          "confidence_warning": null,
+          "rental_count": 401,
+          "return_count": 392,
+          "peak_hour": 8,
+          "peak_hour_share": 0.1347,
+          "cluster_id": 1,
+          "cluster_role": "유형 해석 보류",
+          "weighted_degree": 796,
+          "weighted_degree_rank": 112,
+          "network_station_count": 2763
+        },
+        {
+          "days": 14,
+          "date_start": "2025-12-18",
+          "date_end": "2025-12-31",
+          "observed_day_count": 14,
+          "confidence_warning": null,
+          "rental_count": 1000,
+          "return_count": 966,
+          "peak_hour": 8,
+          "peak_hour_share": 0.151,
+          "cluster_id": 0,
+          "cluster_role": "유형 해석 보류",
+          "weighted_degree": 1969,
+          "weighted_degree_rank": 90,
+          "network_station_count": 2771
+        },
+        {
+          "days": 30,
+          "date_start": "2025-12-02",
+          "date_end": "2025-12-31",
+          "observed_day_count": 30,
+          "confidence_warning": null,
+          "rental_count": 2374,
+          "return_count": 2257,
+          "peak_hour": 8,
+          "peak_hour_share": 0.1588,
+          "cluster_id": 0,
+          "cluster_role": "유형 해석 보류",
+          "weighted_degree": 4634,
+          "weighted_degree_rank": 81,
+          "network_station_count": 2778
+        }
+      ],
+      "role_change": {
+        "cluster_changed": false,
+        "weighted_degree_rank_change": -31,
+        "peak_hour_changed": false
+      },
+      "message": "7·14·30일 창을 같은 종료일로 비교합니다. 가중 연결 순위는 입·출 OD 건수 합이며 역할 변화의 확정적 원인을 뜻하지 않습니다."
+    }
+  },
+  {
+    "city": "daejeon",
+    "station_id": "ST0408",
+    "status": 200,
+    "elapsed_seconds": 10.947484324220568,
+    "result": {
+      "sources": [
+        {
+          "source_id": "daejeon-stations-20260624",
+          "region_id": "daejeon",
+          "dataset_name": "대전광역시_공영자전거(타슈) 위치 현황",
+          "source_url": "https://www.data.go.kr/data/15062798/fileData.do",
+          "date_start": "2026-06-24",
+          "date_end": "2026-06-24",
+          "collected_at": "2026-11-04T04:48:45.847643Z",
+          "verification_status": "VERIFIED",
+          "available_columns": [
+            "번호",
+            "대여소명",
+            "소재지",
+            "행정동",
+            "주소"
+          ]
+        },
+        {
+          "source_id": "daejeon-portal-api",
+          "region_id": "daejeon",
+          "dataset_name": "타슈 위치 현황 자동변환 OpenAPI",
+          "source_url": "https://www.data.go.kr/data/15062798/fileData.do",
+          "date_start": null,
+          "date_end": null,
+          "collected_at": null,
+          "verification_status": "ACCESS_REQUIRED",
+          "available_columns": []
+        },
+        {
+          "source_id": "daejeon-trips-202512",
+          "region_id": "daejeon",
+          "dataset_name": "대전 타슈 개별 대여이력 2025년12월",
+          "source_url": "https://www.data.go.kr/data/15137219/fileData.do",
+          "date_start": "2025-12-01",
+          "date_end": "2025-12-31",
+          "collected_at": "2026-11-18T04:57:34.577839+00:00",
+          "verification_status": "VERIFIED",
+          "available_columns": [
+            "자전거번호",
+            "대여일시",
+            "대여_대여소ID",
+            "대여_대여소명",
+            "대여_X좌표",
+            "대여_Y좌표",
+            "대여_구",
+            "대여_동",
+            "대여_대여소주소",
+            "반납일시",
+            "반납_대여소ID",
+            "반납_대여소명",
+            "반납_X좌표",
+            "반납_Y좌표",
+            "반납_구",
+            "반납_동",
+            "반납_대여소주소",
+            "이용시간(분)",
+            "이용거리(km)"
+          ],
+          "note": "출발일 기준 공통 기간. 월 이후 반납 이벤트는 기간 내 이용 합계에서 제외. 과거 좌표 동일성 미검증."
+        }
+      ],
+      "source_names": [
+        "대전 타슈 개별 대여이력 2025년12월",
+        "대전광역시_공영자전거(타슈) 위치 현황"
+      ],
+      "last_updated": "2026-11-18T04:57:34.577839+00:00",
+      "verification_status": "VERIFIED",
+      "available": true,
+      "station_id": "ST0408",
+      "period_end": "2025-12-31",
+      "windows": [
+        {
+          "days": 7,
+          "date_start": "2025-12-25",
+          "date_end": "2025-12-31",
+          "observed_day_count": 7,
+          "confidence_warning": null,
+          "rental_count": 356,
+          "return_count": 365,
+          "peak_hour": 18,
+          "peak_hour_share": 0.1292,
+          "cluster_id": 0,
+          "cluster_role": "오후 이용 비중 우세",
+          "weighted_degree": 721,
+          "weighted_degree_rank": 4,
+          "network_station_count": 1338
+        },
+        {
+          "days": 14,
+          "date_start": "2025-12-18",
+          "date_end": "2025-12-31",
+          "observed_day_count": 14,
+          "confidence_warning": null,
+          "rental_count": 796,
+          "return_count": 805,
+          "peak_hour": 18,
+          "peak_hour_share": 0.1244,
+          "cluster_id": 5,
+          "cluster_role": "유형 해석 보류",
+          "weighted_degree": 1601,
+          "weighted_degree_rank": 4,
+          "network_station_count": 1361
+        },
+        {
+          "days": 30,
+          "date_start": "2025-12-02",
+          "date_end": "2025-12-31",
+          "observed_day_count": 30,
+          "confidence_warning": null,
+          "rental_count": 1688,
+          "return_count": 1693,
+          "peak_hour": 18,
+          "peak_hour_share": 0.1238,
+          "cluster_id": 0,
+          "cluster_role": "유형 해석 보류",
+          "weighted_degree": 3381,
+          "weighted_degree_rank": 7,
+          "network_station_count": 1372
+        }
+      ],
+      "role_change": {
+        "cluster_changed": true,
+        "weighted_degree_rank_change": 3,
+        "peak_hour_changed": false
+      },
+      "message": "7·14·30일 창을 같은 종료일로 비교합니다. 가중 연결 순위는 입·출 OD 건수 합이며 역할 변화의 확정적 원인을 뜻하지 않습니다."
+    }
+  }
+]

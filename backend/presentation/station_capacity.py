@@ -74,7 +74,7 @@ def read(city,start,end,station_id=None):
   result["station"]=metrics.get(sid) if sid else None
   if sid and not result["station"]:result["station_note"]="이 ID는 거치대 자료와 검증 연결되지 않았습니다."
   return result
- except (OSError,ValueError,KeyError) as e:
+ except (OSError,ValueError,KeyError,TypeError):
   return {"available":False,"message":"거치대 자료 연결·기간을 다시 확인해야 합니다. 이전 결과로 대체하지 않습니다."}
 
 @lru_cache(maxsize=2)

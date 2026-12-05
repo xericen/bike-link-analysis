@@ -1,0 +1,198 @@
+{
+  "api": [
+    {
+      "endpoint": "/api/individual/scopes",
+      "status": 200,
+      "available": true
+    },
+    {
+      "endpoint": "/api/planning-upgrades?city=all&scope=common",
+      "status": 200,
+      "available": true
+    },
+    {
+      "endpoint": "/api/connection-review?city=all",
+      "status": 200,
+      "available": true
+    },
+    {
+      "endpoint": "/api/conclusion?city=all&scope=common",
+      "status": 200,
+      "available": true
+    },
+    {
+      "endpoint": "/api/decision-evidence?city=seoul&date_start=2025-12-01&date_end=2025-12-31",
+      "status": 200,
+      "available": true
+    },
+    {
+      "city": "seoul",
+      "action": "overview",
+      "status": 200,
+      "scope": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": 37176546
+    },
+    {
+      "city": "seoul",
+      "action": "planning",
+      "status": 200,
+      "scope": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "seoul",
+      "action": "centrality",
+      "status": 200,
+      "scope": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "seoul",
+      "action": "research",
+      "status": 200,
+      "scope": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "seoul",
+      "action": "dashboard_extra",
+      "status": 200,
+      "scope": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "daejeon",
+      "action": "overview",
+      "status": 200,
+      "scope": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "rental_count": 14992420
+    },
+    {
+      "city": "daejeon",
+      "action": "planning",
+      "status": 200,
+      "scope": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "daejeon",
+      "action": "centrality",
+      "status": 200,
+      "scope": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "daejeon",
+      "action": "research",
+      "status": 200,
+      "scope": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "daejeon",
+      "action": "dashboard_extra",
+      "status": 200,
+      "scope": [
+        "2024-08-01",
+        "2026-10-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "sejong",
+      "action": "overview",
+      "status": 200,
+      "scope": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": 12903589
+    },
+    {
+      "city": "sejong",
+      "action": "planning",
+      "status": 200,
+      "scope": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "sejong",
+      "action": "centrality",
+      "status": 200,
+      "scope": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "sejong",
+      "action": "research",
+      "status": 200,
+      "scope": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    },
+    {
+      "city": "sejong",
+      "action": "dashboard_extra",
+      "status": 200,
+      "scope": [
+        "2020-01-01",
+        "2025-12-31"
+      ],
+      "rental_count": null
+    }
+  ],
+  "ui": [
+    "web displays three actual clustering feature comparisons",
+    "individual history explicitly unavailable; December data not substituted",
+    "empty search clears prior station/history",
+    {
+      "centrality_values_visible": 15,
+      "fields": [
+        "pagerank",
+        "weighted_in_degree",
+        "weighted_out_degree",
+        "betweenness"
+      ]
+    },
+    "added centrality table mobile has no page overflow",
+    "web common December station history displays actual 7/14/30 day rows",
+    "React history linked and unavailable scope explained"
+  ],
+  "errors": [],
+  "paid_calls": 0
+}

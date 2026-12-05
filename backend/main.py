@@ -381,3 +381,13 @@ def station_capacity(city: str, date_start: str, date_end: str, station_id: str|
     if getattr(capacity,"_source_stamp",None)!=stamp:
         importlib.reload(capacity);capacity._source_stamp=stamp
     return capacity.read(city,date_start,date_end,station_id)
+
+
+@app.get("/api/connection-review")
+def connection_review(city: str="all",date_start: str|None=None,date_end: str|None=None):
+    import importlib
+    from backend.presentation import connection_review as review
+    stamp=Path(review.__file__).stat().st_mtime_ns
+    if getattr(review,"_source_stamp",None)!=stamp:
+        importlib.reload(review);review._source_stamp=stamp
+    return review.read(city,date_start,date_end)

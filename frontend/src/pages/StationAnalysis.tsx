@@ -1,3 +1,4 @@
+import { StationPeriodHistory } from '../components/StationPeriodHistory'
 import {CapacityContext} from '../components/CapacityContext'
 import { MonthlyTrends } from '../components/MonthlyTrends'
 import { useEffect, useMemo, useState } from 'react'
@@ -33,7 +34,7 @@ function StationDetails({regionId,filter}:{regionId:string;filter:DateFilter}) {
   const [error,setError]=useState(''),[loading,setLoading]=useState(true)
   useEffect(()=>{const timer=setTimeout(()=>setSearchTerm(search.trim().toLowerCase()),250);return()=>clearTimeout(timer)},[search])
   useEffect(()=>{let active=true;setStations([]);setSelected(requested);setDetail(undefined);setSimilar(undefined);setSource(undefined);setGroups(undefined);setStability(undefined);setLoading(true);setError('');Promise.all([api.stations(regionId,filter.start,filter.end),api.clusters(regionId,filter.start,filter.end),api.imbalance(regionId,filter.start,filter.end)]).then(([a,b,c])=>{if(active){const flow=Object.fromEntries(c.stations.map(x=>[x.station_id,x]));setStations(a.stations.map(s=>({...s,...flow[s.station_id]})));setSource(a);setGroups(b);setLoading(false)}}).catch(e=>{if(active){setError(e.message);setLoading(false)}});return()=>{active=false}},[regionId,filter.start,filter.end,requested])
-  useEffect(()=>{let active=true;setStability(undefined);api.clusterStability(regionId,filter.end).then(x=>{if(active)setStability(x)}).catch(()=>{});return()=>{active=false}},[regionId,filter.end])
+  useEffect(()=>{let active=true;setStability(undefined);api.clusterStability(regionId,filter.end,filter.start).then(x=>{if(active)setStability(x)}).catch(()=>{});return()=>{active=false}},[regionId,filter.start,filter.end])
   const clusterById=useMemo(()=>Object.fromEntries((groups?.clusters||[]).map(x=>[x.station_id,x.cluster_id])),[groups])
   const roles=useMemo(()=>[...new Map((groups?.clusters||[]).map(x=>[x.cluster_id,x.role])).entries()],[groups])
   const imbalanceColors=useMemo(()=>Object.fromEntries(stations.map(s=>[s.station_id,(s.imbalance_ratio??0)>.05?'#d95050':(s.imbalance_ratio??0)<-.05?'#3278ce':'#8795a8'])),[stations])
@@ -71,7 +72,7 @@ function StationDetails({regionId,filter}:{regionId:string;filter:DateFilter}) {
     </SectionCard>
     <SectionCard title="지하철 수요와 자전거 이용이 함께 많은 역" note={filter.start+' ~ '+filter.end+' · 동일 기간 승하차 확보 여부 확인'}>
       {transitDemand?.available?<>
-        <p className="muted">지하철역 {number(transitDemand.matched_station_names)}곳을 연결했습니다({((transitDemand.match_rate||0)*100).toFixed(1)}%). 두 수요의 순위 상관계수는 {transitDemand.correlations?.spearman_500m.toFixed(2)??'N/A'}입니다.</p>
+        <p className="muted">지하철역 {number(transitDemand.matched_station_names)}곳을 연결했습니다({((transitDemand.match_rate||0)*100).toFixed(1)}%). 두 수요의 순위 상관계수는 {transitDemand.correlations?.spearman_500m?.toFixed(2)??'N/A'}입니다.</p>
         <SimpleDataTable headers={['역','지하철 승하차','500m 내 자전거 이용','인근 대여소','공동 집중 점수']} rows={(transitDemand.stations||[]).slice(0,5).map(x=>[x.station_name,number(x.transit_total)+'명',number(x.bike_activity_500m)+'건',number(x.bike_station_count_500m)+'곳',(x.joint_score*100).toFixed(1)+'%'])}/>
         <details><summary>계산 기준과 한계</summary><p className="muted">같은 대여소가 여러 역의 500m 안에 있으면 각 역에 포함되므로 역별 값을 도시 전체 이용량으로 합산하지 않습니다. 대여와 반납은 각각 한 번씩 셉니다. 순위 상관은 동률에 평균 순위를 부여한 Spearman 값이며 개선 후보 점수에는 반영하지 않습니다.</p><p className="muted">역 이름이 정확히 연결된 곳만 비교했습니다. 자전거 이용은 역 500m 안 대여소의 대여와 반납 합계이며, 공동 집중 점수는 도시 안에서 두 수요의 백분위 평균입니다. 실제 환승률이나 인과관계를 뜻하지 않으며 월별 자료를 시간대 비교에 사용하지 않습니다.</p></details>
       </>:transitDemand?<Empty>{transitDemand.message||'같은 기간의 대중교통 수요 자료가 없습니다.'}</Empty>:<Skeleton rows={2}/>}
@@ -89,6 +90,7 @@ function StationDetails({regionId,filter}:{regionId:string;filter:DateFilter}) {
         <ul className="summary-bullets"><li>{detail?.cluster?.description||'군집 설명을 확인 중입니다.'}</li><li>{groups?.confidence_warning||'군집은 운영 목적이나 인과 관계를 의미하지 않습니다.'}</li></ul>
       </SectionCard>
     </div>
+    <StationPeriodHistory key={[regionId,selected,filter.start,filter.end].join('|')} city={regionId} stationId={selected} filter={filter}/>
     <CapacityContext city={regionId} filter={filter} stationId={selected}/>
     <div className="grid-two"><SectionCard title="시간대별 이용 패턴" note="24시간 · 대여 / 반납 / 총 이용">{detail?<StationPatternChart station={detail.station}/>:<Skeleton rows={3}/>}</SectionCard>
     <SectionCard title="유사 대여소 TOP 5" note="코사인 유사도 · 최대 1">

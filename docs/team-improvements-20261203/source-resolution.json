@@ -1,0 +1,144 @@
+{
+  "references": [
+    {
+      "reference": "공식원본/seoul.zip",
+      "expected_sha256": "05f01e9f27f33303b60171b06c858c8a166a664f89915aef6ab283bb1e63752e",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/seoul-trips-2025.zip"
+    },
+    {
+      "reference": "공식원본/daejeon.zip",
+      "expected_sha256": "3eb6be64074830e5a37bbcab3fd4f68fe2b67958979d5c5cd68f386cd9f17e8e",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/15137219.zip"
+    },
+    {
+      "reference": "공식원본/sejong.zip",
+      "expected_sha256": "3c62db85280a20eda1e879d07afd61473b46fe37ba2959b8293048e9994983e8",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/sejong-details-15106191.zip"
+    },
+    {
+      "reference": "공식원본/brt.csv",
+      "expected_sha256": "8c234e496b494bd3b6a94c4d2d8d9cf7d22e584ad9d212df5c163f60413ecfaf",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/sejong-brt-20250717.csv"
+    },
+    {
+      "reference": "공식원본/rail.xlsx",
+      "expected_sha256": "cdf1d84a7e5c898b2aacd622783ba8ba9af35c40bee0561dc97d55ce8e063f94",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/raw/transit-national-rail-20260630.xlsx"
+    },
+    {
+      "reference": "분석/12월_달력.csv",
+      "expected_sha256": "087b74ad95e2a3bb29c47ca5766a4130e4aa3467138c2969c4e5c2ed53114720",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/분석/12월_달력.csv"
+    },
+    {
+      "reference": "근거/README_EVIDENCE_20261123.json",
+      "expected_sha256": "ca7ad6e07a63a883cda49e886f80a89a0a46b2f5aa8460e8f359b36e678d6a7e",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/README_EVIDENCE_20261123.json"
+    },
+    {
+      "reference": "근거/common-december-validation-20261118.json",
+      "expected_sha256": "eb93b5f66984abf1f5b8222baf9cca3e4ce5e262f6d38189eafc2ff7fff275c6",
+      "status": "missing_exact_reference",
+      "resolved_path": null
+    },
+    {
+      "reference": "근거/agent-evaluation.json",
+      "expected_sha256": "87da922dcddc41e704292f59a42fc948f62a86eaeae71ad261969ada68e3fcad",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/agent-evaluation.json"
+    },
+    {
+      "reference": "근거/planning_results.json",
+      "expected_sha256": "1c3bb09a0d2e800f015debdada8465727850f4180605175edbf0652acca325d0",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/planning_results.json"
+    },
+    {
+      "reference": "근거/transit_demand_202512.json",
+      "expected_sha256": "1df189b5c90e2e3d04c80b696a7d9787c4326517cdc621ee66842be1c35fb5ab",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/data/reference/transit_demand_202512.json"
+    },
+    {
+      "reference": "근거/conclusion_results.json",
+      "expected_sha256": "49e487138fd2c666156a7b79d6956575c227cab811b33ca329d4f080ac2cea9e",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/conclusion_results.json"
+    },
+    {
+      "reference": "근거/PLANNING_UPGRADES_20261128.md",
+      "expected_sha256": "25f2242c9d8f97e781900432cf4bde8df54240227d0fc37adf036ecabeef8cd7",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/PLANNING_UPGRADES_20261128.md"
+    },
+    {
+      "reference": "근거/seoul_stations.json",
+      "expected_sha256": "2036e0bd98a25f0318ad25dab2e9b7deb16e92f41f53742f85174fc868efc6b6",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/seoul_stations.json"
+    },
+    {
+      "reference": "근거/seoul_planning.json",
+      "expected_sha256": "6c3e51b73631528f447e9dfa4ec65c6969b9fc89f5a02bcf3dead35e53a0bbe9",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/frontend/public/assets/bike-link/individual/seoul/d242f70d56bf/planning.json"
+    },
+    {
+      "reference": "근거/seoul-common-sample.json",
+      "expected_sha256": "80be1bc381175d8696ce87c68b88aa6a7ffefd1d89036e493fabbfda0ce65c15",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/seoul-common-sample.json"
+    },
+    {
+      "reference": "근거/sejong_stations.json",
+      "expected_sha256": "6f7ef6e4c1553c270b0eb07c84b249b935857f51a2ba733501dee64d3b09deee",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/frontend/public/assets/bike-link/individual/sejong/d9f93413404c/stations.json"
+    },
+    {
+      "reference": "근거/sejong_planning.json",
+      "expected_sha256": "c844e30c373e82b8de3b21c82aaf3317da2587a0c06ca9a7c0b3b41da249836b",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/sejong_planning.json"
+    },
+    {
+      "reference": "근거/sejong-common-sample.json",
+      "expected_sha256": "dc8c6402e9360cd4382e3451cca881109d456a0c1701d9e7db7ffbf1b806e9c6",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/sejong-common-sample.json"
+    },
+    {
+      "reference": "근거/daejeon_stations.json",
+      "expected_sha256": "4a705d0f169ee3999624dff0d851a6a3d38f5ab463b2e1260087e1bdd248181a",
+      "status": "exact_match",
+      "resolved_path": "/mnt/data/prepared/project/main/bike-link-analysis/frontend/public/assets/bike-link/individual/daejeon/3bc553fd4b8b/stations.json"
+    },
+    {
+      "reference": "근거/daejeon_planning.json",
+      "expected_sha256": "6851b38c417bafc9bf3add28c93813827f4dc17bcf5c8701be4b674882f1c2ae",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/daejeon_planning.json"
+    },
+    {
+      "reference": "근거/daejeon-common-sample.json",
+      "expected_sha256": "cbefbf7a2f0e3c560bac016ba9364beab8e15bd0aed49b91edac8b1df8496f68",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/daejeon-common-sample.json"
+    },
+    {
+      "reference": "근거/december_sites.json",
+      "expected_sha256": "f09be1eb9424df7ef67941f2f468a61c94397f4bd6bcdad0d58747e9f8017cda",
+      "status": "exact_match",
+      "resolved_path": "/opt/app/12.03/개선사항/근거/december_sites.json"
+    }
+  ],
+  "exact_matches": 22,
+  "note": "Current files with different digests are not silently substituted. Source CSV itself is preserved."
+}

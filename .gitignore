@@ -37,3 +37,9 @@ data/advanced_benchmark/
 data/derived/planning-upgrades/
 
 data/derived/station-capacity/
+
+data/derived/connection-review/
+
+data/derived/connection-masking/
+
+data/derived/connection-route-expansion/

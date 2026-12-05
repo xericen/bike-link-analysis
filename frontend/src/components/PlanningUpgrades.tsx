@@ -24,9 +24,9 @@ export function PlanningUpgrades({city,filter,mode}:{city:string;filter:DateFilt
  useEffect(()=>{const c=new AbortController();setData(undefined);setError('')
  fetch(import.meta.env.BASE_URL.replace(/\/$/,'')+'/api/planning-upgrades?'+new URLSearchParams({city,scope:city==='all'?'common':'individual'}),{signal:c.signal,cache:'no-store'}).then(r=>r.json()).then(v=>{if(!c.signal.aborted)setData(v)}).catch(e=>{if(!c.signal.aborted)setError(e.message)});return()=>c.abort()},[city,filter.start,filter.end])
  if(error)return <p role="alert">{error}</p>
- if(!data)return <p role="status">새 분석 버전을 확인 중입니다…</p>
- if(!data.available)return <p className="upgrade-state" role="status">{data.message}</p>
- return <section className="panel planning-upgrades"><p className="upgrade-state">입력·분석 버전 일치 · {data.version.slice(0,12)} · {data.period_start} ~ {data.period_end}</p>
+ if(!data)return <p role="status">분석 결과를 불러오는 중입니다…</p>
+ if(!data.available)return <p className="upgrade-state" role="status">추가 분석 자료를 확인할 수 없습니다. 나중에 다시 확인해 주세요.</p>
+ return <section className="panel planning-upgrades"><p className="upgrade-state">분석 기간: {data.period_start} ~ {data.period_end}</p>
  {mode==='relocation'&&<><h3>오전·오후에 자전거 흐름이 몰리는 곳</h3><select aria-label="불균형 지도 시간대" value={window} onChange={e=>setWindow(e.target.value)}><option value="morning">오전 7~10시</option><option value="evening">오후 17~20시</option></select>
  <p>주황: 대여 우세 · 청록: 반납 우세 · 실제 재고 부족을 뜻하지 않습니다.</p>
  <MapContainer key={city+window+data.version} center={city==='seoul'?[37.56,126.98]:city==='sejong'?[36.5,127.27]:[36.35,127.38]} zoom={11} style={{height:340}}><TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution="© OpenStreetMap contributors"/>
@@ -37,5 +37,5 @@ export function PlanningUpgrades({city,filter,mode}:{city:string;filter:DateFilt
  <h4>경로·반복성을 고려한 별도 검토 순서</h4><p>{c.review_scope} 5분 가정에서도 양수→월별 반복성→기본 모델 시간 차이 순으로 검토합니다.</p>
  <div className="table-wrap"><table className="route-review"><thead><tr><th>후보</th><th>원래 점수순</th><th>별도 검토순</th><th>기본 모델 시간 차이</th><th>5분 가정</th><th>월TOP10 비율</th></tr></thead><tbody>{c.review_order.map((r:any)=><tr key={r.site_id}><td>{r.site_id}</td><td>{r.original_rank}위</td><td>{r.review_rank==null?'보류':r.review_rank+'위'}</td><td>{gain(r.model_gain_minutes)}</td><td>{gain(r.gain_5min)}</td><td>{(r.top10_fraction*100).toFixed(1)}% · {r.known_months}개월</td></tr>)}</tbody></table></div>
  <p>현재 OSM 기본 경로 모델입니다. 미확인은 불가능·효과0이 아니며 큰 시간 차이도 현장 검증이 필요합니다.</p><MonthRanks city={c}/></article>)}
- <p className="muted">{data.version_note}</p></section>
+</section>
 }

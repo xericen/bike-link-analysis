@@ -1,4 +1,4 @@
-from backend.tests.local_requirements import requires_local_inputs
+from backend.tests.local_requirements import requires_local_files, requires_local_inputs
 import hashlib,json
 from pathlib import Path
 import pytest

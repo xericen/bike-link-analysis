@@ -1,0 +1,20 @@
+[
+  {
+    "city": "seoul",
+    "status": 200,
+    "elapsed_seconds": 0.0377,
+    "scope": "individual full snapshot, current local server; not cold start"
+  },
+  {
+    "city": "daejeon",
+    "status": 200,
+    "elapsed_seconds": 0.0282,
+    "scope": "individual full snapshot, current local server; not cold start"
+  },
+  {
+    "city": "sejong",
+    "status": 200,
+    "elapsed_seconds": 0.0483,
+    "scope": "individual full snapshot, current local server; not cold start"
+  }
+]

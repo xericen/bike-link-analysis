@@ -1,6 +1,6 @@
 export function EvidenceLinks({data:d}:{data:any}){
  if(!d)return null
- const items=[['spark','데이터 처리 검증'],['solar','AI 오류·사용량'],['methods','연결·시간 패턴'],...(d.seoul_transfer?[['transfer','서울 환승 비교']]:[]),...(d.opening?[['opening','개설 전후 관측']]:[]),['blockers','남은 확인 사항']]
+ const items=[['spark','데이터 처리 검증'],['solar','AI 답변 검증'],['methods','연결·시간 패턴'],...(d.seoul_transfer?[['transfer','서울 환승 비교']]:[]),...(d.opening?[['opening','개설 전후 관측']]:[]),['blockers','남은 확인 사항']]
  return <nav className="evidence-jump" aria-label="분석 검증 바로가기">{items.map(([key,label])=><button key={key} type="button" onClick={()=>document.getElementById('proof-'+key)?.scrollIntoView({behavior:'smooth',block:'start'})}>{label}</button>)}</nav>
 }
 const n=(v:number)=>v.toLocaleString('ko-KR',{maximumFractionDigits:1})
@@ -13,10 +13,8 @@ export function EvidencePanels({data:d}:{data:any}){
  <div className="table-wrap"><table className="data-table"><thead><tr><th>도시·관측기간</th><th>원본 파일</th><th>유효 이용이력</th><th>일별 이동</th><th>시간대 대여·반납</th><th>역 인근 이동</th></tr></thead><tbody>{d.spark.rows.map((r:any)=><tr key={r.city}><td>{r.name}<small>{r.period}</small></td><td>{r.files}개</td><td>{n(r.valid_rows)}건</td><td>{r.checks.od?'일치':'재검증'}</td><td>{r.checks.station_usage?'일치':'재검증'}</td><td>{r.checks.anchor_hours?'일치':'재검증'}</td></tr>)}</tbody></table></div>
  <details><summary>무엇을 확인했나요?</summary><p>원본 읽기 → ID·시간 검사 → 중복 제거 → Spark 집계 → 기존 DB의 키·수량 지문과 대조했습니다. {d.spark.note}</p></details></section>
  <section id="proof-solar" className="panel evidence-solar"><h3>AI가 수치를 잘못 설명하면 보류합니다</h3><p>검사 문장 {d.solar.correct}/{d.solar.case_count}개가 기대한 결과와 일치했습니다. 검증하지 못한 원문은 실제 도구값 요약으로 대체합니다.</p>
- <div className="evidence-error-grid">{d.solar.errors.map((r:any)=><article key={r.city}><h4>{r.name} 실제 원문에서 발견한 오류</h4><p>{r.error}</p><span className="source-pill">원문 보류 · 서버 근거값 표시</span></article>)}</div>
- <details><summary>모델 입력을 줄인 뒤 사용량은?</summary><p>같은 도시 질문의 기록을 비교했습니다. 실제 요금 청구액이 아닌 토큰 수입니다.</p><p>아래 도시 질문 합계 {n(d.solar.before_tokens)} → {n(d.solar.after_tokens)}토큰</p>
- {d.solar.cost_rows.map((r:any)=><div className="evidence-token-row" key={r.city}><h4>{r.name}</h4><div className="evidence-token-line"><span>이전 {n(r.before)}</span><i style={{width:'100%'}}/></div><div className="evidence-token-line after"><span>입력 축약 후 {n(r.after)}</span><i style={{width:Math.min(100,(r.ratio||0)*100)+'%'}}/></div></div>)}
- <p>{d.solar.method}</p></details><details><summary>어떤 문장을 검사했나요?</summary><p>설계된 문장 검사이며 모델 호출 횟수가 아닙니다.</p><div className="table-wrap"><table className="data-table"><thead><tr><th>검사 유형</th><th>검사 문장</th><th>기대 결과와 일치</th></tr></thead><tbody>{d.solar.categories.map((r:any)=><tr key={r.kind}><td>{r.label}</td><td>{r.count}개</td><td>{r.correct}개</td></tr>)}</tbody></table></div></details><p className="muted">{d.solar.scope}</p></section>
+ <div className="evidence-error-grid">{d.solar.errors.map((r:any)=><article key={r.city}><h4>{r.name} 실제 원문에서 발견한 오류</h4><p>{r.error}</p><span className="source-pill">확인된 자료로 요약</span></article>)}</div>
+ <details><summary>어떤 문장을 검사했나요?</summary><p>설계된 문장 검사이며 모델 호출 횟수가 아닙니다.</p><div className="table-wrap"><table className="data-table"><thead><tr><th>검사 유형</th><th>검사 문장</th><th>기대 결과와 일치</th></tr></thead><tbody>{d.solar.categories.map((r:any)=><tr key={r.kind}><td>{r.label}</td><td>{r.count}개</td><td>{r.correct}개</td></tr>)}</tbody></table></div></details><p className="muted">{d.solar.scope}</p></section>
  <section id="proof-methods" className="panel evidence-methods"><h3>연결 관계를 더 보면 후보가 달라질까요?</h3><p>2025년1·4~6월로 후보를 고르고7~12월 자료로 확인했습니다. 인구를 제외한 같은 세 가지 기준에 PageRank를10% 보조 반영한 별도 실험입니다.</p>
  <div className="table-wrap"><table className="data-table"><thead><tr><th>도시</th><th>기본 기준의 주변 관측 대여</th><th>연결 관계 보조 반영</th><th>상위3곳 중 같은 후보</th></tr></thead><tbody>{d.methods.map((r:any)=><tr key={r.city}><td>{r.name}</td><td>{n(r.baseline_demand)}건</td><td>{n(r.graph_demand)}건</td><td>{r.top3_overlap}/3곳</td></tr>)}</tbody></table></div>
  <p className="muted">평가기간의 주변1km 기존 대여소 수요를 중복 제거한 값입니다. 신규 수요·설치 효과 예측이 아니며 운영 순위를 바꾸지 않았습니다.</p>

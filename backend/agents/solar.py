@@ -20,6 +20,7 @@ REGION_ALIASES = {"서울": "seoul", "따릉이": "seoul", "대전": "daejeon", 
 REGIONS = {r["region_id"] for r in real_data.REGIONS}
 METRICS = {"pagerank", "weighted_in_degree", "weighted_out_degree", "betweenness"}
 TOOL_DEFINITIONS = {
+    "get_connection_review": ("공통2025-12의 공백동네↔역 실제 OD·양방향반복일·조건부무작위기준·후보3곳연결수요. 경로부분은 별도공통10개월로 반드시 구분. 다른기간은미준비, 개인환승/실측/설치효과로해석금지", {"region_id":"string","date_range":"object"}, ["region_id"]),
     "get_project_conclusion": ("개별 도시의 전체기간 분석 결론 질문에 우선 사용하는 도구. 이 경우 scope=individual 필수. 최종3후보·월별 반복성·현 도로망 연결 사슬 결론. 공통10개월은 scope=common 명시 시 별도 참고 결과로만 설명하고 선택12월과 합산 금지. 실제 환승/설치효과/재고 검증 아님", {"region_id":"string","date_range":"object","scope":"string"}, ["region_id"]),
     "get_advanced_research": ("동일 K 입지 최적화·점수/탐욕 비교·주블록95%구간·시간홀드아웃 수요설명. 축소 후보 내 최적성과 관측 수요 대리변수를 구분. 운영 순위 변경·실제 설치효과·재배치 대수 추정 금지", {"region_id":"string","date_range":"object"}, ["region_id"]),
     "get_method_validation": ("선택 범위의 저장된 방법 점검. 전체 도시 비교는공통12월,개별도시는보유전체기간·전역. 정확한선택기간전달필수. 추가공통월연구는반환된경우만별도기간명시. 전체기간탐색을독립예측성공으로해석금지", {"region_id":"string","anchor_name":"string","station_id":"string","date_range":"object","top_n":"integer"}, ["region_id"]),
@@ -135,6 +136,9 @@ def run_tool(name, arguments, context=None):
             start, end = _dates(arguments)
             return real_data.compare(ids, start, end)
         region_id = _region(arguments.get("region_id"))
+        if name == "get_connection_review":
+            from backend.presentation.connection_review import tool
+            return tool(region_id,*_dates(arguments))
         if name == "get_project_conclusion":
             from backend.research.conclusion_runtime import presentation
             return presentation().tool(region_id,*_dates(arguments),scope=arguments.get("scope"))
@@ -324,6 +328,19 @@ def _report(question, answer, evidence):
             limitations.append(result["coverage_note"])
         if result.get("message") and result.get("available") is False:
             limitations.append(result["message"])
+        if call["tool"] == "get_connection_review" and result.get("available"):
+            algorithms.add("observed gap-anchor OD; constrained endpoint permutation")
+            limitations.extend(result.get("limitations",[]))
+            sources.append({"dataset_name":"팀12.03 검증 첨부·12월 원본이력과 SQL 일별검산","source_url":None,"verification_status":"recomputed"})
+            for c in result["cities"]:
+                row=c["links"][0]
+                for key,label,unit in [("morning","오전 동네→거점","건"),("evening","오후 거점→동네","건"),("morning_origin_total","동네 전체 오전출발","건"),("both_days","양방향 관측일","일")]:
+                    findings.append({"label":row["station_id"]+" "+label,"value":row[key],"unit":unit})
+                findings.append({"label":row["station_id"]+" 해당거점 방향 비율","value":row["morning_share"]*100,"unit":"%"})
+            for row in result["routes"]:
+                if row.get("before_minutes") is not None:
+                    findings.append({"label":row["site_id"]+" 별도10개월 직접 도보 모델","value":row["before_minutes"],"unit":"분"})
+                    findings.append({"label":row["site_id"]+" 별도10개월 자전거연계 모델","value":row["after_minutes"],"unit":"분"})
         if call["tool"] == "get_project_conclusion" and result.get("available"):
             algorithms.add("stored candidate and route validation")
             for city_packet in result.get("cities",[]):
@@ -674,7 +691,7 @@ def chat(question, context=None):
                     timeout=20.0, max_retries=0)
     prompt = ("서울·대전·세종 공공자전거 분석가입니다. 질문에 맞는 실제 도구를 먼저 호출하세요. 적합한 도구가 없으면 억지로 관련 없는 도구를 선택하지 말고 도구 호출 없이 응답하세요. 질문의 요청 지표를 다른 지표로 바꿔 답하거나 자료 없는 수치·원인을 추측하지 마세요. 방법 검증·재발견·민감도·반복 후보·수요 사분면·연계 여건 점검 역 질문에는 get_method_validation을 사용하세요. 상위 이용 가림 실패를 검증 성공으로 말하지 말고, 공간 조건 후속 코호트는 같은 월의 탐색적 평가임을 구분하세요. 사분면의 높은 승하차/낮은 자전거 활동을 신규 설치 필요나 실제 미충족 수요로 단정하지 마세요. 후보3곳 근거·도로망 검증·알고리즘 판단 사례 질문은 get_decision_evidence를 사용하세요. 실제 환승 여부 컬럼의 공식 정의는 미확인이고 세종 N코드를 실제 비환승으로 확정하지 마세요.  도시별 앵커는 서울·대전 지하철역, 세종 BRT 정류장입니다. 세종 신규 입지의 인구밀도는 열과 점수에서 완전히 제외했으며 행정구·시 전체 밀도로 대체하지 않았습니다.  일반 버스 포함 500m 기준은 보조 지표이며 새 후보 수·800~1500m 구간·접근 공백 보완율을 이전 기준과 혼동하지 마세요. "
               "전체 도시 비교는 2025년12월이고 개별 도시 분석은 화면에 고정된 전체 관측기간입니다. 각 도구 반환의 실제 기간과 공간 연결 누락을 명시하세요. 대전은 개별 Trip, "
-               "세종 상세이력에2026-05 공식 위치 마스터를 ID 연결했습니다. 과거 좌표 동일성은 미검증이며 미매칭 ID는 제외합니다. 선택 기간의 도구 반환값을 우선하세요. get_method_validation은전체도시선택이면공통12월,개별도시선택이면그도시의보유전체기간결과를사용하세요. 반환되지않은기간의실험수치를대체하지마세요. separate_method_experiment가반환된경우6월개발·7월평가의 별도 실험입니다. 기본12월 결과와 수치를 섞거나 운영 추천 정확도가 입증됐다고 설명하지 마세요. get_city_monthly_trends는 별도의 도시별 장기 자료이므로 해당 도구의 display_start/display_end와 selected_year를 명시하고 선택된 12월 공통 결과와 합산하거나 도시 간 비교하지 마세요. 개별 전체 기간이 지정되면 전체 기간 사전 집계 도구를 사용하고 공통12월로 대체하지 마세요. 질문이 분석 결론·연결 경로·후보의 시간상 이점을 묻는다면 get_project_conclusion을 먼저 선택하고 scope=individual로 지정하세요. 사용자가 공통10개월을 명시한 때에만 scope=common을 선택하세요. 원래 점수순과 별도 경로 검토 순서를 구분하세요. 관측 날짜는 불연속일 수 있습니다. "
+               "세종 상세이력에2026-05 공식 위치 마스터를 ID 연결했습니다. 과거 좌표 동일성은 미검증이며 미매칭 ID는 제외합니다. 선택 기간의 도구 반환값을 우선하세요. get_method_validation은전체도시선택이면공통12월,개별도시선택이면그도시의보유전체기간결과를사용하세요. 반환되지않은기간의실험수치를대체하지마세요. separate_method_experiment가반환된경우6월개발·7월평가의 별도 실험입니다. 기본12월 결과와 수치를 섞거나 운영 추천 정확도가 입증됐다고 설명하지 마세요. get_city_monthly_trends는 별도의 도시별 장기 자료이므로 해당 도구의 display_start/display_end와 selected_year를 명시하고 선택된 12월 공통 결과와 합산하거나 도시 간 비교하지 마세요. 개별 전체 기간이 지정되면 전체 기간 사전 집계 도구를 사용하고 공통12월로 대체하지 마세요. 질문이 공통12월의 동네와 역 사이 실제 이동·양방향반복구간·도착지교환 기준을 묻는다면 get_connection_review를 사용하세요. 이 도구 경로부분은 별도공통10개월 모델이므로12월 실측으로 부르지마세요. 질문이 분석 결론·연결 경로·후보의 시간상 이점을 묻는다면 get_project_conclusion을 먼저 선택하고 scope=individual로 지정하세요. 사용자가 공통10개월을 명시한 때에만 scope=common을 선택하세요. 원래 점수순과 별도 경로 검토 순서를 구분하세요. 관측 날짜는 불연속일 수 있습니다. "
               "기존 후보가5개 미만이면 점수를 우수성으로 해석하지 말고 거리·실제 수요 근거를 우선하세요. 신규 입지·대여소 없는 지역 질문은 get_site_planning, 재배치는 get_relocation_candidates를 사용하세요. 구 단위 인구밀도를 실측 격자인구로 말하지 말고 재고 없이 재배치 수량을 생성하지 마세요. rack_context는팀업로드2025년12월거치대스냅샷이며실제재고가아닙니다. 다른관측기간에사용할때시설시점차이를명시하고거치대당대여량으로부족·증설필요를단정하지마세요. 역 연계 시간대 질문에는 get_transit_linkage를 사용하고 linked_count 최대 시간과 linkage_share 최대 시간을 구분하세요. 대중교통 연계 취약 질문에는 get_transit_vulnerability 또는 get_improvement_ranking을 사용하세요. 정류장 데이터 미확보는 분석 불가이며 공간 버퍼 시나리오를 실제 환승률·운영 개선 효과로 말하지 마세요. "
               "거리를 언급할 때는 앵커 유형(서울·대전=지하철역, 세종=BRT 정류장)을 명시하고, 정류장 단독 표기로 앵커를 지칭하지 마세요. 서울·대전은 최근접 지하철역(앵커) 거리, 세종은 최근접 BRT 정류장(앵커) 거리로 표현하세요. 직선거리·버퍼 도구는 공간 시나리오임을 명시하고, get_project_conclusion의 경로는 현재 OSRM 도로망 모델임을 명시하세요. 두 방법을 같은 것으로 서술하지 말고 실제 환승 효과와 구분하세요. 일반 버스 정류장 보조 지표는 명시적으로 구분하세요. 도구 수치와 대여소 ID를 그대로 인용하고 없는 값을 만들지 마세요. 일별 최대·최소는 daily 배열 전체를 비교해 날짜와 건수를 함께 인용하세요. 실제 관측일수는 observed_dates의 고유 날짜 수입니다. "
               "관측 사실·해석·운영 제안을 분리한 한국어 답변을 작성하세요. "
@@ -714,6 +731,8 @@ def chat(question, context=None):
             except json.JSONDecodeError: args = {}
             if context and "date_range" in TOOL_DEFINITIONS.get(call.function.name, ("",{}))[1]:
                 args["date_range"] = {"date_start":context["date_start"], "date_end":context["date_end"]}
+            if call.function.name=="get_project_conclusion" and re.search(r"공통\\s*10\\s*개월",question):
+                args["scope"]="common"
             tool_started = time.monotonic()
             result = run_tool(call.function.name, args, context) if len(evidence) < 5 else {"error": "도구 호출 횟수 제한"}
             if len(evidence) < 5:

@@ -57,7 +57,7 @@ export function RegionComparison({filter}:{filter:DateFilter}) {
       <div className="comparison-lower">
         <SectionCard title="K-means 군집 분포 비교" note="각 도시 독립 학습">
           <div className="donut-pair">{comparable.map(r=><div key={r.region_id}><b>{r.region_name}</b><ComparisonDonutCard data={clusters[r.region_id]}/></div>)}</div>
-          <SimpleDataTable headers={['도시','k','실루엣','해석']} rows={comparable.map(r=>{const c=clusters[r.region_id];return [r.region_name,c?.selected_k??'N/A',c?.diagnostics.find(x=>x.k===c.selected_k)?.silhouette.toFixed(3)??'N/A',c?.interpretation_allowed?'탐색 해석':'유형 확정 보류']})}/>
+          <SimpleDataTable headers={['도시','k','실루엣','해석']} rows={comparable.map(r=>{const c=clusters[r.region_id];return [r.region_name,c?.selected_k??'N/A',c?.diagnostics.find(x=>x.k===c.selected_k)?.silhouette?.toFixed(3)??'N/A',c?.interpretation_allowed?'탐색 해석':'유형 확정 보류']})}/>
           <p className="muted">같은 군집 번호가 같은 역할을 뜻하지 않습니다.</p>
         </SectionCard>
         <SectionCard title="핵심 차이 요약" note="선택 기간 실제 관측">

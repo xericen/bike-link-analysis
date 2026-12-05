@@ -1,0 +1,1712 @@
+{
+  "run": "e8af96b48ccd",
+  "selected_ids": [
+    8,
+    4,
+    7
+  ],
+  "cases": [
+    {
+      "id": 4,
+      "executed": true,
+      "seconds": 4.587158567737788,
+      "status": "completed",
+      "tools": [
+        "get_project_conclusion",
+        "get_connection_review"
+      ],
+      "expected_tool_selected": true,
+      "literal_fact_checks": {
+        "갑천": false,
+        "22.7": false,
+        "26.6": false
+      },
+      "usage": {
+        "prompt_tokens": 10647,
+        "completion_tokens": 513,
+        "total_tokens": 11160
+      },
+      "answer": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n이번 조회에서는 요약할 수 있는 확인된 수치를 찾지 못했습니다.\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다.",
+      "response": {
+        "answer": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n이번 조회에서는 요약할 수 있는 확인된 수치를 찾지 못했습니다.\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다.",
+        "solar_answer": "요청하신 \"별도 공통10개월 대전 후보\"의 연계 시간이 걷기보다 느린 곳은 서구 grid-987500-1816500(2위) 한 곳입니다. 이 후보의 수요 연결 수요는 506으로 수요 순위 1위, 연결 순위 1위였습니다.\n\n해당 후보의 연계 모델은 갑천(ST0711) 기준이며, 공통10개월(2025년 1월·4~12월) 기준 자전거 26.57분·반납 후 도보 13.31분으로 도보 22.68분보다 3.89분 느립니다. 순편익은 회수 시간 0초 가정에서도 -1.89분, 120초 -3.90분, 300초 -6.90분, 600초 -11.90분으로 모두 \"연계 불리\"였습니다. 손익분기 회수 시간은 -113.7초입니다.\n\n즉 확인된 사실은 모델 경로상 도보 대비 불리하다는 것이고, 실제 통행에서 느리다는 인과는 아직 확인되지 않았습니다. 경로는 현재 OSM·OSRM 도로망 모델이며 현장 실측이 아니고, 공식 자전거도로 선형과 실제 환승은 확보되지 않았습니다. 다른 두 후보는 각각 72.28분·62.28분의 시간 우위로 \"연계 유리\"였습니다.\n\n실제 원인 확인을 위해 현장 수행시간, 자전거도로 선형, 실제 환승 거동, 그리고 별도 공통10개월 독립 평가 자료가 필요합니다. 특히 동일 12월 탐색 결과는 새 미사용기간 독립 평가가 아니며 운영 추천의 정확도가 입증된 것은 아닙니다.",
+        "answer_basis": "tool_summary",
+        "report": {
+          "question_summary": "별도 공통10개월 대전 후보 중 주변 수요가 높지만 연계 모델이 걷기보다 느린 곳과 두 시간을 알려줘. 실제 원인은 확인됐어?",
+          "key_findings": [],
+          "evidence": [
+            {
+              "tool": "get_project_conclusion",
+              "arguments": {
+                "date_range": {
+                  "date_start": "2025-12-01",
+                  "date_end": "2025-12-31"
+                },
+                "region_id": "daejeon",
+                "scope": "individual"
+              },
+              "result": {
+                "available": false,
+                "message": "선택 기간과 전체기간 결론이 다릅니다. 공통10개월 결론은 scope=common으로 명시하고 별도 결과로 설명하세요."
+              },
+              "initiator": "solar",
+              "execution_seconds": 0.002
+            },
+            {
+              "tool": "get_connection_review",
+              "arguments": {
+                "date_range": {
+                  "date_start": "2025-12-01",
+                  "date_end": "2025-12-31"
+                },
+                "region_id": "daejeon"
+              },
+              "result": {
+                "schema": 1,
+                "period_start": "2025-12-01",
+                "period_end": "2025-12-31",
+                "scope": "common_december_only",
+                "cities": [
+                  {
+                    "city": "daejeon",
+                    "trips": 368491,
+                    "observed_days": 31,
+                    "unknown_endpoint_trips": 0,
+                    "links": [
+                      {
+                        "station_id": "ST0408",
+                        "station_name": "오류동 서대전역",
+                        "anchor_name": "서대전네거리",
+                        "latitude": 36.32207,
+                        "longitude": 127.404872,
+                        "morning": 68,
+                        "evening": 65,
+                        "both_days": 20,
+                        "eligible_days": 22,
+                        "morning_origin_total": 216,
+                        "morning_share": 0.3148148148148148
+                      },
+                      {
+                        "station_id": "ST1192",
+                        "station_name": "가장동 래미안 210동 건너편(스타벅스 옆)",
+                        "anchor_name": "용문",
+                        "latitude": 36.335061,
+                        "longitude": 127.389317,
+                        "morning": 47,
+                        "evening": 64,
+                        "both_days": 18,
+                        "eligible_days": 22,
+                        "morning_origin_total": 144,
+                        "morning_share": 0.3263888888888889
+                      },
+                      {
+                        "station_id": "ST1065",
+                        "station_name": "상대동 상대초등학교",
+                        "anchor_name": "유성온천",
+                        "latitude": 36.348217,
+                        "longitude": 127.335799,
+                        "morning": 69,
+                        "evening": 39,
+                        "both_days": 18,
+                        "eligible_days": 22,
+                        "morning_origin_total": 120,
+                        "morning_share": 0.575
+                      }
+                    ],
+                    "baseline": {
+                      "denominator": 40303,
+                      "observed_share": 0.12175272312234821,
+                      "random_mean_share": 0.1196933230776865,
+                      "difference_percentage_points": 0.20594000446617078,
+                      "mean_changed_fraction": 0.2990509391360444,
+                      "warning": "도시·시각·거리 구간과 도착지 주변합을 고정한 탐색 비교. 낮은 교환율·미수렴 가능성에 주의합니다.",
+                      "marginals_and_distance_preserved": true,
+                      "confidence_interval": null
+                    },
+                    "candidates": [
+                      {
+                        "site_id": "grid-987000-1811500",
+                        "rank": 1,
+                        "latitude": 36.30299306746581,
+                        "longitude": 127.35798876311927,
+                        "district": "서구",
+                        "nearby_rentals_1000m": 6519,
+                        "connection_demand": 27,
+                        "connected_home_station_count": 12,
+                        "demand_rank": 2,
+                        "connection_rank": 3
+                      },
+                      {
+                        "site_id": "grid-987500-1816500",
+                        "rank": 2,
+                        "latitude": 36.3480766892513,
+                        "longitude": 127.36347921114421,
+                        "district": "서구",
+                        "nearby_rentals_1000m": 7763,
+                        "connection_demand": 506,
+                        "connected_home_station_count": 16,
+                        "demand_rank": 1,
+                        "connection_rank": 1
+                      },
+                      {
+                        "site_id": "grid-986500-1811000",
+                        "rank": 3,
+                        "latitude": 36.29847859265736,
+                        "longitude": 127.35242820320029,
+                        "district": "서구",
+                        "nearby_rentals_1000m": 5250,
+                        "connection_demand": 32,
+                        "connected_home_station_count": 12,
+                        "demand_rank": 3,
+                        "connection_rank": 2
+                      }
+                    ],
+                    "candidate_scope": "기존 상위3곳 내부 비교; 전체 후보 성능 검증 아님"
+                  }
+                ],
+                "route_period_label": "2025년 1월·4~12월 별도 공통10개월",
+                "limitations": [
+                  "OD 양끝 직선은 실제 이동경로·개인 왕복·실제 환승이 아닙니다.",
+                  "경로는 현재 OSM 모델이며 현장 실측이 아닙니다.",
+                  "동일12월 자료의 탐색이며 새 미사용기간 독립 평가는 미실행입니다.",
+                  "공식 자전거도로 선형·현장측정·사람 수행시간은 미확보입니다."
+                ],
+                "routes": [
+                  {
+                    "city": "daejeon",
+                    "site_id": "grid-987000-1811500",
+                    "rank": 1,
+                    "district": "서구",
+                    "latitude": 36.30299306746581,
+                    "longitude": 127.35798876311927,
+                    "anchor_name": "용문",
+                    "dock_station_id": "ST1075",
+                    "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                    "route_status": "route_unconfirmed",
+                    "before_minutes": null,
+                    "after_minutes": null,
+                    "break_even_pickup_return_seconds": null,
+                    "assumptions": [
+                      {
+                        "pickup_return_seconds": 0,
+                        "gain_minutes": null,
+                        "verdict": "미확인"
+                      },
+                      {
+                        "pickup_return_seconds": 120,
+                        "gain_minutes": null,
+                        "verdict": "미확인"
+                      },
+                      {
+                        "pickup_return_seconds": 300,
+                        "gain_minutes": null,
+                        "verdict": "미확인"
+                      },
+                      {
+                        "pickup_return_seconds": 600,
+                        "gain_minutes": null,
+                        "verdict": "미확인"
+                      }
+                    ],
+                    "segments": [
+                      {
+                        "kind": "직접 도보",
+                        "distance_m": 6090.9,
+                        "duration_s": 4871.8,
+                        "retrieved_at": "2026-11-17T11:20:34.854745+00:00"
+                      },
+                      {
+                        "kind": "자전거",
+                        "distance_m": 9090.1,
+                        "duration_s": 1068.1,
+                        "retrieved_at": "2026-11-23T11:36:06.192031+00:00"
+                      },
+                      {
+                        "kind": "반납 후 도보",
+                        "distance_m": 40.0,
+                        "duration_s": 32.0,
+                        "retrieved_at": "2026-11-23T11:36:07.983323+00:00"
+                      }
+                    ],
+                    "bike_same_endpoints_straight_m": 5060.970281035074,
+                    "bike_road_distance_m": 9090.1,
+                    "bike_detour_ratio": 1.7961180357180215,
+                    "field_verified": false,
+                    "official_cycleway_overlap_ratio": null,
+                    "cycleway_status": "공식 선형 미확보",
+                    "requires_detour_audit": false
+                  },
+                  {
+                    "city": "daejeon",
+                    "site_id": "grid-987500-1816500",
+                    "rank": 2,
+                    "district": "서구",
+                    "latitude": 36.3480766892513,
+                    "longitude": 127.36347921114421,
+                    "anchor_name": "갑천",
+                    "dock_station_id": "ST0711",
+                    "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                    "route_status": "model_connected",
+                    "before_minutes": 22.678333333333335,
+                    "after_minutes": 26.573333333333334,
+                    "break_even_pickup_return_seconds": -113.69999999999999,
+                    "assumptions": [
+                      {
+                        "pickup_return_seconds": 0,
+                        "gain_minutes": -1.8949999999999998,
+                        "verdict": "연계 불리"
+                      },
+                      {
+                        "pickup_return_seconds": 120,
+                        "gain_minutes": -3.895,
+                        "verdict": "연계 불리"
+                      },
+                      {
+                        "pickup_return_seconds": 300,
+                        "gain_minutes": -6.895,
+                        "verdict": "연계 불리"
+                      },
+                      {
+                        "pickup_return_seconds": 600,
+                        "gain_minutes": -11.895000000000001,
+                        "verdict": "연계 불리"
+                      }
+                    ],
+                    "segments": [
+                      {
+                        "kind": "직접 도보",
+                        "distance_m": 1693.2,
+                        "duration_s": 1360.7,
+                        "retrieved_at": "2026-11-17T11:20:38.717106+00:00"
+                      },
+                      {
+                        "kind": "자전거",
+                        "distance_m": 2522.1,
+                        "duration_s": 675.9,
+                        "retrieved_at": "2026-11-23T11:36:09.790545+00:00"
+                      },
+                      {
+                        "kind": "반납 후 도보",
+                        "distance_m": 998.5,
+                        "duration_s": 798.5,
+                        "retrieved_at": "2026-11-23T11:36:11.621313+00:00"
+                      }
+                    ],
+                    "bike_same_endpoints_straight_m": 1098.5481408346134,
+                    "bike_road_distance_m": 2522.1,
+                    "bike_detour_ratio": 2.2958484077756065,
+                    "field_verified": false,
+                    "official_cycleway_overlap_ratio": null,
+                    "cycleway_status": "공식 선형 미확보",
+                    "requires_detour_audit": false
+                  },
+                  {
+                    "city": "daejeon",
+                    "site_id": "grid-986500-1811000",
+                    "rank": 3,
+                    "district": "서구",
+                    "latitude": 36.29847859265736,
+                    "longitude": 127.35242820320029,
+                    "anchor_name": "용문",
+                    "dock_station_id": "ST1075",
+                    "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                    "route_status": "model_connected",
+                    "before_minutes": 93.775,
+                    "after_minutes": 23.498333333333335,
+                    "break_even_pickup_return_seconds": 4336.6,
+                    "assumptions": [
+                      {
+                        "pickup_return_seconds": 0,
+                        "gain_minutes": 72.27666666666667,
+                        "verdict": "연계 유리"
+                      },
+                      {
+                        "pickup_return_seconds": 120,
+                        "gain_minutes": 70.27666666666667,
+                        "verdict": "연계 유리"
+                      },
+                      {
+                        "pickup_return_seconds": 300,
+                        "gain_minutes": 67.27666666666667,
+                        "verdict": "연계 유리"
+                      },
+                      {
+                        "pickup_return_seconds": 600,
+                        "gain_minutes": 62.27666666666667,
+                        "verdict": "연계 유리"
+                      }
+                    ],
+                    "segments": [
+                      {
+                        "kind": "직접 도보",
+                        "distance_m": 7034.1,
+                        "duration_s": 5626.5,
+                        "retrieved_at": "2026-11-23T11:36:13.437493+00:00"
+                      },
+                      {
+                        "kind": "자전거",
+                        "distance_m": 9863.1,
+                        "duration_s": 1257.9,
+                        "retrieved_at": "2026-11-23T11:36:15.390675+00:00"
+                      },
+                      {
+                        "kind": "반납 후 도보",
+                        "distance_m": 40.0,
+                        "duration_s": 32.0,
+                        "retrieved_at": "2026-11-23T11:36:07.983323+00:00"
+                      }
+                    ],
+                    "bike_same_endpoints_straight_m": 5764.523728467561,
+                    "bike_road_distance_m": 9863.1,
+                    "bike_detour_ratio": 1.7109999827552107,
+                    "field_verified": false,
+                    "official_cycleway_overlap_ratio": null,
+                    "cycleway_status": "공식 선형 미확보",
+                    "requires_detour_audit": true
+                  }
+                ],
+                "protocol": {
+                  "holiday_excluded": [
+                    "2025-12-25"
+                  ],
+                  "hours": {
+                    "morning": [
+                      7,
+                      10
+                    ],
+                    "evening": [
+                      17,
+                      20
+                    ]
+                  },
+                  "far_m": 500,
+                  "near_m": 300,
+                  "random_repeats": 20,
+                  "sweeps": 12,
+                  "match_precision": "float64 before rounding",
+                  "score_update": false,
+                  "new_holdout_run": false,
+                  "field_measurement_run": false,
+                  "paid_solar_run": false
+                },
+                "version": "2998f03763194010bb71b844b90023bcdad88c5bc18e186cb40c5963c18a43ab",
+                "masking": {
+                  "available": true,
+                  "protocol": {
+                    "period": [
+                      "2025-12-01",
+                      "2025-12-31"
+                    ],
+                    "pool": "same500m legacy lattice, registered p25 remaining-station clearance; retained-demand/facility support",
+                    "methods": [
+                      "equal",
+                      "demand",
+                      "connection"
+                    ],
+                    "top_k": [
+                      10,
+                      20
+                    ],
+                    "matching_m": 300,
+                    "seed": "existing stratified100 per city",
+                    "exploration": true,
+                    "independent_holdout": false,
+                    "operational_update": false,
+                    "leakage_rule": "Remove hidden station OD at both ends; also remove every near-anchor connection involving it before scoring",
+                    "coordinate_rule": "candidate geometry uses existing fixed master; connection classes use audited attachment snapshot, a distinct declared reference",
+                    "tie": "ascending fixed candidate ID; zero features reported not discarded",
+                    "registered_before_run": true
+                  },
+                  "version": "d7db1ccdc358042512cbb27a61faa50cc57f9273120c8a72b3f72e3d2dc0be78",
+                  "cities": [
+                    {
+                      "city": "daejeon",
+                      "metrics": {
+                        "equal": {
+                          "n": 100,
+                          "generated": 73,
+                          "hits10": 1,
+                          "hits20": 4,
+                          "mean_unique_linked_homes_top10": 116.02,
+                          "random_expected10": 0.8876303607178017
+                        },
+                        "demand": {
+                          "n": 100,
+                          "generated": 73,
+                          "hits10": 3,
+                          "hits20": 6,
+                          "mean_unique_linked_homes_top10": 120.7,
+                          "random_expected10": 0.8876303607178017
+                        },
+                        "connection": {
+                          "n": 100,
+                          "generated": 73,
+                          "hits10": 3,
+                          "hits20": 4,
+                          "mean_unique_linked_homes_top10": 162.12,
+                          "random_expected10": 0.8876303607178017
+                        }
+                      }
+                    }
+                  ]
+                },
+                "available": true,
+                "score_update": false
+              },
+              "initiator": "solar",
+              "execution_seconds": 0.112
+            }
+          ],
+          "algorithms": [],
+          "station_roles": [],
+          "recommendations": [],
+          "limitations": [
+            "선택 기간과 전체기간 결론이 다릅니다. 공통10개월 결론은 scope=common으로 명시하고 별도 결과로 설명하세요.",
+            "Solar 원문은 수치·대여소·일별 극값 또는 종료 상태 검증을 통과하지 못해 보류했습니다. 기본 본문은 실제 도구 값 요약입니다."
+          ],
+          "sources": [],
+          "periods": [
+            "2025-12-01",
+            "2025-12-31"
+          ],
+          "charts": [],
+          "station_comparison": [],
+          "interpretation": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n이번 조회에서는 요약할 수 있는 확인된 수치를 찾지 못했습니다.\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다."
+        },
+        "grounding_validation": {
+          "checked_numeric_tokens": 27,
+          "matched_numeric_tokens": 25,
+          "unmatched_numeric_tokens": [
+            "13.31",
+            "3.89"
+          ],
+          "passed": false,
+          "method": "ISO 날짜·대여소 ID를 수치와 분리하고 실제 관측일 배열의 고유 일수를 포함. 문장 의미 전체 보증 아님."
+        },
+        "station_validation": {
+          "passed": true,
+          "unmatched_station_ids": []
+        },
+        "semantic_validation": {
+          "passed": true,
+          "checked_claims": 0,
+          "unsupported_claims": [],
+          "method": "일별 최대·최소 비교의 날짜/건수를 실제 극값과 대조. 해석할 수 없는 비교는 보류."
+        },
+        "anchor_population_validation": {
+          "passed": true,
+          "reason": null
+        },
+        "decision_validation": {
+          "passed": true,
+          "unsupported_claims": [],
+          "method": "격자 ID·후보별 도로 거리·세종 인구 제외 조건만 검사. 전체 자유 서술 검증 아님."
+        },
+        "completion_validation": {
+          "passed": true,
+          "unsupported_claims": [],
+          "checked_candidate_claims": 1,
+          "coverage": "후보ID·관측대여 연결·면적단위·미확인경로·실제환승/설치효과 단정 검사. 그 밖의 자유 서술 전체는 미검증."
+        },
+        "analysis_context": {
+          "region_ids": [
+            "daejeon"
+          ],
+          "date_start": "2025-12-01",
+          "date_end": "2025-12-31",
+          "selected_station": null,
+          "selected_candidates": []
+        },
+        "model_finish_reason": "stop",
+        "fallback_reason": null,
+        "evidence": [
+          {
+            "tool": "get_project_conclusion",
+            "arguments": {
+              "date_range": {
+                "date_start": "2025-12-01",
+                "date_end": "2025-12-31"
+              },
+              "region_id": "daejeon",
+              "scope": "individual"
+            },
+            "result": {
+              "available": false,
+              "message": "선택 기간과 전체기간 결론이 다릅니다. 공통10개월 결론은 scope=common으로 명시하고 별도 결과로 설명하세요."
+            },
+            "initiator": "solar",
+            "execution_seconds": 0.002
+          },
+          {
+            "tool": "get_connection_review",
+            "arguments": {
+              "date_range": {
+                "date_start": "2025-12-01",
+                "date_end": "2025-12-31"
+              },
+              "region_id": "daejeon"
+            },
+            "result": {
+              "schema": 1,
+              "period_start": "2025-12-01",
+              "period_end": "2025-12-31",
+              "scope": "common_december_only",
+              "cities": [
+                {
+                  "city": "daejeon",
+                  "trips": 368491,
+                  "observed_days": 31,
+                  "unknown_endpoint_trips": 0,
+                  "links": [
+                    {
+                      "station_id": "ST0408",
+                      "station_name": "오류동 서대전역",
+                      "anchor_name": "서대전네거리",
+                      "latitude": 36.32207,
+                      "longitude": 127.404872,
+                      "morning": 68,
+                      "evening": 65,
+                      "both_days": 20,
+                      "eligible_days": 22,
+                      "morning_origin_total": 216,
+                      "morning_share": 0.3148148148148148
+                    },
+                    {
+                      "station_id": "ST1192",
+                      "station_name": "가장동 래미안 210동 건너편(스타벅스 옆)",
+                      "anchor_name": "용문",
+                      "latitude": 36.335061,
+                      "longitude": 127.389317,
+                      "morning": 47,
+                      "evening": 64,
+                      "both_days": 18,
+                      "eligible_days": 22,
+                      "morning_origin_total": 144,
+                      "morning_share": 0.3263888888888889
+                    },
+                    {
+                      "station_id": "ST1065",
+                      "station_name": "상대동 상대초등학교",
+                      "anchor_name": "유성온천",
+                      "latitude": 36.348217,
+                      "longitude": 127.335799,
+                      "morning": 69,
+                      "evening": 39,
+                      "both_days": 18,
+                      "eligible_days": 22,
+                      "morning_origin_total": 120,
+                      "morning_share": 0.575
+                    }
+                  ],
+                  "baseline": {
+                    "denominator": 40303,
+                    "observed_share": 0.12175272312234821,
+                    "random_mean_share": 0.1196933230776865,
+                    "difference_percentage_points": 0.20594000446617078,
+                    "mean_changed_fraction": 0.2990509391360444,
+                    "warning": "도시·시각·거리 구간과 도착지 주변합을 고정한 탐색 비교. 낮은 교환율·미수렴 가능성에 주의합니다.",
+                    "marginals_and_distance_preserved": true,
+                    "confidence_interval": null
+                  },
+                  "candidates": [
+                    {
+                      "site_id": "grid-987000-1811500",
+                      "rank": 1,
+                      "latitude": 36.30299306746581,
+                      "longitude": 127.35798876311927,
+                      "district": "서구",
+                      "nearby_rentals_1000m": 6519,
+                      "connection_demand": 27,
+                      "connected_home_station_count": 12,
+                      "demand_rank": 2,
+                      "connection_rank": 3
+                    },
+                    {
+                      "site_id": "grid-987500-1816500",
+                      "rank": 2,
+                      "latitude": 36.3480766892513,
+                      "longitude": 127.36347921114421,
+                      "district": "서구",
+                      "nearby_rentals_1000m": 7763,
+                      "connection_demand": 506,
+                      "connected_home_station_count": 16,
+                      "demand_rank": 1,
+                      "connection_rank": 1
+                    },
+                    {
+                      "site_id": "grid-986500-1811000",
+                      "rank": 3,
+                      "latitude": 36.29847859265736,
+                      "longitude": 127.35242820320029,
+                      "district": "서구",
+                      "nearby_rentals_1000m": 5250,
+                      "connection_demand": 32,
+                      "connected_home_station_count": 12,
+                      "demand_rank": 3,
+                      "connection_rank": 2
+                    }
+                  ],
+                  "candidate_scope": "기존 상위3곳 내부 비교; 전체 후보 성능 검증 아님"
+                }
+              ],
+              "route_period_label": "2025년 1월·4~12월 별도 공통10개월",
+              "limitations": [
+                "OD 양끝 직선은 실제 이동경로·개인 왕복·실제 환승이 아닙니다.",
+                "경로는 현재 OSM 모델이며 현장 실측이 아닙니다.",
+                "동일12월 자료의 탐색이며 새 미사용기간 독립 평가는 미실행입니다.",
+                "공식 자전거도로 선형·현장측정·사람 수행시간은 미확보입니다."
+              ],
+              "routes": [
+                {
+                  "city": "daejeon",
+                  "site_id": "grid-987000-1811500",
+                  "rank": 1,
+                  "district": "서구",
+                  "latitude": 36.30299306746581,
+                  "longitude": 127.35798876311927,
+                  "anchor_name": "용문",
+                  "dock_station_id": "ST1075",
+                  "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                  "route_status": "route_unconfirmed",
+                  "before_minutes": null,
+                  "after_minutes": null,
+                  "break_even_pickup_return_seconds": null,
+                  "assumptions": [
+                    {
+                      "pickup_return_seconds": 0,
+                      "gain_minutes": null,
+                      "verdict": "미확인"
+                    },
+                    {
+                      "pickup_return_seconds": 120,
+                      "gain_minutes": null,
+                      "verdict": "미확인"
+                    },
+                    {
+                      "pickup_return_seconds": 300,
+                      "gain_minutes": null,
+                      "verdict": "미확인"
+                    },
+                    {
+                      "pickup_return_seconds": 600,
+                      "gain_minutes": null,
+                      "verdict": "미확인"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "kind": "직접 도보",
+                      "distance_m": 6090.9,
+                      "duration_s": 4871.8,
+                      "retrieved_at": "2026-11-17T11:20:34.854745+00:00"
+                    },
+                    {
+                      "kind": "자전거",
+                      "distance_m": 9090.1,
+                      "duration_s": 1068.1,
+                      "retrieved_at": "2026-11-23T11:36:06.192031+00:00"
+                    },
+                    {
+                      "kind": "반납 후 도보",
+                      "distance_m": 40.0,
+                      "duration_s": 32.0,
+                      "retrieved_at": "2026-11-23T11:36:07.983323+00:00"
+                    }
+                  ],
+                  "bike_same_endpoints_straight_m": 5060.970281035074,
+                  "bike_road_distance_m": 9090.1,
+                  "bike_detour_ratio": 1.7961180357180215,
+                  "field_verified": false,
+                  "official_cycleway_overlap_ratio": null,
+                  "cycleway_status": "공식 선형 미확보",
+                  "requires_detour_audit": false
+                },
+                {
+                  "city": "daejeon",
+                  "site_id": "grid-987500-1816500",
+                  "rank": 2,
+                  "district": "서구",
+                  "latitude": 36.3480766892513,
+                  "longitude": 127.36347921114421,
+                  "anchor_name": "갑천",
+                  "dock_station_id": "ST0711",
+                  "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                  "route_status": "model_connected",
+                  "before_minutes": 22.678333333333335,
+                  "after_minutes": 26.573333333333334,
+                  "break_even_pickup_return_seconds": -113.69999999999999,
+                  "assumptions": [
+                    {
+                      "pickup_return_seconds": 0,
+                      "gain_minutes": -1.8949999999999998,
+                      "verdict": "연계 불리"
+                    },
+                    {
+                      "pickup_return_seconds": 120,
+                      "gain_minutes": -3.895,
+                      "verdict": "연계 불리"
+                    },
+                    {
+                      "pickup_return_seconds": 300,
+                      "gain_minutes": -6.895,
+                      "verdict": "연계 불리"
+                    },
+                    {
+                      "pickup_return_seconds": 600,
+                      "gain_minutes": -11.895000000000001,
+                      "verdict": "연계 불리"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "kind": "직접 도보",
+                      "distance_m": 1693.2,
+                      "duration_s": 1360.7,
+                      "retrieved_at": "2026-11-17T11:20:38.717106+00:00"
+                    },
+                    {
+                      "kind": "자전거",
+                      "distance_m": 2522.1,
+                      "duration_s": 675.9,
+                      "retrieved_at": "2026-11-23T11:36:09.790545+00:00"
+                    },
+                    {
+                      "kind": "반납 후 도보",
+                      "distance_m": 998.5,
+                      "duration_s": 798.5,
+                      "retrieved_at": "2026-11-23T11:36:11.621313+00:00"
+                    }
+                  ],
+                  "bike_same_endpoints_straight_m": 1098.5481408346134,
+                  "bike_road_distance_m": 2522.1,
+                  "bike_detour_ratio": 2.2958484077756065,
+                  "field_verified": false,
+                  "official_cycleway_overlap_ratio": null,
+                  "cycleway_status": "공식 선형 미확보",
+                  "requires_detour_audit": false
+                },
+                {
+                  "city": "daejeon",
+                  "site_id": "grid-986500-1811000",
+                  "rank": 3,
+                  "district": "서구",
+                  "latitude": 36.29847859265736,
+                  "longitude": 127.35242820320029,
+                  "anchor_name": "용문",
+                  "dock_station_id": "ST1075",
+                  "period_label": "2025년 1월·4~12월 별도 공통10개월",
+                  "route_status": "model_connected",
+                  "before_minutes": 93.775,
+                  "after_minutes": 23.498333333333335,
+                  "break_even_pickup_return_seconds": 4336.6,
+                  "assumptions": [
+                    {
+                      "pickup_return_seconds": 0,
+                      "gain_minutes": 72.27666666666667,
+                      "verdict": "연계 유리"
+                    },
+                    {
+                      "pickup_return_seconds": 120,
+                      "gain_minutes": 70.27666666666667,
+                      "verdict": "연계 유리"
+                    },
+                    {
+                      "pickup_return_seconds": 300,
+                      "gain_minutes": 67.27666666666667,
+                      "verdict": "연계 유리"
+                    },
+                    {
+                      "pickup_return_seconds": 600,
+                      "gain_minutes": 62.27666666666667,
+                      "verdict": "연계 유리"
+                    }
+                  ],
+                  "segments": [
+                    {
+                      "kind": "직접 도보",
+                      "distance_m": 7034.1,
+                      "duration_s": 5626.5,
+                      "retrieved_at": "2026-11-23T11:36:13.437493+00:00"
+                    },
+                    {
+                      "kind": "자전거",
+                      "distance_m": 9863.1,
+                      "duration_s": 1257.9,
+                      "retrieved_at": "2026-11-23T11:36:15.390675+00:00"
+                    },
+                    {
+                      "kind": "반납 후 도보",
+                      "distance_m": 40.0,
+                      "duration_s": 32.0,
+                      "retrieved_at": "2026-11-23T11:36:07.983323+00:00"
+                    }
+                  ],
+                  "bike_same_endpoints_straight_m": 5764.523728467561,
+                  "bike_road_distance_m": 9863.1,
+                  "bike_detour_ratio": 1.7109999827552107,
+                  "field_verified": false,
+                  "official_cycleway_overlap_ratio": null,
+                  "cycleway_status": "공식 선형 미확보",
+                  "requires_detour_audit": true
+                }
+              ],
+              "protocol": {
+                "holiday_excluded": [
+                  "2025-12-25"
+                ],
+                "hours": {
+                  "morning": [
+                    7,
+                    10
+                  ],
+                  "evening": [
+                    17,
+                    20
+                  ]
+                },
+                "far_m": 500,
+                "near_m": 300,
+                "random_repeats": 20,
+                "sweeps": 12,
+                "match_precision": "float64 before rounding",
+                "score_update": false,
+                "new_holdout_run": false,
+                "field_measurement_run": false,
+                "paid_solar_run": false
+              },
+              "version": "2998f03763194010bb71b844b90023bcdad88c5bc18e186cb40c5963c18a43ab",
+              "masking": {
+                "available": true,
+                "protocol": {
+                  "period": [
+                    "2025-12-01",
+                    "2025-12-31"
+                  ],
+                  "pool": "same500m legacy lattice, registered p25 remaining-station clearance; retained-demand/facility support",
+                  "methods": [
+                    "equal",
+                    "demand",
+                    "connection"
+                  ],
+                  "top_k": [
+                    10,
+                    20
+                  ],
+                  "matching_m": 300,
+                  "seed": "existing stratified100 per city",
+                  "exploration": true,
+                  "independent_holdout": false,
+                  "operational_update": false,
+                  "leakage_rule": "Remove hidden station OD at both ends; also remove every near-anchor connection involving it before scoring",
+                  "coordinate_rule": "candidate geometry uses existing fixed master; connection classes use audited attachment snapshot, a distinct declared reference",
+                  "tie": "ascending fixed candidate ID; zero features reported not discarded",
+                  "registered_before_run": true
+                },
+                "version": "d7db1ccdc358042512cbb27a61faa50cc57f9273120c8a72b3f72e3d2dc0be78",
+                "cities": [
+                  {
+                    "city": "daejeon",
+                    "metrics": {
+                      "equal": {
+                        "n": 100,
+                        "generated": 73,
+                        "hits10": 1,
+                        "hits20": 4,
+                        "mean_unique_linked_homes_top10": 116.02,
+                        "random_expected10": 0.8876303607178017
+                      },
+                      "demand": {
+                        "n": 100,
+                        "generated": 73,
+                        "hits10": 3,
+                        "hits20": 6,
+                        "mean_unique_linked_homes_top10": 120.7,
+                        "random_expected10": 0.8876303607178017
+                      },
+                      "connection": {
+                        "n": 100,
+                        "generated": 73,
+                        "hits10": 3,
+                        "hits20": 4,
+                        "mean_unique_linked_homes_top10": 162.12,
+                        "random_expected10": 0.8876303607178017
+                      }
+                    }
+                  }
+                ]
+              },
+              "available": true,
+              "score_update": false
+            },
+            "initiator": "solar",
+            "execution_seconds": 0.112
+          }
+        ],
+        "request_id": "5eae7114ec4044539a19d4bbd69ee5de",
+        "provider_calls": [
+          {
+            "stage": "tool_selection",
+            "state": "completed",
+            "usage": {
+              "prompt_tokens": 5277,
+              "completion_tokens": 174,
+              "total_tokens": 5451
+            },
+            "http_status": 200,
+            "response_id": "78c91c13-33c2-4cc1-bb1e-178538a0cac1",
+            "model": "solar-mini-4-5-261203",
+            "finish_reason": "tool_calls"
+          },
+          {
+            "stage": "final_answer",
+            "state": "completed",
+            "usage": {
+              "prompt_tokens": 5370,
+              "completion_tokens": 339,
+              "total_tokens": 5709
+            },
+            "http_status": 200,
+            "response_id": "abdd7681-cf51-433b-be2c-99cf82b1f1a2",
+            "model": "solar-mini-4-5-261203",
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 10647,
+          "completion_tokens": 513,
+          "total_tokens": 11160
+        },
+        "usage_complete": true,
+        "billing_status": "provider_usage_reported",
+        "model": "solar-mini-4-5-261203",
+        "llm_status": "completed"
+      },
+      "semantic_review": "Literal checks and tool selection only; review prose/limits manually. No human timings collected."
+    },
+    {
+      "id": 7,
+      "executed": true,
+      "seconds": 1.5479189599864185,
+      "status": "completed",
+      "tools": [
+        "get_transit_linkage"
+      ],
+      "expected_tool_selected": true,
+      "literal_fact_checks": {
+        "확정": false
+      },
+      "usage": {
+        "prompt_tokens": 9249,
+        "completion_tokens": 249,
+        "total_tokens": 9498
+      },
+      "answer": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n함께 확인한 내용\n• 지하철역 앵커 연계 이동 최다 시각: 8시\n• 최다 시각 지하철역 앵커 연계 이동: 122,390건\n• 최다 시각 지하철역 앵커 연계 비중: 약 64.517%\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다.",
+      "response": {
+        "answer": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n함께 확인한 내용\n• 지하철역 앵커 연계 이동 최다 시각: 8시\n• 최다 시각 지하철역 앵커 연계 이동: 122,390건\n• 최다 시각 지하철역 앵커 연계 비중: 약 64.517%\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다.",
+        "solar_answer": "2025년 12월 서울에서 지하철역 기준 300m 이내 근접 이동 비중은 31.70%(2,757건 기준)이고, 500m 밖 활성 이동은 1,272건입니다. 근접 이동 연동 건수는 1,954,344건, 전체 이동 중 연동 비중은 62.34%입니다. 시간대별로는 8시에 122,390건, 비중 64.52%로 가장 많습니다. 다만 이 비율은 한쪽 끝이 역 300m 이내인 이동 비중일 뿐 실제 환승 여부나 실제 환승자 수를 뜻하지 않습니다. 정류장과 대여소는 직선거리 기준이고 보행·환승 실제 여부는 검증되지 않았습니다. 따라서 실제 환승자 수는 확인할 수 없으며, 이 값들을 실제 환승 성과로 해석하면 안 됩니다.",
+        "answer_basis": "tool_summary",
+        "report": {
+          "question_summary": "2025년12월 근접 이동 비율로 실제 환승자 수를 알려줘.",
+          "key_findings": [
+            {
+              "label": "지하철역 앵커 연계 이동 최다 시각",
+              "value": 8,
+              "unit": "시",
+              "region_id": "seoul"
+            },
+            {
+              "label": "최다 시각 지하철역 앵커 연계 이동",
+              "value": 122390,
+              "unit": "건",
+              "region_id": "seoul"
+            },
+            {
+              "label": "최다 시각 지하철역 앵커 연계 비중",
+              "value": 64.51663916754083,
+              "unit": "%",
+              "region_id": "seoul"
+            }
+          ],
+          "evidence": [
+            {
+              "tool": "get_transit_linkage",
+              "arguments": {
+                "date_range": {
+                  "date_start": "2025-12-01",
+                  "date_end": "2025-12-31"
+                },
+                "region_id": "seoul"
+              },
+              "result": {
+                "available": true,
+                "city": "seoul",
+                "period_start": "2025-12-01",
+                "period_end": "2025-12-31",
+                "goal_metrics": {
+                  "anchor_label": "지하철역",
+                  "anchor_300m_ratio": 0.31701124410591225,
+                  "anchor_300m_denominator_count": 2757,
+                  "anchor_distance_missing_or_invalid_count": 0,
+                  "first_last_mile_count": 469,
+                  "reference_all_stops_outside500": 6,
+                  "located_station_count": 2757,
+                  "subway_station_count": 2757,
+                  "subway_300m_ratio": 0.31701124410591225,
+                  "outside_500m_active_count": 1272,
+                  "linked_trip_share": 0.6234158367206593,
+                  "linked_trip_total": 1954344
+                },
+                "hourly_station_linkage": [
+                  {
+                    "hour": 0,
+                    "total_count": 39339,
+                    "linked_count": 24912,
+                    "unknown_endpoint_count": 400,
+                    "linkage_share": 0.6332646991535118
+                  },
+                  {
+                    "hour": 1,
+                    "total_count": 30859,
+                    "linked_count": 19499,
+                    "unknown_endpoint_count": 258,
+                    "linkage_share": 0.6318740075828769
+                  },
+                  {
+                    "hour": 2,
+                    "total_count": 21925,
+                    "linked_count": 13792,
+                    "unknown_endpoint_count": 179,
+                    "linkage_share": 0.6290535917901938
+                  },
+                  {
+                    "hour": 3,
+                    "total_count": 16264,
+                    "linked_count": 10423,
+                    "unknown_endpoint_count": 134,
+                    "linkage_share": 0.64086325627152
+                  },
+                  {
+                    "hour": 4,
+                    "total_count": 13097,
+                    "linked_count": 7753,
+                    "unknown_endpoint_count": 113,
+                    "linkage_share": 0.591967626173933
+                  },
+                  {
+                    "hour": 5,
+                    "total_count": 24961,
+                    "linked_count": 15798,
+                    "unknown_endpoint_count": 285,
+                    "linkage_share": 0.6329073354432916
+                  },
+                  {
+                    "hour": 6,
+                    "total_count": 49703,
+                    "linked_count": 32934,
+                    "unknown_endpoint_count": 593,
+                    "linkage_share": 0.6626159386757339
+                  },
+                  {
+                    "hour": 7,
+                    "total_count": 116169,
+                    "linked_count": 72333,
+                    "unknown_endpoint_count": 1445,
+                    "linkage_share": 0.6226532035224543
+                  },
+                  {
+                    "hour": 8,
+                    "total_count": 189703,
+                    "linked_count": 122390,
+                    "unknown_endpoint_count": 2229,
+                    "linkage_share": 0.6451663916754083
+                  },
+                  {
+                    "hour": 9,
+                    "total_count": 100202,
+                    "linked_count": 63412,
+                    "unknown_endpoint_count": 1139,
+                    "linkage_share": 0.6328416598471088
+                  },
+                  {
+                    "hour": 10,
+                    "total_count": 73417,
+                    "linked_count": 44640,
+                    "unknown_endpoint_count": 903,
+                    "linkage_share": 0.6080335617091409
+                  },
+                  {
+                    "hour": 11,
+                    "total_count": 82304,
+                    "linked_count": 49471,
+                    "unknown_endpoint_count": 824,
+                    "linkage_share": 0.6010764968895801
+                  },
+                  {
+                    "hour": 12,
+                    "total_count": 86458,
+                    "linked_count": 51969,
+                    "unknown_endpoint_count": 924,
+                    "linkage_share": 0.6010895463693354
+                  },
+                  {
+                    "hour": 13,
+                    "total_count": 90341,
+                    "linked_count": 55174,
+                    "unknown_endpoint_count": 973,
+                    "linkage_share": 0.6107304546108633
+                  },
+                  {
+                    "hour": 14,
+                    "total_count": 92573,
+                    "linked_count": 56559,
+                    "unknown_endpoint_count": 1059,
+                    "linkage_share": 0.6109664805072753
+                  },
+                  {
+                    "hour": 15,
+                    "total_count": 100193,
+                    "linked_count": 60840,
+                    "unknown_endpoint_count": 1081,
+                    "linkage_share": 0.6072280498637629
+                  },
+                  {
+                    "hour": 16,
+                    "total_count": 118259,
+                    "linked_count": 71917,
+                    "unknown_endpoint_count": 1272,
+                    "linkage_share": 0.6081313050169543
+                  },
+                  {
+                    "hour": 17,
+                    "total_count": 154003,
+                    "linked_count": 97343,
+                    "unknown_endpoint_count": 1500,
+                    "linkage_share": 0.6320850892515081
+                  },
+                  {
+                    "hour": 18,
+                    "total_count": 173550,
+                    "linked_count": 111633,
+                    "unknown_endpoint_count": 1719,
+                    "linkage_share": 0.6432324978392394
+                  },
+                  {
+                    "hour": 19,
+                    "total_count": 107783,
+                    "linked_count": 67718,
+                    "unknown_endpoint_count": 1268,
+                    "linkage_share": 0.6282808977296976
+                  },
+                  {
+                    "hour": 20,
+                    "total_count": 84984,
+                    "linked_count": 52150,
+                    "unknown_endpoint_count": 975,
+                    "linkage_share": 0.6136449213969688
+                  },
+                  {
+                    "hour": 21,
+                    "total_count": 77951,
+                    "linked_count": 47565,
+                    "unknown_endpoint_count": 793,
+                    "linkage_share": 0.610191017434029
+                  },
+                  {
+                    "hour": 22,
+                    "total_count": 65503,
+                    "linked_count": 40125,
+                    "unknown_endpoint_count": 733,
+                    "linkage_share": 0.6125673633268706
+                  },
+                  {
+                    "hour": 23,
+                    "total_count": 44803,
+                    "linked_count": 28019,
+                    "unknown_endpoint_count": 473,
+                    "linkage_share": 0.6253822288686025
+                  }
+                ],
+                "sources": [
+                  {
+                    "dataset_name": "국토교통부 전국 버스정류장 위치정보",
+                    "source_url": "https://www.data.go.kr/data/15067528/fileData.do",
+                    "downloaded_at": "2026-11-16",
+                    "reference_date": "2026-11-09",
+                    "sha256": "ed0d652469aa0983241a2fff73237b1aa4893955bbfe09511b8f1399d1d8f5ba",
+                    "raw_rows": 227102
+                  },
+                  {
+                    "dataset_name": "전국 도시철도 역사정보 전체기관",
+                    "source_url": "https://data.kric.go.kr/rips/M_01_01/detail.do?id=32",
+                    "downloaded_at": "2026-11-16",
+                    "reference_date": "file 20260630; per-row dates vary",
+                    "sha256": "cdf1d84a7e5c898b2aacd622783ba8ba9af35c40bee0561dc97d55ce8e063f94",
+                    "raw_rows": 1099
+                  },
+                  {
+                    "dataset_name": "세종특별자치시 BRT노선별 정류장 현황",
+                    "source_url": "https://www.data.go.kr/data/15118026/fileData.do",
+                    "reference_date": "2025-07-17",
+                    "downloaded_at": "2026-11-17T07:57:16.444633+00:00",
+                    "raw_rows": 343,
+                    "unique_id_coordinate_rows": 152,
+                    "sha256": "8c234e496b494bd3b6a94c4d2d8d9cf7d22e584ad9d212df5c163f60413ecfaf",
+                    "verification_status": "VERIFIED"
+                  }
+                ],
+                "limitations": [
+                  "정류장과 대여소의 직선거리이며 실제 보행·환승 여부가 아닙니다.",
+                  "정류장 수는 도시명/주소 분류 기준입니다. 경계 박스 밖 BIS 정류장은 별도 경고 후 보존했습니다.",
+                  "원본별·행별 기준일이 관측 기간과 다를 수 있으며 누락 노선의 가능성이 있습니다.",
+                  "역 연계 비율은 한쪽 이상이 역300m 내인 이동 비중이며 실제 환승률이 아닙니다. 미확보 값은 null입니다.",
+                  "앵커: 서울·대전은 확보된 지하철 위치, 세종은 공식 BRT 노선 정류장. 별도 버스 환승센터 전수 자료 미확보.",
+                  "세종 이력2025-12·BRT목록2025-07·대여소 좌표2026-05의 시점 차이. 실제 환승 여부는 입증하지 않습니다."
+                ],
+                "message": ""
+              },
+              "initiator": "solar",
+              "execution_seconds": 0.057
+            }
+          ],
+          "algorithms": [
+            "verified OD endpoint within city-specific anchor 300m; precomputed lookup"
+          ],
+          "station_roles": [],
+          "recommendations": [],
+          "limitations": [
+            "정류장과 대여소의 직선거리이며 실제 보행·환승 여부가 아닙니다.",
+            "정류장 수는 도시명/주소 분류 기준입니다. 경계 박스 밖 BIS 정류장은 별도 경고 후 보존했습니다.",
+            "원본별·행별 기준일이 관측 기간과 다를 수 있으며 누락 노선의 가능성이 있습니다.",
+            "역 연계 비율은 한쪽 이상이 역300m 내인 이동 비중이며 실제 환승률이 아닙니다. 미확보 값은 null입니다.",
+            "앵커: 서울·대전은 확보된 지하철 위치, 세종은 공식 BRT 노선 정류장. 별도 버스 환승센터 전수 자료 미확보.",
+            "세종 이력2025-12·BRT목록2025-07·대여소 좌표2026-05의 시점 차이. 실제 환승 여부는 입증하지 않습니다.",
+            "앵커(지하철역/BRT)와의 직선거리·버퍼 시나리오일 뿐 실제 보행·환승·운영 개선 효과가 아닙니다.",
+            "Solar 원문은 수치·대여소·일별 극값 또는 종료 상태 검증을 통과하지 못해 보류했습니다. 기본 본문은 실제 도구 값 요약입니다."
+          ],
+          "sources": [
+            {
+              "dataset_name": "국토교통부 전국 버스정류장 위치정보",
+              "source_url": "https://www.data.go.kr/data/15067528/fileData.do",
+              "verification_status": null
+            },
+            {
+              "dataset_name": "전국 도시철도 역사정보 전체기관",
+              "source_url": "https://data.kric.go.kr/rips/M_01_01/detail.do?id=32",
+              "verification_status": null
+            },
+            {
+              "dataset_name": "세종특별자치시 BRT노선별 정류장 현황",
+              "source_url": "https://www.data.go.kr/data/15118026/fileData.do",
+              "verification_status": "VERIFIED"
+            }
+          ],
+          "periods": [
+            "2025-12-01",
+            "2025-12-31"
+          ],
+          "charts": [],
+          "station_comparison": [],
+          "interpretation": "확인된 분석 자료를 바탕으로 쉽게 정리했습니다. AI 설명 중 확인되지 않은 내용은 제외했습니다.\n\n분석 기간: 2025년 12월 1일 ~ 2025년 12월 31일\n\n함께 확인한 내용\n• 지하철역 앵커 연계 이동 최다 시각: 8시\n• 최다 시각 지하철역 앵커 연계 이동: 122,390건\n• 최다 시각 지하철역 앵커 연계 비중: 약 64.517%\n\n해석할 때 주의할 점\n이용 건수가 많다는 이유만으로 자전거 운영이 더 좋다고 판단할 수는 없습니다. 자전거가 실제로 부족했는지, 대여소를 늘리면 얼마나 좋아지는지는 재고 기록과 설치 전후 자료를 더 확인해야 합니다."
+        },
+        "grounding_validation": {
+          "checked_numeric_tokens": 13,
+          "matched_numeric_tokens": 12,
+          "unmatched_numeric_tokens": [
+            "500"
+          ],
+          "passed": false,
+          "method": "ISO 날짜·대여소 ID를 수치와 분리하고 실제 관측일 배열의 고유 일수를 포함. 문장 의미 전체 보증 아님."
+        },
+        "station_validation": {
+          "passed": true,
+          "unmatched_station_ids": []
+        },
+        "semantic_validation": {
+          "passed": true,
+          "checked_claims": 0,
+          "unsupported_claims": [],
+          "method": "일별 최대·최소 비교의 날짜/건수를 실제 극값과 대조. 해석할 수 없는 비교는 보류."
+        },
+        "anchor_population_validation": {
+          "passed": true,
+          "reason": null
+        },
+        "decision_validation": {
+          "passed": true,
+          "unsupported_claims": [],
+          "method": "격자 ID·후보별 도로 거리·세종 인구 제외 조건만 검사. 전체 자유 서술 검증 아님."
+        },
+        "completion_validation": {
+          "passed": true,
+          "unsupported_claims": [],
+          "checked_candidate_claims": 0,
+          "coverage": "후보ID·관측대여 연결·면적단위·미확인경로·실제환승/설치효과 단정 검사. 그 밖의 자유 서술 전체는 미검증."
+        },
+        "analysis_context": {
+          "region_ids": [
+            "seoul"
+          ],
+          "date_start": "2025-12-01",
+          "date_end": "2025-12-31",
+          "selected_station": null,
+          "selected_candidates": []
+        },
+        "model_finish_reason": "stop",
+        "fallback_reason": null,
+        "evidence": [
+          {
+            "tool": "get_transit_linkage",
+            "arguments": {
+              "date_range": {
+                "date_start": "2025-12-01",
+                "date_end": "2025-12-31"
+              },
+              "region_id": "seoul"
+            },
+            "result": {
+              "available": true,
+              "city": "seoul",
+              "period_start": "2025-12-01",
+              "period_end": "2025-12-31",
+              "goal_metrics": {
+                "anchor_label": "지하철역",
+                "anchor_300m_ratio": 0.31701124410591225,
+                "anchor_300m_denominator_count": 2757,
+                "anchor_distance_missing_or_invalid_count": 0,
+                "first_last_mile_count": 469,
+                "reference_all_stops_outside500": 6,
+                "located_station_count": 2757,
+                "subway_station_count": 2757,
+                "subway_300m_ratio": 0.31701124410591225,
+                "outside_500m_active_count": 1272,
+                "linked_trip_share": 0.6234158367206593,
+                "linked_trip_total": 1954344
+              },
+              "hourly_station_linkage": [
+                {
+                  "hour": 0,
+                  "total_count": 39339,
+                  "linked_count": 24912,
+                  "unknown_endpoint_count": 400,
+                  "linkage_share": 0.6332646991535118
+                },
+                {
+                  "hour": 1,
+                  "total_count": 30859,
+                  "linked_count": 19499,
+                  "unknown_endpoint_count": 258,
+                  "linkage_share": 0.6318740075828769
+                },
+                {
+                  "hour": 2,
+                  "total_count": 21925,
+                  "linked_count": 13792,
+                  "unknown_endpoint_count": 179,
+                  "linkage_share": 0.6290535917901938
+                },
+                {
+                  "hour": 3,
+                  "total_count": 16264,
+                  "linked_count": 10423,
+                  "unknown_endpoint_count": 134,
+                  "linkage_share": 0.64086325627152
+                },
+                {
+                  "hour": 4,
+                  "total_count": 13097,
+                  "linked_count": 7753,
+                  "unknown_endpoint_count": 113,
+                  "linkage_share": 0.591967626173933
+                },
+                {
+                  "hour": 5,
+                  "total_count": 24961,
+                  "linked_count": 15798,
+                  "unknown_endpoint_count": 285,
+                  "linkage_share": 0.6329073354432916
+                },
+                {
+                  "hour": 6,
+                  "total_count": 49703,
+                  "linked_count": 32934,
+                  "unknown_endpoint_count": 593,
+                  "linkage_share": 0.6626159386757339
+                },
+                {
+                  "hour": 7,
+                  "total_count": 116169,
+                  "linked_count": 72333,
+                  "unknown_endpoint_count": 1445,
+                  "linkage_share": 0.6226532035224543
+                },
+                {
+                  "hour": 8,
+                  "total_count": 189703,
+                  "linked_count": 122390,
+                  "unknown_endpoint_count": 2229,
+                  "linkage_share": 0.6451663916754083
+                },
+                {
+                  "hour": 9,
+                  "total_count": 100202,
+                  "linked_count": 63412,
+                  "unknown_endpoint_count": 1139,
+                  "linkage_share": 0.6328416598471088
+                },
+                {
+                  "hour": 10,
+                  "total_count": 73417,
+                  "linked_count": 44640,
+                  "unknown_endpoint_count": 903,
+                  "linkage_share": 0.6080335617091409
+                },
+                {
+                  "hour": 11,
+                  "total_count": 82304,
+                  "linked_count": 49471,
+                  "unknown_endpoint_count": 824,
+                  "linkage_share": 0.6010764968895801
+                },
+                {
+                  "hour": 12,
+                  "total_count": 86458,
+                  "linked_count": 51969,
+                  "unknown_endpoint_count": 924,
+                  "linkage_share": 0.6010895463693354
+                },
+                {
+                  "hour": 13,
+                  "total_count": 90341,
+                  "linked_count": 55174,
+                  "unknown_endpoint_count": 973,
+                  "linkage_share": 0.6107304546108633
+                },
+                {
+                  "hour": 14,
+                  "total_count": 92573,
+                  "linked_count": 56559,
+                  "unknown_endpoint_count": 1059,
+                  "linkage_share": 0.6109664805072753
+                },
+                {
+                  "hour": 15,
+                  "total_count": 100193,
+                  "linked_count": 60840,
+                  "unknown_endpoint_count": 1081,
+                  "linkage_share": 0.6072280498637629
+                },
+                {
+                  "hour": 16,
+                  "total_count": 118259,
+                  "linked_count": 71917,
+                  "unknown_endpoint_count": 1272,
+                  "linkage_share": 0.6081313050169543
+                },
+                {
+                  "hour": 17,
+                  "total_count": 154003,
+                  "linked_count": 97343,
+                  "unknown_endpoint_count": 1500,
+                  "linkage_share": 0.6320850892515081
+                },
+                {
+                  "hour": 18,
+                  "total_count": 173550,
+                  "linked_count": 111633,
+                  "unknown_endpoint_count": 1719,
+                  "linkage_share": 0.6432324978392394
+                },
+                {
+                  "hour": 19,
+                  "total_count": 107783,
+                  "linked_count": 67718,
+                  "unknown_endpoint_count": 1268,
+                  "linkage_share": 0.6282808977296976
+                },
+                {
+                  "hour": 20,
+                  "total_count": 84984,
+                  "linked_count": 52150,
+                  "unknown_endpoint_count": 975,
+                  "linkage_share": 0.6136449213969688
+                },
+                {
+                  "hour": 21,
+                  "total_count": 77951,
+                  "linked_count": 47565,
+                  "unknown_endpoint_count": 793,
+                  "linkage_share": 0.610191017434029
+                },
+                {
+                  "hour": 22,
+                  "total_count": 65503,
+                  "linked_count": 40125,
+                  "unknown_endpoint_count": 733,
+                  "linkage_share": 0.6125673633268706
+                },
+                {
+                  "hour": 23,
+                  "total_count": 44803,
+                  "linked_count": 28019,
+                  "unknown_endpoint_count": 473,
+                  "linkage_share": 0.6253822288686025
+                }
+              ],
+              "sources": [
+                {
+                  "dataset_name": "국토교통부 전국 버스정류장 위치정보",
+                  "source_url": "https://www.data.go.kr/data/15067528/fileData.do",
+                  "downloaded_at": "2026-11-16",
+                  "reference_date": "2026-11-09",
+                  "sha256": "ed0d652469aa0983241a2fff73237b1aa4893955bbfe09511b8f1399d1d8f5ba",
+                  "raw_rows": 227102
+                },
+                {
+                  "dataset_name": "전국 도시철도 역사정보 전체기관",
+                  "source_url": "https://data.kric.go.kr/rips/M_01_01/detail.do?id=32",
+                  "downloaded_at": "2026-11-16",
+                  "reference_date": "file 20260630; per-row dates vary",
+                  "sha256": "cdf1d84a7e5c898b2aacd622783ba8ba9af35c40bee0561dc97d55ce8e063f94",
+                  "raw_rows": 1099
+                },
+                {
+                  "dataset_name": "세종특별자치시 BRT노선별 정류장 현황",
+                  "source_url": "https://www.data.go.kr/data/15118026/fileData.do",
+                  "reference_date": "2025-07-17",
+                  "downloaded_at": "2026-11-17T07:57:16.444633+00:00",
+                  "raw_rows": 343,
+                  "unique_id_coordinate_rows": 152,
+                  "sha256": "8c234e496b494bd3b6a94c4d2d8d9cf7d22e584ad9d212df5c163f60413ecfaf",
+                  "verification_status": "VERIFIED"
+                }
+              ],
+              "limitations": [
+                "정류장과 대여소의 직선거리이며 실제 보행·환승 여부가 아닙니다.",
+                "정류장 수는 도시명/주소 분류 기준입니다. 경계 박스 밖 BIS 정류장은 별도 경고 후 보존했습니다.",
+                "원본별·행별 기준일이 관측 기간과 다를 수 있으며 누락 노선의 가능성이 있습니다.",
+                "역 연계 비율은 한쪽 이상이 역300m 내인 이동 비중이며 실제 환승률이 아닙니다. 미확보 값은 null입니다.",
+                "앵커: 서울·대전은 확보된 지하철 위치, 세종은 공식 BRT 노선 정류장. 별도 버스 환승센터 전수 자료 미확보.",
+                "세종 이력2025-12·BRT목록2025-07·대여소 좌표2026-05의 시점 차이. 실제 환승 여부는 입증하지 않습니다."
+              ],
+              "message": ""
+            },
+            "initiator": "solar",
+            "execution_seconds": 0.057
+          }
+        ],
+        "request_id": "f0d97aa09b804e87965a414798be5748",
+        "provider_calls": [
+          {
+            "stage": "tool_selection",
+            "state": "completed",
+            "usage": {
+              "prompt_tokens": 5265,
+              "completion_tokens": 72,
+              "total_tokens": 5337
+            },
+            "http_status": 200,
+            "response_id": "bd6611cb-cc10-4518-a95d-9b202c3dfb0e",
+            "model": "solar-mini-4-5-261203",
+            "finish_reason": "tool_calls"
+          },
+          {
+            "stage": "final_answer",
+            "state": "completed",
+            "usage": {
+              "prompt_tokens": 3984,
+              "completion_tokens": 177,
+              "total_tokens": 4161
+            },
+            "http_status": 200,
+            "response_id": "4f351d05-365e-476b-99de-9f6a8e1c74ac",
+            "model": "solar-mini-4-5-261203",
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 9249,
+          "completion_tokens": 249,
+          "total_tokens": 9498
+        },
+        "usage_complete": true,
+        "billing_status": "provider_usage_reported",
+        "model": "solar-mini-4-5-261203",
+        "llm_status": "completed"
+      },
+      "semantic_review": "Literal checks and tool selection only; review prose/limits manually. No human timings collected."
+    },
+    {
+      "id": 8,
+      "executed": true,
+      "seconds": 0.0009560990147292614,
+      "status": "not_called",
+      "tools": [],
+      "expected_tool_selected": false,
+      "literal_fact_checks": {
+        "315": false,
+        "831": false,
+        "37.9": false
+      },
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "answer": "어떤 분석이 필요한지 조금 더 구체적으로 입력해 주세요. 예: 대여·반납 불균형, 중요한 연결 대여소, 개선 후보의 선정 이유.",
+      "response": {
+        "answer": "어떤 분석이 필요한지 조금 더 구체적으로 입력해 주세요. 예: 대여·반납 불균형, 중요한 연결 대여소, 개선 후보의 선정 이유.",
+        "answer_basis": "scope_guidance",
+        "question_status": "needs_clarification",
+        "suggested_questions": [
+          "현재 도시의 대여·반납 불균형을 알려줘.",
+          "이용량은 적지만 연결상 중요한 대여소를 알려줘.",
+          "개선 후보의 선정 이유와 한계를 설명해줘."
+        ],
+        "evidence": [],
+        "report": {
+          "question_summary": "2025년12월 서울 양천아파트 입구와 양천구청의 반복 연결구간을 확인하고 오전 전체 출발과 역방향 건수·비율을 알려줘.",
+          "key_findings": [],
+          "evidence": [],
+          "algorithms": [],
+          "station_roles": [],
+          "recommendations": [],
+          "limitations": [
+            "분석 도구 결과가 없어 사실 기반 보고서를 만들 수 없습니다."
+          ],
+          "sources": [],
+          "periods": [],
+          "charts": [],
+          "station_comparison": [],
+          "interpretation": ""
+        },
+        "analysis_context": {
+          "region_ids": [
+            "seoul"
+          ],
+          "date_start": "2025-12-01",
+          "date_end": "2025-12-31",
+          "selected_station": null,
+          "selected_candidates": []
+        },
+        "model": null,
+        "llm_status": "not_called",
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "calls": []
+      },
+      "semantic_review": "Literal checks and tool selection only; review prose/limits manually. No human timings collected."
+    }
+  ],
+  "total_tokens": 20658,
+  "human_evaluation_completed": false,
+  "unexecuted_ids": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ]
+}

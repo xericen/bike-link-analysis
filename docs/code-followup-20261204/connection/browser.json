@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "app": "react",
+      "city": "seoul",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "react",
+      "city": "daejeon",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "react",
+      "city": "sejong",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "prepared",
+      "city": "seoul",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "prepared",
+      "city": "daejeon",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "prepared",
+      "city": "sejong",
+      "route_rows": 3,
+      "mask_rows": 3,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    },
+    {
+      "app": "prepared",
+      "city": "all",
+      "route_rows": 9,
+      "mask_rows": 9,
+      "mobile_overflow": false,
+      "period": "explicit separate2025-12; routes separate10months"
+    }
+  ]
+}

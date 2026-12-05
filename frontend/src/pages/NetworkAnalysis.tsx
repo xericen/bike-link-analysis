@@ -25,15 +25,15 @@ export function NetworkAnalysis({regionId,filter}:{regionId:string;filter:DateFi
     if(!selected)return
     let active=true;setStation(undefined);setValidation(undefined)
     api.station(regionId,selected,filter.start,filter.end,false).then(x=>{if(active)setStation(x.station)}).catch(()=>{if(active)setStation(undefined)})
-    api.hiddenHubValidation(regionId,selected,filter.end).then(x=>{if(active)setValidation(x)}).catch(()=>{if(active)setValidation(undefined)})
+    api.hiddenHubValidation(regionId,selected,filter.end,filter.start).then(x=>{if(active)setValidation(x)}).catch(()=>{if(active)setValidation(undefined)})
     return()=>{active=false}
   },[regionId,selected,filter.start,filter.end])
   const changedStationId=roles?.types.role_changed[0]?.station_id
   useEffect(()=>{
     let active=true;setChangeHistory(undefined)
-    if(changedStationId)api.roleHistory(regionId,changedStationId,filter.end).then(x=>{if(active)setChangeHistory(x)}).catch(()=>{})
+    if(changedStationId)api.roleHistory(regionId,changedStationId,filter.end,filter.start).then(x=>{if(active)setChangeHistory(x)}).catch(()=>{})
     return()=>{active=false}
-  },[regionId,changedStationId,filter.end])
+  },[regionId,changedStationId,filter.start,filter.end])
   const ranks=useMemo(()=>[...(centrality?.rankings||[])].sort((a,b)=>b[metric]-a[metric]),[centrality,metric])
   const byId=useMemo(()=>Object.fromEntries([...(centrality?.rankings||[]),...(hidden?.candidates||[])].map(x=>[x.station_id,x])) as Record<string,Centrality>,[centrality,hidden])
   const focusHub=hidden?.candidates.find(x=>x.station_id===selected)
