@@ -1,15 +1,16 @@
+import {CandidateOverlap} from './CandidateOverlap'
 import {useEffect,useState} from 'react'
 import {MapContainer,TileLayer,Polyline,CircleMarker,Tooltip} from 'react-leaflet'
 const names:Record<string,string>={seoul:'서울',daejeon:'대전',sejong:'세종'}
 const n=(v:any,d=0)=>v==null?'미확인':Number(v).toLocaleString('ko-KR',{maximumFractionDigits:d})
-export function ConnectionReview({city,compact=false}:{city:string;compact?:boolean}){
+export function ConnectionReview({city,compact=false,showOverlap=false}:{city:string;compact?:boolean;showOverlap?:boolean}){
  const [data,setData]=useState<any>(),[error,setError]=useState('')
  useEffect(()=>{const c=new AbortController();setData(undefined);setError('')
  fetch(import.meta.env.BASE_URL.replace(/\/$/,'')+'/api/connection-review?'+new URLSearchParams({city}),{signal:c.signal,cache:'no-store'}).then(async r=>{if(!r.ok)throw Error('연결 구간 조회 실패');return r.json()}).then(v=>{if(!c.signal.aborted)setData(v)}).catch(e=>{if(!c.signal.aborted)setError(e.message)});return()=>c.abort()},[city])
  if(error)return <p role="alert">{error}</p>
  if(!data)return <p role="status">실제 연결 구간 자료를 불러오는 중…</p>
  if(!data.available)return <p>{data.message}</p>
- return <section className="panel connection-review"><h3>실제로 동네와 역을 잇는 이동</h3>
+ return <>{showOverlap&&<CandidateOverlap key={city} data={data.candidate_overlap}/>}<section className="panel connection-review"><h3>실제로 동네와 역을 잇는 이동</h3>
  <p>별도 공통월 검증: 2025년12월 · 주말·12월25일 제외22일 · 오전7~10시 / 오후17~20시 출발 기준</p>
  <p>거점500m 밖 동네와300m 안 대여소를 오간 기록입니다. 개인의 왕복·실제 환승을 확인한 것은 아닙니다. 현재 선택기간의 합계를 대체하지 않습니다.</p>
  {data.cities.map((c:any)=>{const r=c.links?.[0];if(!r)return <article key={c.city}><h4>{names[c.city]}</h4><p>조건에 맞는 동네↔거점 연결 구간이 없습니다.</p></article>;return <article key={c.city}><h4>{names[c.city]} · {r.station_name} ↔ {r.anchor_name}</h4>
@@ -26,5 +27,5 @@ export function ConnectionReview({city,compact=false}:{city:string;compact?:bool
  <div className="table-wrap"><table className="connection-routes"><thead><tr><th>도시·후보</th><th>거점</th><th>직접 걷기→연계</th><th>대여반납 한계시간</th><th>5분 가정</th><th>같은 양끝 우회계수</th></tr></thead><tbody>{data.routes.map((r:any)=><tr key={r.city+r.site_id}><td>{names[r.city]} {r.rank}위 · {r.requires_detour_audit?'보행우회 재확인':''}</td><td>{r.anchor_name}</td><td>{n(r.before_minutes,1)}→{n(r.after_minutes,1)}분</td><td>{r.break_even_pickup_return_seconds==null?'미확인':r.break_even_pickup_return_seconds<=0?'0초여도 불리':n(r.break_even_pickup_return_seconds/60,2)+'분'}</td><td>{r.assumptions.find((a:any)=>a.pickup_return_seconds===300).verdict}</td><td>{n(r.bike_detour_ratio,2)}</td></tr>)}</tbody></table></div>
  {data.route_expansion?.available&&<><h4>현재 도로망으로 추가 확인한 거리</h4><p>12월 선정 후보 중 도시별 신규1·기존1곳만 추가 조회했습니다. 후보→최근접 거점의 동일 양끝 비교이며 반납소 경유 전체여정과 다릅니다.</p><div className="table-wrap"><table className="connection-expansion"><thead><tr><th>도시·대상</th><th>거점</th><th>직선거리</th><th>도보 모델거리</th><th>자전거 모델거리</th><th>자전거 우회계수</th></tr></thead><tbody>{data.route_expansion.rows.map((r:any)=><tr key={r.city+r.kind}><td>{names[r.city]} · {r.kind==='new'?'신규':'기존'} · {r.site_id}</td><td>{r.anchor_name}</td><td>{n(r.straight_m)}m</td><td>{r.routes.foot?.distance_m==null?'미확인':n(r.routes.foot.distance_m)+'m'}</td><td>{r.routes.bike?.distance_m==null?'미확인':n(r.routes.bike.distance_m)+'m'}</td><td>{n(r.routes.bike?.detour_ratio,2)}</td></tr>)}</tbody></table></div><p>2026-12-03 현재 OSM 모델·스냅50m 초과 제외. 실제 GPS·과거 도로망·공식 자전거도로 비율이 아닙니다.</p></>}
  <p>한계시간보다 대여·반납이 오래 걸리면 모델상 이점이 사라집니다. 실제 시간절감이 아니며, 공식 자전거도로 비율·현장측정은 미확보입니다.</p></>}
- <p>자료: 2025년 12월 공공자전거 이용 기록 · 팀 검증 자료</p></section>
+ <p>자료: 2025년 12월 공공자전거 이용 기록 · 팀 검증 자료</p></section></>
 }

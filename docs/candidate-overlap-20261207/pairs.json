@@ -1,0 +1,165 @@
+[
+  {
+    "city": "seoul",
+    "pairs": [
+      {
+        "a_id": "grid-961000-1952500",
+        "b_id": "grid-961500-1952500",
+        "a_rank": 1,
+        "b_rank": 2,
+        "distance_m": 499.00975976358166,
+        "a_count": 2101,
+        "b_count": 2112,
+        "overlap_count": 1560,
+        "union_count": 2653,
+        "after_a_add_b": 552,
+        "after_b_add_a": 541,
+        "shared_station_ids": [
+          "ST-1300",
+          "ST-1447",
+          "ST-2279",
+          "ST-2500",
+          "ST-2509",
+          "ST-262",
+          "ST-276",
+          "ST-3328",
+          "ST-3334",
+          "ST-3353",
+          "ST-390"
+        ]
+      },
+      {
+        "a_id": "grid-961000-1952500",
+        "b_id": "grid-942000-1946000",
+        "a_rank": 1,
+        "b_rank": 3,
+        "distance_m": 20050.34954781384,
+        "a_count": 2101,
+        "b_count": 594,
+        "overlap_count": 0,
+        "union_count": 2695,
+        "after_a_add_b": 594,
+        "after_b_add_a": 2101,
+        "shared_station_ids": []
+      },
+      {
+        "a_id": "grid-961500-1952500",
+        "b_id": "grid-942000-1946000",
+        "a_rank": 2,
+        "b_rank": 3,
+        "distance_m": 20522.925792865044,
+        "a_count": 2112,
+        "b_count": 594,
+        "overlap_count": 0,
+        "union_count": 2706,
+        "after_a_add_b": 594,
+        "after_b_add_a": 2112,
+        "shared_station_ids": []
+      }
+    ]
+  },
+  {
+    "city": "daejeon",
+    "pairs": [
+      {
+        "a_id": "grid-987000-1811500",
+        "b_id": "grid-987500-1816500",
+        "a_rank": 1,
+        "b_rank": 2,
+        "distance_m": 5037.149326719665,
+        "a_count": 27,
+        "b_count": 506,
+        "overlap_count": 0,
+        "union_count": 533,
+        "after_a_add_b": 506,
+        "after_b_add_a": 27,
+        "shared_station_ids": []
+      },
+      {
+        "a_id": "grid-987000-1811500",
+        "b_id": "grid-986500-1811000",
+        "a_rank": 1,
+        "b_rank": 3,
+        "distance_m": 707.319254844355,
+        "a_count": 27,
+        "b_count": 32,
+        "overlap_count": 24,
+        "union_count": 35,
+        "after_a_add_b": 8,
+        "after_b_add_a": 3,
+        "shared_station_ids": [
+          "ST0243",
+          "ST0463",
+          "ST0464",
+          "ST0790",
+          "ST0794",
+          "ST0795",
+          "ST0797",
+          "ST0822",
+          "ST1292"
+        ]
+      },
+      {
+        "a_id": "grid-987500-1816500",
+        "b_id": "grid-986500-1811000",
+        "a_rank": 2,
+        "b_rank": 3,
+        "distance_m": 5603.224087211427,
+        "a_count": 506,
+        "b_count": 32,
+        "overlap_count": 0,
+        "union_count": 538,
+        "after_a_add_b": 32,
+        "after_b_add_a": 506,
+        "shared_station_ids": []
+      }
+    ]
+  },
+  {
+    "city": "sejong",
+    "pairs": [
+      {
+        "a_id": "grid-981000-1830000",
+        "b_id": "grid-980000-1832500",
+        "a_rank": 1,
+        "b_rank": 2,
+        "distance_m": 2697.531066656018,
+        "a_count": 192,
+        "b_count": 107,
+        "overlap_count": 0,
+        "union_count": 299,
+        "after_a_add_b": 107,
+        "after_b_add_a": 192,
+        "shared_station_ids": []
+      },
+      {
+        "a_id": "grid-981000-1830000",
+        "b_id": "grid-982000-1844000",
+        "a_rank": 1,
+        "b_rank": 3,
+        "distance_m": 14069.55530209084,
+        "a_count": 192,
+        "b_count": 0,
+        "overlap_count": 0,
+        "union_count": 192,
+        "after_a_add_b": 0,
+        "after_b_add_a": 192,
+        "shared_station_ids": []
+      },
+      {
+        "a_id": "grid-980000-1832500",
+        "b_id": "grid-982000-1844000",
+        "a_rank": 2,
+        "b_rank": 3,
+        "distance_m": 11699.568024520957,
+        "a_count": 107,
+        "b_count": 0,
+        "overlap_count": 0,
+        "union_count": 107,
+        "after_a_add_b": 0,
+        "after_b_add_a": 107,
+        "shared_station_ids": []
+      }
+    ]
+  }
+]

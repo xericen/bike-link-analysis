@@ -23,5 +23,5 @@ export function Improvements({regionId,filter}:{regionId:string;filter:DateFilte
  {tab==='existing'?<TransitPanel city={regionId} start={filter.start} end={filter.end} compact={simple}/>:<PlanningPanel city={regionId} start={filter.start} end={filter.end} mode={tab} compact={simple}/>}
  {!simple&&tab==='new'&&<DecisionStudy city={regionId} start={filter.start} end={filter.end}/>}
  {station&&tab==='existing'&&<CandidateEvidence city={regionId} station={station} filter={filter}/>}
- <ConnectionReview city={regionId}/><CapacityContext city={regionId} filter={filter} mode={tab}/><PlanningUpgrades city={regionId} filter={filter} mode={tab}/><LatestReview city={regionId}/>{tab==='new'&&<AdvancedResearch city={regionId} filter={filter} compact/>}</div>
+ <ConnectionReview city={regionId} showOverlap={tab==='new'}/><CapacityContext city={regionId} filter={filter} mode={tab}/><PlanningUpgrades city={regionId} filter={filter} mode={tab}/><LatestReview city={regionId}/>{tab==='new'&&<AdvancedResearch city={regionId} filter={filter} compact/>}</div>
 }

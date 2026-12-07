@@ -25,6 +25,8 @@ def read(city="all",start=None,end=None):
   for c in result["cities"]:c.pop("connection_flows",None)
   result["masking"]=masking(city,v)
   result["route_expansion"]=route_expansion(city)
+  from backend.presentation.candidate_overlap import read as overlap_read
+  result["candidate_overlap"]=overlap_read(city,v)
   result["available"]=True;result["score_update"]=False
   return result
  except (OSError,KeyError,ValueError,TypeError):return {"available":False,"message":"연결 구간 사전 계산 자료를 확인해야 합니다."}
@@ -40,6 +42,9 @@ def tool(city,start=None,end=None):
  for route in r.get("route_expansion",{}).get("rows",[]):
   for part in route.get("routes",{}).values():part.pop("geometry",None)
  r.pop("source_audit",None)
+ # Detailed station membership is for the UI map; avoid inflating AI context.
+ for c in r.get("candidate_overlap",{}).get("cities",[]):
+  c.pop("stations",None);c.pop("states",None)
  return r
 
 def masking(city,source_version):

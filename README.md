@@ -144,6 +144,19 @@
 
 [자료·분모·경로 대조·평가 기록](docs/TEAM_IMPROVEMENTS_IMPLEMENTED_20261203.md) · [최종 페이지 체크리스트](docs/FINAL_PAGE_CHECKLIST_20261204.md)
 
+### 후보 간 중복 관측 이동 비교
+
+별도 2025년 12월의 평일 22일에서, 후보 1km 안의 동네 대여소와 거점 인접 대여소 사이에 관측된 오전·오후 이동을 비교했습니다.
+
+| 도시 | 후보 조합 | 중복 관측 이동 | 중복 제외 합계 | 앞 후보 선택 후 뒤 후보 추가 |
+|---|---|---:|---:|---:|
+| 서울 | 1+2위 | 1,560건 | 2,653건 | 552건 |
+| 서울 | 1+3위 | 0건 | 2,695건 | 594건 |
+| 대전 | 1+3위 | 24건 | 35건 | 8건 |
+| 세종 | 1+2위 | 0건 | 299건 | 107건 |
+
+이 표의 후보는 **해당 12월 비교의 상위 3곳**이며 위의 공통 10개월 후보와 자동으로 동일시하지 않습니다. 추가 건수는 기존 관측 이동의 중복 제거 결과로, 신규 설치 후 수요·실제 환승 효과가 아닙니다. 기존 설치 점수는 유지합니다. [9개 조합·산정 조건·감사 기록](docs/CANDIDATE_OVERLAP_20261207.md)
+
 ### 추가 분석의 도달 범위
 
 | 항목 | 확인된 결과 | 남은 한계·기록 |
@@ -427,9 +440,9 @@ python scripts/deploy/release.py --verify-only
 
 [![checks](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/xericen/bike-link-analysis/actions/workflows/ci.yml)
 
-**검증 기준: 2026-12-05 · 최신 코드 검증** · [커밋별 CI 기록](https://github.com/xericen/bike-link-analysis/actions)
+**검증 기준: 2026-12-07 · 최신 코드 검증** · [커밋별 CI 기록](https://github.com/xericen/bike-link-analysis/actions)
 
-실제 로컬 데이터가 있는 프로젝트는 **377 passed**, 원본·처리 DB를 제외한 공개 복제본은 **337 passed, 39 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 호스트 통합 UI 소스를 직접 읽는 1건은 독립 공개본 대상에서 제외하며, 원본 프로젝트 검증에는 포함합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
+실제 로컬 데이터가 있는 프로젝트는 **388 passed**, 원본·처리 DB를 제외한 공개 복제본은 **348 passed, 39 skipped**입니다. 제외된 검사는 원본 시간표·정규화 DB·재생성한 입력 메타데이터가 필요한 통합 검사이며, 단위 검사와 공개 결과 검사는 계속 수행합니다. 호스트 통합 UI 소스를 직접 읽는 1건은 독립 공개본 대상에서 제외하며, 원본 프로젝트 검증에는 포함합니다. 실제 데이터를 준비한 뒤 제외 없이 검증해야 배포 준비를 판단할 수 있습니다. [CI 실행 목록](https://github.com/xericen/bike-link-analysis/actions)은 push·PR마다 갱신됩니다.
 
 ```bash
 export PYTHONPATH=.
@@ -517,6 +530,7 @@ GitHub Actions는 push·pull request마다 백엔드 테스트, 노트북 실행
 | [최신 결론·추가 검증](docs/conclusion-20261123/REPORT.md) · [추가 연구](docs/advanced-research-20261123/REPORT.md) · [화면 근거](docs/SCREEN_EVIDENCE_20261123.md) | 전체기간 분석·최적화·원본 Spark·서울 환승·개설 관측 |
 | [후보·시간대·버전 갱신](docs/PLANNING_UPGRADES_20261128.md) · [서울 거치대](docs/SEOUL_CAPACITY_20261128.md) | 후보 생성 탐색·월별 순위·오전/오후 지도·시설 정보의 출처와 한계 |
 | [연결 검토·추가 평가](docs/TEAM_IMPROVEMENTS_IMPLEMENTED_20261203.md) · [코드 감사](docs/CODE_AUDIT_FOLLOWUP_20261204.md) · [페이지 점검](docs/FINAL_PAGE_CHECKLIST_20261204.md) | 실제 연결 OD·미확인 경로·캐시/검색/기간 보호·화면별 검증 |
+| [후보 간 중복 이용](docs/CANDIDATE_OVERLAP_20261207.md) | 12월 22평일의 후보별 관측 이동·중복 제외 합계·추가분 |
 | [기능 보완 기록](docs/RELEASE_NOTES_20261120.md) | 이전 README의 변경 이력 |
 | [단계별 기록 3](docs/DEVELOPMENT_LOG_STAGE3.md) · [단계별 기록 4](docs/DEVELOPMENT_LOG_STAGE4.md) | 개발 진행 보고. 주차별 보고서로 분류된 별도 공개 파일은 없음 |
 | [분석 수식](docs/FINAL_ANALYSIS_FORMULAS.md) · [최종 검증](docs/FINAL_ANALYSIS_VALIDATION.md) | 지표 정의와 당시 검산 |

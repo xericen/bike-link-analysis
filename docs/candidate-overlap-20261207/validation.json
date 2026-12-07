@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "period": [
+    "2025-12-01",
+    "2025-12-31"
+  ],
+  "eligible_weekdays": 22,
+  "radius_m": 1000,
+  "source_commit": "33ea836c94c777266770405bd3dd1749f4a74cbc",
+  "archive_sha256": "d89b52b459d399a29bf827379640fd5299667fcdaf048643f041951319ce8f60",
+  "source_version": "2998f03763194010bb71b844b90023bcdad88c5bc18e186cb40c5963c18a43ab",
+  "validation": {
+    "evidence_hashes": 7,
+    "station_flow_totals_match": true,
+    "standalone_matches": 9,
+    "pair_matches": 9
+  },
+  "limitation": "기존 동네 대여소의 평일 오전 거점행·오후 복귀 이동입니다. 실제 환승·후보 설치 후 신규 이용 예측이 아닙니다."
+}

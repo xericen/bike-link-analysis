@@ -1,0 +1,26 @@
+[
+  {
+    "city": "seoul",
+    "http": 200,
+    "seconds": 0.0914,
+    "overlap_cities": 1
+  },
+  {
+    "city": "daejeon",
+    "http": 200,
+    "seconds": 0.0908,
+    "overlap_cities": 1
+  },
+  {
+    "city": "sejong",
+    "http": 200,
+    "seconds": 0.0911,
+    "overlap_cities": 1
+  },
+  {
+    "city": "all",
+    "http": 200,
+    "seconds": 0.2115,
+    "overlap_cities": 3
+  }
+]

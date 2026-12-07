@@ -43,3 +43,5 @@ data/derived/connection-review/
 data/derived/connection-masking/
 
 data/derived/connection-route-expansion/
+
+data/derived/candidate-overlap/

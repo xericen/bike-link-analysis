@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "app": "prepared",
+      "case": "Seoul 1+2",
+      "union": 2653,
+      "overlap": 1560,
+      "shared_stations": 11,
+      "after_first_add_second": 552
+    },
+    {
+      "app": "prepared",
+      "case": "Seoul 1+3",
+      "union": 2695,
+      "overlap": 0,
+      "after_first_add_third": 594
+    },
+    {
+      "app": "prepared",
+      "case": "대전",
+      "union": 35,
+      "overlap": 24
+    },
+    {
+      "app": "prepared",
+      "case": "세종",
+      "union": 299,
+      "overlap": 0
+    },
+    {
+      "app": "prepared",
+      "mobile_overflow": false
+    },
+    {
+      "app": "react",
+      "case": "Seoul 1+2",
+      "union": 2653,
+      "overlap": 1560,
+      "shared_stations": 11,
+      "after_first_add_second": 552
+    },
+    {
+      "app": "react",
+      "case": "Seoul 1+3",
+      "union": 2695,
+      "overlap": 0,
+      "after_first_add_third": 594
+    },
+    {
+      "app": "react",
+      "mobile_overflow": false
+    }
+  ],
+  "errors": [],
+  "paid_calls": 0
+}
